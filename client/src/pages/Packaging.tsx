@@ -1,88 +1,142 @@
 import { Link } from "wouter";
-import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { PageHero } from "@/components/shared/PageHero";
-import { SectionHeading } from "@/components/shared/SectionHeading";
-import { CTABand } from "@/components/shared/CTABand";
-import { MotionStagger, MotionStaggerItem, MotionFadeIn } from "@/components/shared/MotionFadeIn";
-import { useLanguage } from "@/lib/i18n/LanguageContext";
-import { packagingOptions } from "@/lib/productData";
+import { cansSizes, jarSizes, pouchSizes } from "@/lib/productData";
+import { SizeCard } from "@/components/shared/Bits";
 
-const labelOptions = [
-  {
-    title: { en: "Private Label", ar: "علامة تجارية خاصة" },
-    body: { en: "Your brand, your design — we manufacture and pack to your spec.", ar: "علامتك التجارية وتصميمك — نصنع ونعبئ حسب مواصفاتك." },
-  },
-  {
-    title: { en: "Co-Packing", ar: "تعبئة مشتركة" },
-    body: { en: "Use our facilities for pilot runs or full-scale production.", ar: "استخدم منشآتنا لتشغيلات تجريبية أو إنتاج كامل." },
-  },
-  {
-    title: { en: "Bulk Export", ar: "تصدير بالجملة" },
-    body: { en: "FCL container loads of barrels and food-service containers.", ar: "حاويات كاملة من البراميل وعبوات الخدمات الغذائية." },
-  },
+const galleryImages = [
+  "/figmaAssets/container.svg",
+  "/figmaAssets/container-1.svg",
+  "/figmaAssets/container-2.svg",
+  "/figmaAssets/container-3.svg",
+  "/figmaAssets/container-4.svg",
+  "/figmaAssets/imagewithfallback.png",
 ];
 
 export default function Packaging() {
-  const { t, lang } = useLanguage();
-
   return (
     <>
-      <PageHero
-        eyebrow={t("packaging.eyebrow")}
-        title={t("packaging.title")}
-        subtitle={t("packaging.subtitle")}
-        minHeight="min-h-[400px]"
-      />
-
-      <section className="w-full px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
-        <div className="mx-auto flex w-full max-w-[1248px] flex-col items-center">
-          <SectionHeading eyebrow="FORMATS" title="All Packaging Formats" description="Choose the format that suits your retail, food-service, or bulk export needs." />
-          <MotionStagger className="mt-14 grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {packagingOptions.map((option) => (
-              <MotionStaggerItem key={option.title}>
-                <Card className="h-full rounded-2xl border-0 bg-white shadow-[0px_1px_2px_-1px_#0000001a,0px_1px_3px_#0000001a] transition-all hover:-translate-y-1 hover:shadow-[0px_12px_24px_-8px_rgba(79,96,39,0.25)]">
-                  <CardContent className="flex h-full flex-col items-start gap-4 p-6">
-                    <img className="h-12 w-12" src={option.icon} alt={option.title} />
-                    <h3 className="[font-family:'EB_Garamond',Helvetica] text-xl font-medium text-neutral-950">{option.title}</h3>
-                    <p className="text-sm text-[#4a5565]">{option.description}</p>
-                  </CardContent>
-                </Card>
-              </MotionStaggerItem>
-            ))}
-          </MotionStagger>
-        </div>
-      </section>
-
-      {/* Label options */}
-      <section className="w-full bg-[#f4f6ee] px-4 py-20 sm:px-6 lg:px-8">
-        <div className="mx-auto flex w-full max-w-[1248px] flex-col items-center">
-          <SectionHeading eyebrow="LABELING" title={lang === "ar" ? "خدمات العلامة التجارية" : "Brand Services"} />
-          <MotionStagger className="mt-14 grid w-full grid-cols-1 gap-6 lg:grid-cols-3">
-            {labelOptions.map((opt) => (
-              <MotionStaggerItem key={opt.title.en}>
-                <Card className="h-full rounded-2xl border border-[#4f6027]/15 bg-white shadow-none transition-all hover:-translate-y-1 hover:shadow-[0px_8px_24px_-8px_rgba(79,96,39,0.25)]">
-                  <CardContent className="flex h-full flex-col items-start gap-3 p-6">
-                    <h3 className="[font-family:'EB_Garamond',Helvetica] text-2xl font-medium text-neutral-950">{opt.title[lang]}</h3>
-                    <p className="text-base leading-6 text-[#364153]">{opt.body[lang]}</p>
-                  </CardContent>
-                </Card>
-              </MotionStaggerItem>
-            ))}
-          </MotionStagger>
-          <MotionFadeIn delay={0.2} className="mt-12">
-            <Link href="/contact">
-              <Button className="h-auto rounded-xl bg-[#1f3d2b] px-6 py-4 text-base font-medium text-white transition-transform hover:scale-[1.02] hover:bg-[#183121]">
-                <span>{t("common.requestQuote")}</span>
-                <ArrowRight className="ms-2 h-[18px] w-[18px] rtl:rotate-180" />
-              </Button>
+      {/* 1. Hero */}
+      <section
+        className="relative w-full bg-[#d0d8b6]"
+        style={{
+          backgroundImage: `linear-gradient(rgba(208,216,182,0.85), rgba(208,216,182,0.85)), url('/figmaAssets/imagewithfallback.png')`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
+        <div className="mx-auto flex min-h-[300px] w-full max-w-[1248px] flex-col items-center justify-center px-6 py-16 text-center">
+          <p className="[font-family:'Inter',Helvetica] text-xs font-semibold uppercase tracking-[2px] text-[#4f6027]">
+            Packaging Solutions
+          </p>
+          <h1 className="mt-3 [font-family:'EB_Garamond',Helvetica] text-4xl font-medium text-neutral-900 sm:text-5xl">
+            Flexible packaging for every market need
+          </h1>
+          <p className="mx-auto mt-3 max-w-2xl [font-family:'Inter',Helvetica] text-sm text-neutral-700">
+            Our packaging solutions are designed to meet retail, food service, and bulk export requirements.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <button className="rounded-md bg-[#4f6027] px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-white" data-testid="button-browse-packaging">
+              Browse Packaging Types
+            </button>
+            <Link href="/export">
+              <button className="rounded-md border border-[#4f6027] bg-white/60 px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-[#4f6027]" data-testid="button-packaging-quote">
+                Request Export Quote
+              </button>
             </Link>
-          </MotionFadeIn>
+          </div>
         </div>
       </section>
 
-      <CTABand />
+      {/* 2. Image Gallery */}
+      <section className="w-full bg-white px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mx-auto grid w-full max-w-[1248px] grid-cols-2 gap-4 md:grid-cols-3">
+          {galleryImages.map((src, i) => (
+            <div key={i} className="aspect-square overflow-hidden rounded-lg bg-neutral-100">
+              <div className="flex h-full w-full items-center justify-center p-6">
+                <img src={src} alt={`Packaging ${i + 1}`} className="max-h-full max-w-full object-contain transition-transform duration-500 hover:scale-110" />
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 3. CANS */}
+      <section className="w-full bg-[#d0d8b6] px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-[1248px]">
+          <div className="text-center">
+            <h2 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">
+              CANS
+            </h2>
+            <p className="mx-auto mt-2 max-w-2xl [font-family:'Inter',Helvetica] text-sm text-neutral-700">
+              Suitable for sterilized black olives and selected green olive products, providing long shelf life and reliable packaging for export.
+            </p>
+          </div>
+          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+            {cansSizes.map(c => (
+              <SizeCard key={c.label} label={c.label} sub={c.sub} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Glass & Plastic Jars */}
+      <section className="w-full bg-white px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-[1248px]">
+          <div className="text-center">
+            <h2 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">
+              Glass & Plastic Jars
+            </h2>
+            <p className="mx-auto mt-2 max-w-2xl [font-family:'Inter',Helvetica] text-sm text-neutral-600">
+              Starting from 450g drained weight, ideal for retail markets and consumer packaging.
+            </p>
+          </div>
+          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {jarSizes.map(j => (
+              <SizeCard key={j.label} label={j.label} sub={j.sub} image={j.image} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Flexible Pouches / Dry Pack */}
+      <section className="w-full bg-[#d0d8b6] px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-[1248px]">
+          <div className="text-center">
+            <h2 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">
+              Flexible Pouches / Dry Pack
+            </h2>
+            <p className="mx-auto mt-2 max-w-2xl [font-family:'Inter',Helvetica] text-sm text-neutral-700">
+              Lightweight and practical packaging options designed for convenient handling and distribution.
+            </p>
+          </div>
+          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {pouchSizes.map(p => (
+              <SizeCard key={p.label} label={p.label} sub={p.sub} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. CTA */}
+      <section className="w-full bg-[#4f6027] px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-[1248px] text-center text-white">
+          <h2 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium sm:text-4xl">Need custom packaging solutions?</h2>
+          <p className="mx-auto mt-3 max-w-2xl [font-family:'Inter',Helvetica] text-sm text-white/85">
+            We provide flexible packaging formats with private labeling and export-ready standards.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <Link href="/export">
+              <button className="rounded-md bg-white px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-[#4f6027]">
+                Request Export Quote
+              </button>
+            </Link>
+            <Link href="/contact">
+              <button className="rounded-md border border-white/70 bg-transparent px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-white">
+                Contact Us
+              </button>
+            </Link>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

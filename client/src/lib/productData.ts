@@ -63,6 +63,92 @@ export const stuffedOlives: CarouselItem[] = [
   },
 ];
 
+// Catalog page sections
+export const catalogGreen = [
+  { id: "cg1", title: "Whole Green Olives", note: "Natural • Firm Texture", image: "/figmaAssets/green-olives-1.png" },
+  { id: "cg2", title: "Pitted Green Olives", note: "Seedless • Ready to use", image: "/figmaAssets/black-olives-1.png" },
+  { id: "cg3", title: "Sliced Green Olives", note: "Pizza & Salad Ready", image: "/figmaAssets/black-olives-2.png" },
+  { id: "cg4", title: "Stuffed Green Olives", note: "Hand-stuffed varieties", image: "/figmaAssets/jalepeno-3.png" },
+];
+
+export const catalogBlack = [
+  { id: "cb1", title: "Whole Black Olives", note: "Rich, smooth flavor", image: "/figmaAssets/green-olives-1-1.png" },
+  { id: "cb2", title: "Pitted Black Olives", note: "Convenient • Seedless", image: "/figmaAssets/black-olives-1-1.png" },
+  { id: "cb3", title: "Sliced Black Olives", note: "Pizza & Pasta Ready", image: "/figmaAssets/black-olives-2-1.png" },
+  { id: "cb4", title: "Stuffed Black Olives", note: "Hand-stuffed varieties", image: "/figmaAssets/jalepeno-1.png" },
+];
+
+export const catalogPremium = [
+  { id: "cp1", title: "Kalamata Olives", note: "Greek-style • Wine-cured", image: "/figmaAssets/green-olives-1.png" },
+  { id: "cp2", title: "Natural Black Olives", note: "Sun-cured • Mediterranean", image: "/figmaAssets/black-olives-1-1.png" },
+];
+
+export const catalogPickled = [
+  { id: "pv1", title: "Pickled Lemon", note: "Traditional Egyptian style", image: "/figmaAssets/jalepeno-3.png" },
+  { id: "pv2", title: "Pickled Cucumber", note: "Classic crunchy pickles", image: "/figmaAssets/pickles-1.png" },
+  { id: "pv3", title: "Pickled Peppers", note: "Mild & spicy varieties", image: "/figmaAssets/jalepeno-4.png" },
+  { id: "pv4", title: "Pickled Jalapeños", note: "Hot & flavorful", image: "/figmaAssets/jalepeno-1.png" },
+  { id: "pv5", title: "Pickled Onions", note: "Sweet-tangy", image: "/figmaAssets/jalepeno-2-1.png" },
+];
+
+// Packaging
+export const cansSizes = [
+  { label: "3½ CYL", sub: "110 ml / 3.7 fl oz" },
+  { label: "12 oz", sub: "350 ml / 11.8 fl oz" },
+  { label: "16 oz", sub: "470 ml / 15.9 fl oz" },
+  { label: "32 oz", sub: "950 ml / 32.0 fl oz" },
+  { label: "1 Gallon", sub: "3.78 L / 1 gal" },
+  { label: "2 Gallon", sub: "7.5 L / 2 gal" },
+  { label: "5 Gallon", sub: "18.9 L / 5 gal" },
+  { label: "Custom Size", sub: "Made to order" },
+];
+
+export const jarSizes = [
+  { label: "200g", sub: "200 g / 7 oz", image: "/figmaAssets/container.svg" },
+  { label: "400g", sub: "400 g / 14 oz", image: "/figmaAssets/container.svg" },
+  { label: "850g", sub: "850 g / 30 oz", image: "/figmaAssets/container-2.svg" },
+  { label: "3 kg", sub: "3 kg / 6.6 lb", image: "/figmaAssets/container-2.svg" },
+];
+
+export const pouchSizes = [
+  { label: "200g", sub: "200 g / 7 oz" },
+  { label: "500g", sub: "500 g / 17.6 oz" },
+  { label: "1 kg", sub: "1 kg / 2.2 lb" },
+  { label: "2 kg", sub: "2 kg / 4.4 lb" },
+];
+
+export const packagingOptions = [
+  { title: "Glass & Plastic Jars", description: "450g and up — retail-ready", icon: "/figmaAssets/container.svg" },
+  { title: "Plastic Containers", description: "Food service: 5kg & 10kg", icon: "/figmaAssets/container-4.svg" },
+  { title: "Plastic Barrels", description: "Bulk export: up to 160kg", icon: "/figmaAssets/container-2.svg" },
+  { title: "Cans", description: "Suitable for black & green olives", icon: "/figmaAssets/container-1.svg" },
+];
+
+export const certifications = [
+  { code: "ISO 22000", desc: "Food Safety Management System" },
+  { code: "HACCP", desc: "Hazard Analysis Critical Control Points" },
+  { code: "Halal Certified", desc: "Certified Halal Products" },
+  { code: "FDA Approved", desc: "US Food & Drug Administration" },
+  { code: "EU Standards", desc: "European Union Compliant" },
+  { code: "Organic Certified", desc: "Organic Egyptian Farming" },
+];
+
+export const stats = [
+  { value: "20+", label: "Years of Experience" },
+  { value: "35+", label: "Countries Served" },
+  { value: "500+", label: "Tons Per Month" },
+  { value: "100%", label: "Quality Guarantee" },
+];
+
+export const exportRegions = [
+  { region: "Europe", countries: ["Germany", "France", "Italy", "Spain", "Netherlands", "UK"] },
+  { region: "Middle East", countries: ["UAE", "Saudi Arabia", "Qatar", "Kuwait", "Jordan", "Lebanon"] },
+  { region: "North America", countries: ["United States", "Canada", "Mexico"] },
+  { region: "Asia", countries: ["Japan", "South Korea", "Singapore", "Malaysia"] },
+  { region: "Africa", countries: ["Nigeria", "Kenya", "South Africa", "Morocco"] },
+  { region: "Australia / Oceania", countries: ["Australia", "New Zealand"] },
+];
+
 export const fullCatalog = [
   ...greenOlives,
   ...blackOlives,
@@ -79,11 +165,4 @@ export const fullCatalog = [
     description: "Extra virgin olive oil pressed within 24 hours of harvest for maximum freshness.",
     image: "/figmaAssets/imagewithfallback.png",
   },
-];
-
-export const packagingOptions = [
-  { title: "Glass & Plastic Jars", description: "450g and up — retail-ready", icon: "/figmaAssets/container.svg" },
-  { title: "Plastic Containers", description: "Food service: 5kg & 10kg", icon: "/figmaAssets/container-4.svg" },
-  { title: "Plastic Barrels", description: "Bulk export: up to 160kg", icon: "/figmaAssets/container-2.svg" },
-  { title: "Cans", description: "Suitable for black & green olives", icon: "/figmaAssets/container-1.svg" },
 ];

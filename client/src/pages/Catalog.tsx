@@ -1,71 +1,114 @@
-import { useState } from "react";
-import { PageHero } from "@/components/shared/PageHero";
-import { ProductCard } from "@/components/shared/ProductCard";
-import { CTABand } from "@/components/shared/CTABand";
-import { MotionStagger, MotionStaggerItem } from "@/components/shared/MotionFadeIn";
-import { Button } from "@/components/ui/button";
-import { useLanguage } from "@/lib/i18n/LanguageContext";
-import { greenOlives, blackOlives, stuffedOlives, fullCatalog } from "@/lib/productData";
-
-const categories = [
-  { id: "all", label: { en: "All", ar: "الكل" } },
-  { id: "green", label: { en: "Green Olives", ar: "زيتون أخضر" } },
-  { id: "black", label: { en: "Black Olives", ar: "زيتون أسود" } },
-  { id: "stuffed", label: { en: "Stuffed", ar: "محشو" } },
-  { id: "specialties", label: { en: "Specialties", ar: "تخصصات" } },
-] as const;
+import { Link } from "wouter";
+import { catalogGreen, catalogBlack, catalogPremium, catalogPickled } from "@/lib/productData";
+import { MiniProductCard } from "@/components/shared/Bits";
 
 export default function Catalog() {
-  const { t, lang } = useLanguage();
-  const [filter, setFilter] = useState<typeof categories[number]["id"]>("all");
-
-  const items =
-    filter === "all" ? fullCatalog
-    : filter === "green" ? greenOlives
-    : filter === "black" ? blackOlives
-    : filter === "stuffed" ? stuffedOlives
-    : fullCatalog.filter(p => p.id === "pickled-veg" || p.id === "olive-oil");
-
   return (
     <>
-      <PageHero
-        eyebrow={t("catalog.eyebrow")}
-        title={t("catalog.title")}
-        subtitle={t("catalog.subtitle")}
-        minHeight="min-h-[360px]"
-      />
-
-      <section className="w-full px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mx-auto flex w-full max-w-[1248px] flex-col">
-          <div className="mb-10 flex flex-wrap justify-center gap-2 sm:gap-3">
-            {categories.map(cat => (
-              <Button
-                key={cat.id}
-                variant={filter === cat.id ? "default" : "outline"}
-                onClick={() => setFilter(cat.id)}
-                className={
-                  filter === cat.id
-                    ? "rounded-full bg-[#4f6027] text-white hover:bg-[#3f4f1f]"
-                    : "rounded-full border-[#4f6027]/30 text-[#4f6027] hover:bg-[#4f6027]/10"
-                }
-                data-testid={`button-filter-${cat.id}`}
-              >
-                {cat.label[lang]}
-              </Button>
-            ))}
-          </div>
-
-          <MotionStagger className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map(item => (
-              <MotionStaggerItem key={item.id}>
-                <ProductCard title={item.title} description={item.description} image={item.image} highlighted />
-              </MotionStaggerItem>
-            ))}
-          </MotionStagger>
+      {/* 1. Hero */}
+      <section className="w-full bg-white px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-[1248px] text-center">
+          <p className="[font-family:'Inter',Helvetica] text-xs font-semibold uppercase tracking-[2px] text-[#4f6027]">
+            Product Catalog
+          </p>
+          <h1 className="mt-3 [font-family:'EB_Garamond',Helvetica] text-4xl font-medium text-neutral-900 sm:text-5xl">
+            All Products
+          </h1>
+          <p className="mx-auto mt-3 max-w-2xl [font-family:'Inter',Helvetica] text-sm text-neutral-600">
+            Browse our complete range of premium Egyptian olives and pickled vegetables, available in various sizes and packaging formats.
+          </p>
         </div>
       </section>
 
-      <CTABand />
+      {/* 2. Green Olives */}
+      <section className="w-full bg-white px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-[1248px]">
+          <div className="text-center">
+            <h2 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">Green Olives</h2>
+            <p className="mt-2 [font-family:'Inter',Helvetica] text-sm text-neutral-600">
+              Premium green olives in whole, pitted, sliced, and stuffed varieties
+            </p>
+          </div>
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {catalogGreen.map(p => (
+              <MiniProductCard key={p.id} title={p.title} note={p.note} image={p.image} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Black Olives */}
+      <section className="w-full bg-[#f5f1e8] px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-[1248px]">
+          <div className="text-center">
+            <h2 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">Black Olives</h2>
+            <p className="mt-2 [font-family:'Inter',Helvetica] text-sm text-neutral-600">
+              Rich, naturally cured black olives in whole, pitted, and sliced formats
+            </p>
+          </div>
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {catalogBlack.map(p => (
+              <MiniProductCard key={p.id} title={p.title} note={p.note} image={p.image} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Premium Olives */}
+      <section className="w-full bg-white px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-[1248px]">
+          <div className="text-center">
+            <h2 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">Premium Olives</h2>
+            <p className="mt-2 [font-family:'Inter',Helvetica] text-sm text-neutral-600">
+              A selection of high-quality, specialty olives, including Kalamata and natural varieties, prepared to meet premium market standards.
+            </p>
+          </div>
+          <div className="mx-auto mt-10 grid max-w-3xl grid-cols-1 gap-6 sm:grid-cols-2">
+            {catalogPremium.map(p => (
+              <MiniProductCard key={p.id} title={p.title} note={p.note} image={p.image} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Pickled Vegetables */}
+      <section className="w-full bg-[#f5f1e8] px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-[1248px]">
+          <div className="text-center">
+            <h2 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">Pickled Vegetables</h2>
+            <p className="mt-2 [font-family:'Inter',Helvetica] text-sm text-neutral-600">
+              Authentic Egyptian pickled vegetables prepared with traditional recipes
+            </p>
+          </div>
+          <div className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-5">
+            {catalogPickled.map(p => (
+              <MiniProductCard key={p.id} title={p.title} note={p.note} image={p.image} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. CTA */}
+      <section className="w-full bg-[#4f6027] px-4 py-16 sm:px-6 lg:px-8">
+        <div className="mx-auto w-full max-w-[1248px] text-center text-white">
+          <h2 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium sm:text-4xl">Need Custom or Bulk Orders?</h2>
+          <p className="mx-auto mt-3 max-w-2xl [font-family:'Inter',Helvetica] text-sm text-white/85">
+            Contact our team for personalized quotes and specifications.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <Link href="/export">
+              <button className="rounded-md bg-white px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-[#4f6027]" data-testid="button-catalog-quote">
+                Request Quote
+              </button>
+            </Link>
+            <Link href="/contact">
+              <button className="rounded-md border border-white/70 bg-transparent px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-white" data-testid="button-catalog-contact">
+                Contact Sales Team
+              </button>
+            </Link>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
