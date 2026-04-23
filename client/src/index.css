@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css?family=EB+Garamond:500,700,600|Inter:400,500,700,600");
+
 @tailwind components;
 @tailwind utilities;
 
@@ -6,8 +8,6 @@
     all: unset;
   }
 }
-
-@import url("https://fonts.googleapis.com/css?family=EB+Garamond:500,700,600|Inter:400,500,700,600");
 
 :root {
   --body-font-family: "Inter", Helvetica;
