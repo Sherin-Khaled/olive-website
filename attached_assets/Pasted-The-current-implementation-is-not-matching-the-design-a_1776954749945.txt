@@ -1,0 +1,91 @@
+The current implementation is not matching the design and structure I provided.
+
+There are multiple issues:
+
+* some pages were not created
+* some sections are missing
+* some sections were added to the wrong pages
+* some layouts do not match the Figma design
+* the motion and carousel behavior are incorrect
+* some pages were simplified too much
+
+Please do a strict correction pass for the full website.
+
+IMPORTANT RULES:
+
+1. Do not invent sections.
+2. Do not move sections from one page to another.
+3. Do not simplify the page structure.
+4. Follow the Figma file exactly for page layout and section order.
+5. Follow the written design system for spacing, typography, buttons, colors, icons, and cards.
+6. Build all pages as separate routes.
+
+Pages that must exist:
+
+* Home
+* Products
+* Catalog
+* Contact
+* About
+* Packaging
+* Export
+
+For each page:
+
+* match the section order exactly
+* include all sections from the design
+* remove any section that does not belong to that page
+* keep the correct background colors per section
+* keep the correct card type per section
+* keep the correct button style per section
+
+Implementation order:
+
+1. First fix routing and create all pages
+2. Then fix section order and missing sections
+3. Then fix visual design to match the Figma file
+4. Then fix interactions and animations
+
+IMPORTANT: do not stop after fixing one page. Complete the full site structure correctly.
+
+---
+
+CRITICAL CAROUSEL FIX
+
+The current carousel/slider behavior is incorrect.
+
+I need a center-focused carousel exactly like this reference:
+https://www.agolives.com/en/products/
+
+This is NOT a basic slider.
+
+I need a "center mode carousel" with these rules:
+
+* the center item is the main active item
+* the center item is larger and fully visible
+* the left and right items are smaller
+* the left and right items are partially visible
+* side items have lower opacity than the center item
+* items move horizontally in a loop
+* transition must be smooth
+* when sliding, the center item moves to the side and the side item moves to the center with smooth scaling and opacity change
+* include pagination dots
+* include manual interaction with swipe support on mobile
+* auto slide every 3 seconds
+
+Use one of these approaches:
+
+* Swiper.js with centeredSlides + coverflow effect
+  OR
+* Framer Motion with custom transforms
+
+Do NOT build a simple equal-size slider.
+Do NOT make all items the same size.
+Do NOT simplify this interaction.
+
+This center-focused carousel behavior should be implemented in the sections that are designed that way in the Figma file.
+
+---
+
+Use the Figma file as the visual reference for layout, spacing, and styling.
+Follow the written design system for consistency and logic.
