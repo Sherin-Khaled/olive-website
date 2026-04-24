@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 
@@ -10,11 +10,23 @@ const fillingImages = [
   "/figmaAssets/jalepeno-2-1.png",
 ];
 
+type Slot = "left" | "center" | "right" | "hidden";
+
+const slotProps: Record<Slot, { x: string; scale: number; opacity: number; zIndex: number }> = {
+  center: { x: "0%", scale: 1, opacity: 1, zIndex: 30 },
+  left: { x: "-115%", scale: 0.75, opacity: 0.85, zIndex: 10 },
+  right: { x: "115%", scale: 0.75, opacity: 0.85, zIndex: 10 },
+  hidden: { x: "0%", scale: 0.5, opacity: 0, zIndex: 0 },
+};
+
+const TRANSITION = { duration: 0.7, ease: [0.42, 0, 0.58, 1] as [number, number, number, number] };
+
 /**
- * Stuffed Olives horizontal slider.
- * Title/description live above (in parent). Filling images slide horizontally
- * with arrow controls. Center image is large; flanking images are smaller and
- * have no captions. Matches the agolives.com /products third-section behavior.
+ * Stuffed Olives carousel.
+ * Title/description live in the parent (above this stage).
+ * Single absolute-positioned stage where filling images animate between
+ * left, center, and right slots. Side fillings are partially visible at the
+ * edges. No captions on any image. Vertically centered arrows.
  */
 export function AnimatedStuffedOlives() {
   const { dir } = useLanguage();
@@ -27,75 +39,80 @@ export function AnimatedStuffedOlives() {
 
   useEffect(() => {
     if (paused) return;
-    const id = setInterval(next, 3500);
+    const id = setInterval(next, 3000);
     return () => clearInterval(id);
   }, [next, paused]);
 
-  const get = (offset: number) => fillingImages[(index + offset + total) % total];
+  const slotFor = (i: number): Slot => {
+    if (i === index) return "center";
+    if (i === (index - 1 + total) % total) return dir === "rtl" ? "right" : "left";
+    if (i === (index + 1) % total) return dir === "rtl" ? "left" : "right";
+    return "hidden";
+  };
 
   const ArrowPrev = dir === "rtl" ? ChevronRight : ChevronLeft;
   const ArrowNext = dir === "rtl" ? ChevronLeft : ChevronRight;
 
   return (
     <div
-      className="relative mx-auto mt-12 w-full max-w-[1100px]"
+      className="relative mx-auto mt-12 w-full max-w-[1200px]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       data-testid="carousel-stuffed"
     >
-      <div className="relative flex items-center justify-center">
+      {/* Stage */}
+      <div className="relative h-[320px] w-full overflow-hidden sm:h-[380px] lg:h-[440px]">
         {/* Left arrow */}
         <button
           type="button"
           onClick={prev}
           aria-label="Previous filling"
           data-testid="button-stuffed-prev"
-          className="absolute left-0 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-white/80 text-[#4f6027] shadow-md backdrop-blur transition-colors hover:bg-white sm:left-2"
+          className="absolute left-2 top-1/2 z-40 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-[#4f6027] shadow-md backdrop-blur transition-colors hover:bg-white sm:left-4"
         >
           <ArrowPrev className="h-6 w-6" />
         </button>
 
-        {/* Slide track */}
-        <div className="flex h-[260px] w-full items-end justify-center gap-6 overflow-hidden px-14 sm:h-[320px] sm:gap-10 lg:h-[380px] lg:gap-14">
-          {/* Left side image (no caption) */}
-          <motion.img
-            key={`l-${index}`}
-            src={get(-1)}
-            alt=""
-            aria-hidden="true"
-            initial={{ opacity: 0, x: dir === "rtl" ? 60 : -60, scale: 0.85 }}
-            animate={{ opacity: 0.65, x: 0, scale: 1 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="hidden h-[150px] w-auto object-contain sm:block sm:h-[180px] lg:h-[220px]"
-          />
-
-          {/* Center image (no caption — title/description live above) */}
-          <AnimatePresence mode="popLayout">
-            <motion.img
-              key={`c-${index}`}
-              src={get(0)}
-              alt="Featured stuffed olive"
-              data-testid="img-stuffed-center"
-              initial={{ opacity: 0, x: dir === "rtl" ? -80 : 80, scale: 0.92 }}
-              animate={{ opacity: 1, x: 0, scale: 1 }}
-              exit={{ opacity: 0, x: dir === "rtl" ? 80 : -80, scale: 0.92 }}
-              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-              className="h-[220px] w-auto object-contain drop-shadow-[0_20px_30px_rgba(79,96,39,0.25)] sm:h-[280px] lg:h-[340px]"
-            />
-          </AnimatePresence>
-
-          {/* Right side image (no caption) */}
-          <motion.img
-            key={`r-${index}`}
-            src={get(1)}
-            alt=""
-            aria-hidden="true"
-            initial={{ opacity: 0, x: dir === "rtl" ? -60 : 60, scale: 0.85 }}
-            animate={{ opacity: 0.65, x: 0, scale: 1 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="hidden h-[150px] w-auto object-contain sm:block sm:h-[180px] lg:h-[220px]"
-          />
-        </div>
+        {/* Items */}
+        <motion.div
+          drag="x"
+          dragConstraints={{ left: 0, right: 0 }}
+          dragElastic={0.18}
+          onDragEnd={(_, info) => {
+            if (info.offset.x < -60) (dir === "rtl" ? prev() : next());
+            else if (info.offset.x > 60) (dir === "rtl" ? next() : prev());
+          }}
+          className="absolute inset-0 cursor-grab active:cursor-grabbing"
+        >
+          {fillingImages.map((src, i) => {
+            const slot = slotFor(i);
+            const props = slotProps[slot];
+            return (
+              <motion.div
+                key={src}
+                className="absolute left-1/2 top-1/2 flex items-center justify-center"
+                initial={false}
+                animate={{
+                  x: `calc(-50% + ${props.x})`,
+                  y: "-50%",
+                  scale: props.scale,
+                  opacity: props.opacity,
+                }}
+                style={{ zIndex: props.zIndex }}
+                transition={TRANSITION}
+                aria-hidden={slot !== "center"}
+              >
+                <img
+                  src={src}
+                  alt={slot === "center" ? "Featured stuffed olive" : ""}
+                  className="h-[260px] w-auto object-contain drop-shadow-[0_18px_28px_rgba(79,96,39,0.22)] sm:h-[320px] lg:h-[400px]"
+                  draggable={false}
+                  data-testid={slot === "center" ? "img-stuffed-center" : undefined}
+                />
+              </motion.div>
+            );
+          })}
+        </motion.div>
 
         {/* Right arrow */}
         <button
@@ -103,17 +120,17 @@ export function AnimatedStuffedOlives() {
           onClick={next}
           aria-label="Next filling"
           data-testid="button-stuffed-next"
-          className="absolute right-0 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-white/80 text-[#4f6027] shadow-md backdrop-blur transition-colors hover:bg-white sm:right-2"
+          className="absolute right-2 top-1/2 z-40 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-[#4f6027] shadow-md backdrop-blur transition-colors hover:bg-white sm:right-4"
         >
           <ArrowNext className="h-6 w-6" />
         </button>
       </div>
 
       {/* Indicator dots */}
-      <div className="mt-8 flex items-center justify-center gap-2">
-        {fillingImages.map((_, i) => (
+      <div className="mt-6 flex items-center justify-center gap-2">
+        {fillingImages.map((src, i) => (
           <button
-            key={i}
+            key={src}
             type="button"
             aria-label={`Go to filling ${i + 1}`}
             onClick={() => setIndex(i)}

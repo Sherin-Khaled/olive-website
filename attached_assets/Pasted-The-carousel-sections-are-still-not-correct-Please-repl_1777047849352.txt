@@ -1,0 +1,81 @@
+The carousel sections are still not correct. Please replace the current implementations completely. Do not tweak the current version.
+
+## 1) Product Range carousel
+
+This section must have this exact structure:
+
+* Section intro at top: eyebrow, title, description.
+* Carousel area below.
+* Only 3 product images visible at a time.
+* The active product is centered.
+* The active image must be much larger than side images.
+* The side images must sit lower and farther left/right.
+* ONLY the active center item shows title and description.
+* Side items must show image only, with no text.
+* Pagination dots under the active text.
+* “View All” link/button under the dots.
+
+Use these desktop values:
+
+* active image width: 340–420px
+* side image width: 180–220px
+* active image position: center top
+* left item position: left 12–18%, lower than center by 80–120px
+* right item position: right 12–18%, lower than center by 80–120px
+* side opacity: 0.8
+* side scale: 0.7
+* active scale: 1
+* transition duration: 700ms
+* easing: ease-in-out
+
+Animation:
+
+* auto-change active item every 3 seconds
+* when active changes, animate position, scale, and opacity smoothly
+* support left/right arrows
+* support swipe on mobile
+
+Important:
+Do NOT display title/description for side items.
+Do NOT use equal-sized slides.
+Do NOT use a normal horizontal slider.
+
+## 2) Stuffed Olives carousel
+
+The current stuffed section is completely wrong. Rebuild it.
+
+This section must match the reference idea:
+
+* Section intro at top: eyebrow, title, description.
+* Large central filling image in the middle.
+* Left and right filling images partially visible near the edges.
+* No text under filling images.
+* Left/right arrows vertically centered.
+* The carousel changes which filling is centered.
+* Active filling is large.
+* Side fillings are smaller and partially off-screen.
+* Motion should be smooth and premium.
+
+Use these desktop values:
+
+* active filling image width: 360–460px
+* side filling image width: 220–300px
+* left image x: 8–15%
+* center image x: 50%
+* right image x: 85–92%
+* active scale: 1
+* side scale: 0.75
+* transition: 700ms ease-in-out
+
+Important:
+
+* Do NOT show a normal row of images.
+* Do NOT make all filling images visible equally.
+* Do NOT show text under filling images.
+* Do NOT use cards.
+* Do NOT put the images in a grid.
+
+Implementation:
+Use Framer Motion for both carousels if possible. Use absolute positioning inside a relative carousel stage so each item can animate between left, center, and right positions.
+
+Before moving on, only fix these two carousel sections.

@@ -1,7 +1,6 @@
 import { useEffect, useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 
 export interface CarouselItem {
@@ -16,31 +15,49 @@ interface Props {
   autoPlayMs?: number;
 }
 
+type Slot = "left" | "center" | "right" | "hidden";
+
+const slotProps: Record<Slot, { x: string; y: number; scale: number; opacity: number; zIndex: number }> = {
+  center: { x: "0%", y: 0, scale: 1, opacity: 1, zIndex: 30 },
+  left: { x: "-130%", y: 100, scale: 0.7, opacity: 0.8, zIndex: 10 },
+  right: { x: "130%", y: 100, scale: 0.7, opacity: 0.8, zIndex: 10 },
+  hidden: { x: "0%", y: 0, scale: 0.5, opacity: 0, zIndex: 0 },
+};
+
+const TRANSITION = { duration: 0.7, ease: [0.42, 0, 0.58, 1] as [number, number, number, number] };
+
 /**
- * 3-up carousel with center item enlarged, side items smaller.
- * Auto-advances and supports manual arrow + drag navigation.
+ * Product Range carousel.
+ * - Absolute-positioned stage; one item is "center" (large, top), one "left",
+ *   one "right" (smaller, lower, partially offset). All others hidden.
+ * - Only the center item shows title and description.
+ * - 3-second autoplay, arrow + drag/swipe support.
  */
-export function Carousel({ items, autoPlayMs = 3500 }: Props) {
+export function Carousel({ items, autoPlayMs = 3000 }: Props) {
   const { t, dir } = useLanguage();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const total = items.length;
 
-  const next = useCallback(() => setIndex(i => (i + 1) % items.length), [items.length]);
-  const prev = useCallback(() => setIndex(i => (i - 1 + items.length) % items.length), [items.length]);
+  const next = useCallback(() => setIndex(i => (i + 1) % total), [total]);
+  const prev = useCallback(() => setIndex(i => (i - 1 + total) % total), [total]);
 
   useEffect(() => {
-    if (paused || items.length <= 1) return;
+    if (paused || total <= 1) return;
     const id = setInterval(next, autoPlayMs);
     return () => clearInterval(id);
-  }, [next, autoPlayMs, paused, items.length]);
+  }, [next, autoPlayMs, paused, total]);
 
-  const getDisplay = (offset: number) => items[(index + offset + items.length) % items.length];
-  const left = getDisplay(-1);
-  const center = getDisplay(0);
-  const right = getDisplay(1);
+  const slotFor = (i: number): Slot => {
+    if (i === index) return "center";
+    if (i === (index - 1 + total) % total) return dir === "rtl" ? "right" : "left";
+    if (i === (index + 1) % total) return dir === "rtl" ? "left" : "right";
+    return "hidden";
+  };
 
   const ArrowPrev = dir === "rtl" ? ChevronRight : ChevronLeft;
   const ArrowNext = dir === "rtl" ? ChevronLeft : ChevronRight;
+  const center = items[index];
 
   return (
     <div
@@ -49,64 +66,91 @@ export function Carousel({ items, autoPlayMs = 3500 }: Props) {
       onMouseLeave={() => setPaused(false)}
       data-testid="carousel-products"
     >
-      <div className="grid w-full grid-cols-[40px_minmax(0,1fr)_40px] items-center gap-4 lg:gap-8">
-        <Button
-          variant="ghost"
-          size="icon"
+      {/* Stage */}
+      <div className="relative mx-auto h-[420px] w-full max-w-[1100px] sm:h-[460px] lg:h-[500px]">
+        {/* Arrows */}
+        <button
+          type="button"
           onClick={prev}
-          className="h-10 w-10 justify-self-start rounded-full p-0 text-[#4f6027] hover:bg-[#4f6027]/10"
           aria-label="Previous"
           data-testid="button-carousel-prev"
+          className="absolute left-2 top-1/2 z-40 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-[#4f6027] shadow-md backdrop-blur transition-colors hover:bg-white sm:left-4"
         >
           <ArrowPrev className="h-6 w-6" />
-        </Button>
+        </button>
+        <button
+          type="button"
+          onClick={next}
+          aria-label="Next"
+          data-testid="button-carousel-next"
+          className="absolute right-2 top-1/2 z-40 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-[#4f6027] shadow-md backdrop-blur transition-colors hover:bg-white sm:right-4"
+        >
+          <ArrowNext className="h-6 w-6" />
+        </button>
 
+        {/* Drag layer */}
         <motion.div
           drag="x"
           dragConstraints={{ left: 0, right: 0 }}
-          dragElastic={0.2}
+          dragElastic={0.18}
           onDragEnd={(_, info) => {
             if (info.offset.x < -60) (dir === "rtl" ? prev() : next());
             else if (info.offset.x > 60) (dir === "rtl" ? next() : prev());
           }}
-          className="grid cursor-grab grid-cols-1 items-end gap-8 active:cursor-grabbing md:grid-cols-3 md:gap-10 lg:gap-14"
+          className="absolute inset-0 cursor-grab active:cursor-grabbing"
         >
-          {/* Left (smaller) */}
-          <div className="hidden md:flex justify-center">
-            <CarouselSlide item={left} variant="side" />
-          </div>
-          {/* Center (large) */}
-          <AnimatePresence mode="popLayout">
-            <motion.div
-              key={center.id}
-              initial={{ opacity: 0, scale: 0.94, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.94, y: -12 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="flex justify-center"
-            >
-              <CarouselSlide item={center} variant="center" />
-            </motion.div>
-          </AnimatePresence>
-          {/* Right (smaller) */}
-          <div className="hidden md:flex justify-center">
-            <CarouselSlide item={right} variant="side" />
-          </div>
+          {items.map((item, i) => {
+            const slot = slotFor(i);
+            const props = slotProps[slot];
+            return (
+              <motion.div
+                key={item.id}
+                className="absolute left-1/2 top-0 flex flex-col items-center"
+                initial={false}
+                animate={{
+                  x: `calc(-50% + ${props.x})`,
+                  y: props.y,
+                  scale: props.scale,
+                  opacity: props.opacity,
+                }}
+                style={{ zIndex: props.zIndex }}
+                transition={TRANSITION}
+                aria-hidden={slot !== "center"}
+              >
+                <img
+                  src={item.image}
+                  alt={slot === "center" ? item.title : ""}
+                  className="h-[300px] w-auto object-contain sm:h-[340px] lg:h-[380px]"
+                  draggable={false}
+                />
+              </motion.div>
+            );
+          })}
         </motion.div>
-
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={next}
-          className="h-10 w-10 justify-self-end rounded-full p-0 text-[#4f6027] hover:bg-[#4f6027]/10"
-          aria-label="Next"
-          data-testid="button-carousel-next"
-        >
-          <ArrowNext className="h-6 w-6" />
-        </Button>
       </div>
 
-      <div className="mt-8 flex items-center justify-center gap-2">
+      {/* Center text (only for active) */}
+      <div className="mt-4 min-h-[110px] text-center">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={center.id}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <h3 className="[font-family:'EB_Garamond',Helvetica] text-2xl font-semibold text-[#516228]">
+              {center.title}
+            </h3>
+            <p className="mx-auto mt-2 max-w-md [font-family:'Inter',Helvetica] text-sm text-neutral-600">
+              {center.description}
+            </p>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {/* Pagination dots */}
+      <div className="mt-5 flex items-center justify-center gap-2">
         {items.map((it, i) => (
           <button
             key={it.id}
@@ -121,36 +165,9 @@ export function Carousel({ items, autoPlayMs = 3500 }: Props) {
         ))}
       </div>
 
-      <p className="mt-4 text-center [font-family:'Inter',Helvetica] text-sm text-neutral-950 opacity-50">
+      <p className="mt-3 text-center [font-family:'Inter',Helvetica] text-xs text-neutral-500">
         {t("common.dragSwipe")}
       </p>
-    </div>
-  );
-}
-
-function CarouselSlide({ item, variant }: { item: CarouselItem; variant: "side" | "center" }) {
-  const isCenter = variant === "center";
-  return (
-    <div className="flex flex-col items-center text-center">
-      <div className="overflow-hidden rounded-2xl">
-        <motion.img
-          src={item.image}
-          alt={item.title}
-          className={`object-contain ${isCenter ? "h-[200px] w-auto md:h-[220px]" : "h-[120px] w-auto opacity-70"}`}
-          whileHover={{ scale: 1.07 }}
-          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-        />
-      </div>
-      {isCenter && (
-        <>
-          <h3 className="mt-3 [font-family:'EB_Garamond',Helvetica] text-center text-2xl font-semibold leading-8 text-[#516228]">
-            {item.title}
-          </h3>
-          <p className="mt-2 max-w-[272px] text-center [font-family:'Inter',Helvetica] text-base font-normal leading-6 text-[#4a5565]">
-            {item.description}
-          </p>
-        </>
-      )}
     </div>
   );
 }
