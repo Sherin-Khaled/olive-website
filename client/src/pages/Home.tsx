@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { Mail, Phone, MessageCircle, MapPin, Leaf, ShieldCheck, HeartHandshake } from "lucide-react";
 import { Carousel } from "@/components/shared/Carousel";
 import { greenOlives, certifications, stats } from "@/lib/productData";
-import { StatCard, CertCard } from "@/components/shared/Bits";
+import { StatCard, CertCard, IconCircle, GradientButton, BRAND_GRADIENT } from "@/components/shared/Bits";
 
 const journeyImages = [
   "/figmaAssets/imagewithfallback.png",
@@ -39,21 +39,21 @@ export default function Home() {
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link href="/export">
-              <button className="rounded-md bg-[#4f6027] px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-white transition-transform hover:scale-[1.02]" data-testid="button-hero-quote">
+              <GradientButton testId="button-hero-quote" asLink>
                 Request Bulk Quote
-              </button>
+              </GradientButton>
             </Link>
             <Link href="/products">
-              <button className="rounded-md border border-white/70 bg-transparent px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-white transition-colors hover:bg-white/10" data-testid="button-hero-products">
+              <span className="inline-flex cursor-pointer items-center justify-center rounded-md border border-white/70 bg-transparent px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-white transition-colors hover:bg-white/10" data-testid="button-hero-products">
                 Browse Products
-              </button>
+              </span>
             </Link>
           </div>
         </div>
       </section>
 
       {/* 2. Our Product Range */}
-      <section className="w-full bg-[#f5f1e8] px-4 py-20 sm:px-6 lg:px-8">
+      <section className="w-full bg-[#F4F6EE] px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto w-full max-w-[1248px]">
           <div className="text-center">
             <h2 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">
@@ -76,21 +76,28 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 3. Al Baraka By Numbers */}
-      <section className="relative w-full overflow-hidden bg-[#d0d8b6] px-4 py-20 sm:px-6 lg:px-8">
-        <div className="mx-auto w-full max-w-[1248px]">
-          <div className="text-center">
+      {/* 3. Al Baraka By Numbers (image right) */}
+      <section className="relative w-full overflow-hidden bg-[#F4F6EE] px-4 py-20 sm:px-6 lg:px-8">
+        <div className="mx-auto grid w-full max-w-[1248px] grid-cols-1 items-center gap-12 lg:grid-cols-2">
+          <div>
             <h2 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">
               Al Baraka By Numbers
             </h2>
-            <p className="mt-2 [font-family:'Inter',Helvetica] text-sm text-neutral-700">
+            <p className="mt-3 [font-family:'Inter',Helvetica] text-sm text-neutral-700">
               Trusted quality backed by decades of experience and international reach
             </p>
+            <div className="mt-8 grid grid-cols-2 gap-8">
+              {stats.map(s => (
+                <StatCard key={s.label} value={s.value} label={s.label} />
+              ))}
+            </div>
           </div>
-          <div className="mx-auto mt-12 grid max-w-3xl grid-cols-2 gap-8 sm:grid-cols-4">
-            {stats.map(s => (
-              <StatCard key={s.label} value={s.value} label={s.label} />
-            ))}
+          <div className="overflow-hidden rounded-2xl shadow-md">
+            <img
+              src="/figmaAssets/imagewithfallback.png"
+              alt="Olive farm"
+              className="h-full max-h-[440px] w-full object-cover"
+            />
           </div>
         </div>
       </section>
@@ -147,7 +154,7 @@ export default function Home() {
       </section>
 
       {/* 6. Why Choose Al Baraka */}
-      <section className="w-full bg-[#d0d8b6] px-4 py-20 sm:px-6 lg:px-8">
+      <section className="w-full bg-[#F4F6EE] px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto w-full max-w-[1248px]">
           <div className="text-center">
             <h2 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">
@@ -159,13 +166,15 @@ export default function Home() {
           </div>
           <div className="mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-6 md:grid-cols-3">
             {[
-              { icon: <Leaf className="h-6 w-6 text-[#4f6027]" />, title: "Sustainable Farming", body: "We practice sustainable agriculture to protect the environment for future generations." },
-              { icon: <ShieldCheck className="h-6 w-6 text-[#4f6027]" />, title: "Premium Quality", body: "Every olive is hand-selected and processed to ensure the highest quality standards." },
-              { icon: <HeartHandshake className="h-6 w-6 text-[#4f6027]" />, title: "Customer Centric", body: "We work closely with each customer to deliver tailored solutions for their unique needs." },
+              { icon: <Leaf className="h-6 w-6" />, title: "Sustainable Farming", body: "We practice sustainable agriculture to protect the environment for future generations." },
+              { icon: <ShieldCheck className="h-6 w-6" />, title: "Premium Quality", body: "Every olive is hand-selected and processed to ensure the highest quality standards." },
+              { icon: <HeartHandshake className="h-6 w-6" />, title: "Customer Centric", body: "We work closely with each customer to deliver tailored solutions for their unique needs." },
             ].map(c => (
               <div key={c.title} className="rounded-xl bg-white p-6 text-center shadow-sm">
-                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#e9efd6]">{c.icon}</div>
-                <h3 className="[font-family:'Inter',Helvetica] text-base font-semibold text-neutral-900">{c.title}</h3>
+                <div className="flex justify-center">
+                  <IconCircle size="lg">{c.icon}</IconCircle>
+                </div>
+                <h3 className="mt-4 [font-family:'Inter',Helvetica] text-base font-semibold text-neutral-900">{c.title}</h3>
                 <p className="mt-2 [font-family:'Inter',Helvetica] text-sm text-neutral-600">{c.body}</p>
               </div>
             ))}
@@ -186,14 +195,16 @@ export default function Home() {
           </div>
           <div className="mx-auto mt-12 grid max-w-4xl grid-cols-2 gap-5 sm:grid-cols-4">
             {[
-              { icon: <Mail className="h-5 w-5 text-[#4f6027]" />, title: "Email", value: "info@al-baraka-olives.com" },
-              { icon: <Phone className="h-5 w-5 text-[#4f6027]" />, title: "Phone", value: "+20 123 456 7890" },
-              { icon: <MessageCircle className="h-5 w-5 text-[#4f6027]" />, title: "WhatsApp", value: "+20 1010008002" },
-              { icon: <MapPin className="h-5 w-5 text-[#4f6027]" />, title: "Location", value: "Cairo, Egypt" },
+              { icon: <Mail className="h-5 w-5" />, title: "Email", value: "info@al-baraka-olives.com" },
+              { icon: <Phone className="h-5 w-5" />, title: "Phone", value: "+20 123 456 7890" },
+              { icon: <MessageCircle className="h-5 w-5" />, title: "WhatsApp", value: "+20 1010008002" },
+              { icon: <MapPin className="h-5 w-5" />, title: "Location", value: "Cairo, Egypt" },
             ].map(c => (
               <div key={c.title} className="rounded-xl border border-neutral-200 bg-white p-5 text-center shadow-sm" data-testid={`contact-${c.title.toLowerCase()}`}>
-                <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#e9efd6]">{c.icon}</div>
-                <h4 className="[font-family:'Inter',Helvetica] text-sm font-semibold text-neutral-900">{c.title}</h4>
+                <div className="flex justify-center">
+                  <IconCircle>{c.icon}</IconCircle>
+                </div>
+                <h4 className="mt-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-neutral-900">{c.title}</h4>
                 <p className="mt-1 break-words [font-family:'Inter',Helvetica] text-xs text-neutral-600">{c.value}</p>
               </div>
             ))}

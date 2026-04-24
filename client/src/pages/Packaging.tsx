@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { cansSizes, jarSizes, pouchSizes } from "@/lib/productData";
-import { SizeCard } from "@/components/shared/Bits";
+import { SizeCard, GradientButton, BRAND_GRADIENT } from "@/components/shared/Bits";
 
 const galleryImages = [
   "/figmaAssets/container.svg",
@@ -16,9 +16,9 @@ export default function Packaging() {
     <>
       {/* 1. Hero */}
       <section
-        className="relative w-full bg-[#d0d8b6]"
+        className="relative w-full bg-[#F4F6EE]"
         style={{
-          backgroundImage: `linear-gradient(rgba(208,216,182,0.85), rgba(208,216,182,0.85)), url('/figmaAssets/imagewithfallback.png')`,
+          backgroundImage: `linear-gradient(rgba(244,246,238,0.85), rgba(244,246,238,0.85)), url('/figmaAssets/imagewithfallback.png')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
@@ -34,13 +34,11 @@ export default function Packaging() {
             Our packaging solutions are designed to meet retail, food service, and bulk export requirements.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <button className="rounded-md bg-[#4f6027] px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-white" data-testid="button-browse-packaging">
-              Browse Packaging Types
-            </button>
+            <GradientButton testId="button-browse-packaging">Browse Packaging Types</GradientButton>
             <Link href="/export">
-              <button className="rounded-md border border-[#4f6027] bg-white/60 px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-[#4f6027]" data-testid="button-packaging-quote">
+              <span className="inline-flex cursor-pointer items-center justify-center rounded-md border border-[#4f6027] bg-white/60 px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-[#4f6027]" data-testid="button-packaging-quote">
                 Request Export Quote
-              </button>
+              </span>
             </Link>
           </div>
         </div>
@@ -59,8 +57,8 @@ export default function Packaging() {
         </div>
       </section>
 
-      {/* 3. CANS */}
-      <section className="w-full bg-[#d0d8b6] px-4 py-16 sm:px-6 lg:px-8">
+      {/* 3. CANS — light green section, transparent cards */}
+      <section className="w-full bg-[#F4F6EE] px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto w-full max-w-[1248px]">
           <div className="text-center">
             <h2 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">
@@ -72,7 +70,7 @@ export default function Packaging() {
           </div>
           <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
             {cansSizes.map(c => (
-              <SizeCard key={c.label} label={c.label} sub={c.sub} />
+              <SizeCard key={c.label} label={c.label} sub={c.sub} transparent />
             ))}
           </div>
         </div>
@@ -97,8 +95,8 @@ export default function Packaging() {
         </div>
       </section>
 
-      {/* 5. Flexible Pouches / Dry Pack */}
-      <section className="w-full bg-[#d0d8b6] px-4 py-16 sm:px-6 lg:px-8">
+      {/* 5. Flexible Pouches / Dry Pack — light green, transparent cards */}
+      <section className="w-full bg-[#F4F6EE] px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto w-full max-w-[1248px]">
           <div className="text-center">
             <h2 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">
@@ -110,29 +108,29 @@ export default function Packaging() {
           </div>
           <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
             {pouchSizes.map(p => (
-              <SizeCard key={p.label} label={p.label} sub={p.sub} />
+              <SizeCard key={p.label} label={p.label} sub={p.sub} transparent />
             ))}
           </div>
         </div>
       </section>
 
       {/* 6. CTA */}
-      <section className="w-full bg-[#4f6027] px-4 py-16 sm:px-6 lg:px-8">
+      <section className="w-full px-4 py-16 sm:px-6 lg:px-8" style={{ background: BRAND_GRADIENT }}>
         <div className="mx-auto w-full max-w-[1248px] text-center text-white">
           <h2 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium sm:text-4xl">Need custom packaging solutions?</h2>
-          <p className="mx-auto mt-3 max-w-2xl [font-family:'Inter',Helvetica] text-sm text-white/85">
+          <p className="mx-auto mt-3 max-w-2xl [font-family:'Inter',Helvetica] text-sm text-white/90">
             We provide flexible packaging formats with private labeling and export-ready standards.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <Link href="/export">
-              <button className="rounded-md bg-white px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-[#4f6027]">
+              <span className="inline-flex cursor-pointer items-center justify-center rounded-md bg-white px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-[#4f6027]">
                 Request Export Quote
-              </button>
+              </span>
             </Link>
             <Link href="/contact">
-              <button className="rounded-md border border-white/70 bg-transparent px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-white">
+              <span className="inline-flex cursor-pointer items-center justify-center rounded-md border border-white/70 bg-transparent px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-white">
                 Contact Us
-              </button>
+              </span>
             </Link>
           </div>
         </div>

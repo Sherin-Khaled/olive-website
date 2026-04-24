@@ -1,13 +1,13 @@
 import { Link } from "wouter";
 import { Leaf, Droplet, Sprout, Factory, Sun, Settings, Package, Ship, Globe } from "lucide-react";
 import { stats, certifications } from "@/lib/productData";
-import { StatCard, CertCard, StepCard } from "@/components/shared/Bits";
+import { StatCard, CertCard, StepCard, IconCircle, BRAND_GRADIENT } from "@/components/shared/Bits";
 
 const capabilities = [
-  { icon: <Leaf className="h-5 w-5 text-[#4f6027]" />, title: "Premium Olives", body: "Green, black, and Kalamata olives in various sizes including whole, pitted, sliced, and stuffed." },
-  { icon: <Droplet className="h-5 w-5 text-[#4f6027]" />, title: "Olive Oil", body: "Extra virgin and virgin olive oil extracted from the finest olives using cold-press methods." },
-  { icon: <Sprout className="h-5 w-5 text-[#4f6027]" />, title: "Pickled Vegetables", body: "Traditional Egyptian pickles including peppers, cucumbers, lemons, and mixed vegetables." },
-  { icon: <Factory className="h-5 w-5 text-[#4f6027]" />, title: "Production Capacity", body: "With more processing facilities and reliable supply chains across markets worldwide." },
+  { icon: <Leaf className="h-5 w-5" />, title: "Premium Olives", body: "Green, black, and Kalamata olives in various sizes including whole, pitted, sliced, and stuffed." },
+  { icon: <Droplet className="h-5 w-5" />, title: "Olive Oil", body: "Extra virgin and virgin olive oil extracted from the finest olives using cold-press methods." },
+  { icon: <Sprout className="h-5 w-5" />, title: "Pickled Vegetables", body: "Traditional Egyptian pickles including peppers, cucumbers, lemons, and mixed vegetables." },
+  { icon: <Factory className="h-5 w-5" />, title: "Production Capacity", body: "With more processing facilities and reliable supply chains across markets worldwide." },
 ];
 
 const farmToTable = [
@@ -47,7 +47,7 @@ export default function About() {
         <div className="mx-auto grid w-full max-w-[1248px] grid-cols-1 items-center gap-10 lg:grid-cols-2">
           <div className="flex gap-6">
             <div className="flex flex-col items-center pt-2">
-              <div className="h-3 w-3 rounded-full bg-[#4f6027]" />
+              <div className="h-3 w-3 rounded-full" style={{ background: BRAND_GRADIENT }} />
               <div className="mt-1 w-px flex-1 bg-[#4f6027]/40" />
               <div className="mt-1 h-3 w-3 rounded-full bg-[#4f6027]/40" />
               <div className="mt-1 w-px flex-1 bg-[#4f6027]/40" />
@@ -67,21 +67,28 @@ export default function About() {
         </div>
       </section>
 
-      {/* 3. Al Baraka By Numbers */}
-      <section className="relative w-full overflow-hidden bg-[#d0d8b6] px-4 py-20 sm:px-6 lg:px-8">
-        <div className="mx-auto w-full max-w-[1248px]">
-          <div className="text-center">
+      {/* 3. Al Baraka By Numbers (image right) */}
+      <section className="relative w-full overflow-hidden bg-[#F4F6EE] px-4 py-20 sm:px-6 lg:px-8">
+        <div className="mx-auto grid w-full max-w-[1248px] grid-cols-1 items-center gap-12 lg:grid-cols-2">
+          <div>
             <h2 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">
               Al Baraka By Numbers
             </h2>
-            <p className="mt-2 [font-family:'Inter',Helvetica] text-sm text-neutral-700">
+            <p className="mt-3 [font-family:'Inter',Helvetica] text-sm text-neutral-700">
               Trusted quality backed by decades of experience and international reach
             </p>
+            <div className="mt-8 grid grid-cols-2 gap-8">
+              {stats.map(s => (
+                <StatCard key={s.label} value={s.value} label={s.label} />
+              ))}
+            </div>
           </div>
-          <div className="mx-auto mt-12 grid max-w-3xl grid-cols-2 gap-8 sm:grid-cols-4">
-            {stats.map(s => (
-              <StatCard key={s.label} value={s.value} label={s.label} />
-            ))}
+          <div className="overflow-hidden rounded-2xl shadow-md">
+            <img
+              src="/figmaAssets/imagewithfallback.png"
+              alt="Al Baraka olive operation"
+              className="h-full max-h-[440px] w-full object-cover"
+            />
           </div>
         </div>
       </section>
@@ -101,7 +108,7 @@ export default function About() {
             {capabilities.map(c => (
               <div key={c.title} className="rounded-xl border border-neutral-200 bg-white p-6 shadow-sm">
                 <div className="flex items-start gap-4">
-                  <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-[#e9efd6]">{c.icon}</div>
+                  <IconCircle>{c.icon}</IconCircle>
                   <div>
                     <h3 className="[font-family:'Inter',Helvetica] text-base font-semibold text-neutral-900">{c.title}</h3>
                     <p className="mt-1 [font-family:'Inter',Helvetica] text-sm text-neutral-600">{c.body}</p>
@@ -114,7 +121,7 @@ export default function About() {
       </section>
 
       {/* 5. Certifications & Standards */}
-      <section className="w-full bg-[#d0d8b6] px-4 py-16 sm:px-6 lg:px-8">
+      <section className="w-full bg-[#F4F6EE] px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto w-full max-w-[1248px]">
           <div className="text-center">
             <h2 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">
@@ -126,7 +133,7 @@ export default function About() {
           </div>
           <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {certifications.map(c => (
-              <CertCard key={c.code} code={c.code} desc={c.desc} />
+              <CertCard key={c.code} code={c.code} desc={c.desc} transparent />
             ))}
           </div>
         </div>
@@ -159,13 +166,13 @@ export default function About() {
       </section>
 
       {/* 7. Global Presence */}
-      <section className="w-full bg-[#4f6027] px-4 py-16 sm:px-6 lg:px-8">
+      <section className="w-full px-4 py-16 sm:px-6 lg:px-8" style={{ background: BRAND_GRADIENT }}>
         <div className="mx-auto w-full max-w-[1248px]">
           <div className="flex items-center justify-center gap-2 text-white">
             <Globe className="h-5 w-5" />
             <h2 className="[font-family:'EB_Garamond',Helvetica] text-2xl font-medium sm:text-3xl">Global Presence</h2>
           </div>
-          <p className="mt-2 text-center [font-family:'Inter',Helvetica] text-sm text-white/80">
+          <p className="mt-2 text-center [font-family:'Inter',Helvetica] text-sm text-white/90">
             Exporting premium Egyptian olives to over 35 countries across 4 continents
           </p>
           <div className="mx-auto mt-10 grid max-w-3xl grid-cols-1 gap-6 sm:grid-cols-3">
@@ -193,14 +200,17 @@ export default function About() {
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <Link href="/export">
-              <button className="rounded-md bg-[#4f6027] px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-white">
+              <span
+                className="inline-flex cursor-pointer items-center justify-center rounded-md px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-white shadow-[0_8px_18px_-8px_rgba(79,96,39,0.55)] transition-transform hover:scale-[1.02]"
+                style={{ background: BRAND_GRADIENT }}
+              >
                 Request Export Quote
-              </button>
+              </span>
             </Link>
             <Link href="/contact">
-              <button className="rounded-md border border-[#4f6027] bg-transparent px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-[#4f6027]">
+              <span className="inline-flex cursor-pointer items-center justify-center rounded-md border border-[#4f6027] bg-transparent px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-[#4f6027]">
                 Contact Us
-              </button>
+              </span>
             </Link>
           </div>
         </div>

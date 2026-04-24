@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { ClipboardList, FileSearch, Truck, MapPin, Ship, Tag } from "lucide-react";
+import { ClipboardList, FileSearch, Truck, MapPin, Ship, Tag, Package } from "lucide-react";
 import { exportRegions, certifications } from "@/lib/productData";
-import { CertCard, StepCard } from "@/components/shared/Bits";
+import { CertCard, Timeline, IconCircle, GradientButton, BRAND_GRADIENT } from "@/components/shared/Bits";
 
 const exportProducts = [
   "/figmaAssets/green-olives-1.png",
@@ -24,7 +24,7 @@ export default function Export() {
 
   return (
     <>
-      {/* 1. Hero */}
+      {/* 1. Hero — left aligned */}
       <section
         className="relative w-full"
         style={{
@@ -33,27 +33,35 @@ export default function Export() {
           backgroundPosition: "center",
         }}
       >
-        <div className="mx-auto flex min-h-[360px] w-full max-w-[1248px] flex-col items-center justify-center px-6 py-20 text-center text-white">
-          <h1 className="[font-family:'EB_Garamond',Helvetica] text-4xl font-medium leading-tight sm:text-5xl">
+        <div className="mx-auto flex min-h-[420px] w-full max-w-[1248px] flex-col justify-center px-6 py-20 text-left text-white">
+          <h1 className="[font-family:'EB_Garamond',Helvetica] text-4xl font-medium leading-tight sm:text-5xl lg:text-6xl">
             Premium Egyptian Olives
             <br />
-            Delivered Worldwide
+            Delivered{" "}
+            <span
+              className="bg-clip-text text-transparent"
+              style={{
+                backgroundImage: "linear-gradient(45deg, #D0D8B6, #F4F6EE)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+              }}
+            >
+              Worldwide
+            </span>
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl [font-family:'Inter',Helvetica] text-sm text-white/85">
+          <p className="mt-4 max-w-2xl [font-family:'Inter',Helvetica] text-sm text-white/90 sm:text-base">
             From farm to your market — trusted export quality for retailers, distributors, and food service partners worldwide.
           </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <button className="rounded-md bg-[#4f6027] px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-white" data-testid="button-export-quote">
-              Request Export Quote
-            </button>
-            <button className="rounded-md border border-white/70 bg-transparent px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-white" data-testid="button-export-start">
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <GradientButton testId="button-export-quote">Request Export Quote</GradientButton>
+            <span className="inline-flex cursor-pointer items-center justify-center rounded-md border border-white/70 bg-transparent px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-white transition-colors hover:bg-white/10" data-testid="button-export-start">
               Start Export
-            </button>
+            </span>
           </div>
         </div>
       </section>
 
-      {/* 2. Our Export Process */}
+      {/* 2. Our Export Process — Timeline */}
       <section className="w-full bg-white px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto w-full max-w-[1248px]">
           <div className="text-center">
@@ -61,23 +69,24 @@ export default function Export() {
               Our Export Process
             </h2>
             <p className="mt-2 [font-family:'Inter',Helvetica] text-sm text-neutral-600">
-              Orders, containers, and Bilkadi — from cradle to delivery
+              A simple, transparent process from inquiry to global delivery
             </p>
           </div>
-          <div className="mx-auto mt-10 grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-3">
-            {[
-              { icon: <ClipboardList className="h-5 w-5" />, title: "Inquiry & Requirements", description: "Quotation, pricing & MOQ inquiry" },
-              { icon: <FileSearch className="h-5 w-5" />, title: "Sample & Approval", description: "Product samples & approval" },
-              { icon: <Truck className="h-5 w-5" />, title: "Production & Shipping", description: "Production, packaging & dispatch" },
-            ].map(s => (
-              <StepCard key={s.title} icon={s.icon} title={s.title} description={s.description} />
-            ))}
+          <div className="mx-auto mt-12 max-w-5xl">
+            <Timeline
+              steps={[
+                { icon: <ClipboardList className="h-5 w-5" />, title: "Inquiry & Requirements", description: "Quotation, pricing & MOQ inquiry" },
+                { icon: <FileSearch className="h-5 w-5" />, title: "Sample & Approval", description: "Product samples & approval" },
+                { icon: <Package className="h-5 w-5" />, title: "Production & Packaging", description: "Customised production & quality checks" },
+                { icon: <Truck className="h-5 w-5" />, title: "Shipping & Delivery", description: "Worldwide shipping & on-time dispatch" },
+              ]}
+            />
           </div>
         </div>
       </section>
 
-      {/* 3. Products Available for Export */}
-      <section className="w-full bg-[#d0d8b6] px-4 py-16 sm:px-6 lg:px-8">
+      {/* 3. Products Available for Export — light green section */}
+      <section className="w-full bg-[#F4F6EE] px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto w-full max-w-[1248px]">
           <div className="text-center">
             <h2 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">
@@ -95,9 +104,7 @@ export default function Export() {
             ))}
           </div>
           <div className="mt-8 text-center">
-            <button className="rounded-md bg-[#1f3d2b] px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-white">
-              Request Export Quote
-            </button>
+            <GradientButton>Request Export Quote</GradientButton>
           </div>
         </div>
       </section>
@@ -106,8 +113,8 @@ export default function Export() {
       <section className="w-full bg-white px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto grid w-full max-w-[1248px] grid-cols-1 items-center gap-10 lg:grid-cols-2">
           <div>
-            <div className="mb-3 flex items-center gap-2">
-              <Tag className="h-5 w-5 text-[#4f6027]" />
+            <div className="mb-3 flex items-center gap-3">
+              <IconCircle><Tag className="h-5 w-5" /></IconCircle>
               <h2 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">
                 Private Label & Custom Branding
               </h2>
@@ -115,9 +122,9 @@ export default function Export() {
             <p className="mt-3 [font-family:'Inter',Helvetica] text-sm text-neutral-600">
               We offer private label services for your brand, including custom packaging, design, and product specifications tailored to your market needs.
             </p>
-            <button className="mt-6 rounded-md bg-[#1f3d2b] px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-white">
-              Request Private Label
-            </button>
+            <div className="mt-6">
+              <GradientButton>Request Private Label</GradientButton>
+            </div>
           </div>
           <div className="overflow-hidden rounded-2xl">
             <img src="/figmaAssets/imagewithfallback.png" alt="Private label" className="h-full w-full object-cover" />
@@ -125,25 +132,25 @@ export default function Export() {
         </div>
       </section>
 
-      {/* 5. Packaging Solutions */}
-      <section className="w-full bg-[#f5f1e8] px-4 py-16 sm:px-6 lg:px-8">
+      {/* 5. Packaging Solutions — light green, transparent cards */}
+      <section className="w-full bg-[#F4F6EE] px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto w-full max-w-[1248px]">
           <div className="text-center">
             <h2 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">
               Packaging Solutions
             </h2>
-            <p className="mt-2 [font-family:'Inter',Helvetica] text-sm text-neutral-600">
+            <p className="mt-2 [font-family:'Inter',Helvetica] text-sm text-neutral-700">
               Flexible packaging formats designed for retail, food service, and bulk distribution.
             </p>
           </div>
           <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
             {packagingSolutions.map(p => (
-              <div key={p.label} className="rounded-xl border border-neutral-200 bg-white p-5 text-center shadow-sm">
-                <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-[#e9efd6]">
-                  <Tag className="h-5 w-5 text-[#4f6027]" />
+              <div key={p.label} className="rounded-xl bg-transparent p-5 text-center">
+                <div className="flex justify-center">
+                  <IconCircle><Tag className="h-5 w-5" /></IconCircle>
                 </div>
-                <div className="[font-family:'Inter',Helvetica] text-sm font-semibold text-neutral-900">{p.label}</div>
-                <div className="mt-1 [font-family:'Inter',Helvetica] text-xs text-neutral-500">{p.sub}</div>
+                <div className="mt-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-neutral-900">{p.label}</div>
+                <div className="mt-1 [font-family:'Inter',Helvetica] text-xs text-neutral-600">{p.sub}</div>
               </div>
             ))}
           </div>
@@ -151,7 +158,7 @@ export default function Export() {
       </section>
 
       {/* 6. Global Reach */}
-      <section className="w-full bg-[#f5f1e8] px-4 py-16 sm:px-6 lg:px-8">
+      <section className="w-full bg-white px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto w-full max-w-[1248px]">
           <div className="text-center">
             <h2 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">
@@ -164,8 +171,8 @@ export default function Export() {
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {exportRegions.map(r => (
               <div key={r.region} className="rounded-xl border border-neutral-200 bg-white p-5 shadow-sm">
-                <div className="flex items-center gap-2">
-                  <MapPin className="h-4 w-4 text-[#4f6027]" />
+                <div className="flex items-center gap-3">
+                  <IconCircle size="sm"><MapPin className="h-4 w-4" /></IconCircle>
                   <h4 className="[font-family:'Inter',Helvetica] text-base font-semibold text-neutral-900">{r.region}</h4>
                 </div>
                 <ul className="mt-3 grid grid-cols-2 gap-1 [font-family:'Inter',Helvetica] text-xs text-neutral-600">
@@ -180,24 +187,24 @@ export default function Export() {
       </section>
 
       {/* 7. Shipping & Logistics */}
-      <section className="w-full bg-white px-4 py-16 sm:px-6 lg:px-8">
+      <section className="w-full bg-[#F4F6EE] px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto grid w-full max-w-[1248px] grid-cols-1 items-center gap-10 lg:grid-cols-2">
           <div>
-            <div className="mb-3 flex items-center gap-2">
-              <Ship className="h-5 w-5 text-[#4f6027]" />
+            <div className="mb-3 flex items-center gap-3">
+              <IconCircle><Ship className="h-5 w-5" /></IconCircle>
               <h2 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">
                 Shipping & Logistics
               </h2>
             </div>
-            <p className="mt-2 [font-family:'Inter',Helvetica] text-sm text-neutral-600">
+            <p className="mt-2 [font-family:'Inter',Helvetica] text-sm text-neutral-700">
               Comprehensive logistics support for seamless international delivery.
             </p>
-            <div className="mt-6 rounded-xl border border-neutral-200 bg-white p-5 shadow-sm">
-              <div className="flex items-center gap-2">
-                <Truck className="h-5 w-5 text-[#4f6027]" />
+            <div className="mt-6 rounded-xl bg-white/70 p-5 shadow-sm">
+              <div className="flex items-center gap-3">
+                <IconCircle size="sm"><Truck className="h-4 w-4" /></IconCircle>
                 <h4 className="[font-family:'Inter',Helvetica] text-base font-semibold text-neutral-900">5 Flexible Shipping Options</h4>
               </div>
-              <p className="mt-2 [font-family:'Inter',Helvetica] text-sm text-neutral-600">
+              <p className="mt-2 [font-family:'Inter',Helvetica] text-sm text-neutral-700">
                 Sea freight, air freight, and land transport solutions tailored to your timeline and budget requirements.
               </p>
             </div>
@@ -228,22 +235,22 @@ export default function Export() {
       </section>
 
       {/* 9. CTA */}
-      <section className="w-full bg-[#4f6027] px-4 py-16 sm:px-6 lg:px-8">
+      <section className="w-full px-4 py-16 sm:px-6 lg:px-8" style={{ background: BRAND_GRADIENT }}>
         <div className="mx-auto w-full max-w-[1248px] text-center text-white">
           <h2 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium sm:text-4xl">Ready to Start Your Export Journey?</h2>
-          <p className="mx-auto mt-3 max-w-2xl [font-family:'Inter',Helvetica] text-sm text-white/85">
+          <p className="mx-auto mt-3 max-w-2xl [font-family:'Inter',Helvetica] text-sm text-white/90">
             Contact our export team to discuss your requirements and receive a personalized quote.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <Link href="/contact">
-              <button className="rounded-md bg-white px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-[#4f6027]">
+              <span className="inline-flex cursor-pointer items-center justify-center rounded-md bg-white px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-[#4f6027]">
                 Request Export Quote
-              </button>
+              </span>
             </Link>
             <Link href="/contact">
-              <button className="rounded-md border border-white/70 bg-transparent px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-white">
+              <span className="inline-flex cursor-pointer items-center justify-center rounded-md border border-white/70 bg-transparent px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-white">
                 Contact Us
-              </button>
+              </span>
             </Link>
           </div>
         </div>
@@ -276,7 +283,12 @@ export default function Export() {
               <input placeholder="Country" className="rounded-md border border-neutral-300 px-3 py-2 text-sm" data-testid="input-export-country" />
             </div>
             <textarea required rows={4} placeholder="Your requirements…" className="mt-4 w-full rounded-md border border-neutral-300 px-3 py-2 text-sm" data-testid="input-export-message" />
-            <button type="submit" className="mt-5 w-full rounded-md bg-[#4f6027] py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-white" data-testid="button-export-submit">
+            <button
+              type="submit"
+              className="mt-5 w-full rounded-md py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-white transition-transform hover:scale-[1.01]"
+              style={{ background: BRAND_GRADIENT }}
+              data-testid="button-export-submit"
+            >
               {submitted ? "Sent — thank you!" : "Send Inquiry"}
             </button>
           </form>

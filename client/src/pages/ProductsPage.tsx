@@ -2,58 +2,42 @@ import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
 import { Carousel } from "@/components/shared/Carousel";
 import { greenOlives, blackOlives, packagingOptions } from "@/lib/productData";
-import { CTABand } from "@/components/shared/CTABand";
-
-const heroProducts = [
-  "/figmaAssets/imagewithfallback.png",
-  "/figmaAssets/black-olives-1-1.png",
-  "/figmaAssets/jalepeno-1.png",
-  "/figmaAssets/jalepeno-3.png",
-  "/figmaAssets/imagewithfallback.png",
-];
-
-const stuffedRow = [
-  { color: "bg-rose-100", img: "/figmaAssets/jalepeno-1.png" },
-  { color: "bg-orange-100", img: "/figmaAssets/jalepeno-2-1.png" },
-  { color: "bg-emerald-100", img: "/figmaAssets/jalepeno-3.png" },
-  { color: "bg-yellow-100", img: "/figmaAssets/jalepeno-4.png" },
-  { color: "bg-pink-100", img: "/figmaAssets/jalepeno-1.png" },
-];
+import { GradientButton, BRAND_GRADIENT } from "@/components/shared/Bits";
+import { AnimatedStuffedOlives } from "@/components/shared/AnimatedStuffedOlives";
 
 export default function ProductsPage() {
   return (
     <>
       {/* 1. Hero */}
-      <section className="w-full bg-white px-4 pb-10 pt-16 sm:px-6 lg:px-8">
-        <div className="mx-auto w-full max-w-[1248px] text-center">
-          <p className="[font-family:'Inter',Helvetica] text-xs font-semibold uppercase tracking-[2px] text-[#4f6027]">
+      <section
+        className="relative w-full overflow-hidden"
+        style={{
+          backgroundImage: `linear-gradient(rgba(20,40,20,0.55), rgba(20,40,20,0.55)), url('/figmaAssets/imagewithfallback.png')`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
+        <div className="mx-auto flex min-h-[420px] w-full max-w-[1248px] flex-col items-center justify-center px-6 py-20 text-center text-white">
+          <p className="[font-family:'Inter',Helvetica] text-xs font-semibold uppercase tracking-[2px] text-[#d0d8b6]">
             Our Products
           </p>
-          <h1 className="mt-3 [font-family:'EB_Garamond',Helvetica] text-4xl font-medium leading-tight text-neutral-900 sm:text-5xl">
+          <h1 className="mt-3 [font-family:'EB_Garamond',Helvetica] text-4xl font-medium leading-tight sm:text-5xl">
             Premium Egyptian Olives
           </h1>
-          <p className="mx-auto mt-4 max-w-3xl [font-family:'Inter',Helvetica] text-base text-neutral-600">
+          <p className="mx-auto mt-4 max-w-3xl [font-family:'Inter',Helvetica] text-base text-white/85">
             From whole green to stuffed varieties, pickled vegetables, and premium olive oil — explore our full range of authentic Mediterranean flavors
           </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
             <Link href="/catalog">
-              <button className="rounded-md bg-[#4f6027] px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-white transition-transform hover:scale-[1.02]" data-testid="button-products-viewall">
+              <GradientButton testId="button-products-viewall" asLink>
                 View All Products
-              </button>
+              </GradientButton>
             </Link>
             <Link href="/export">
-              <button className="rounded-md border border-[#4f6027] bg-transparent px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-[#4f6027] transition-colors hover:bg-[#e9efd6]" data-testid="button-products-quote">
+              <span className="inline-flex cursor-pointer items-center justify-center rounded-md border border-white/70 bg-transparent px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-white transition-colors hover:bg-white/10" data-testid="button-products-quote">
                 Request Quote
-              </button>
+              </span>
             </Link>
-          </div>
-          {/* Product image row */}
-          <div className="mx-auto mt-10 flex max-w-4xl items-end justify-center gap-3 overflow-hidden">
-            {heroProducts.map((src, i) => (
-              <div key={i} className="h-28 w-28 flex-shrink-0 overflow-hidden rounded-full bg-[#f5f1e8] sm:h-32 sm:w-32">
-                <img src={src} alt={`product ${i}`} className="h-full w-full object-cover" />
-              </div>
-            ))}
           </div>
         </div>
       </section>
@@ -80,14 +64,11 @@ export default function ProductsPage() {
           <div className="mt-10">
             <Carousel items={greenOlives} />
           </div>
-          <p className="mt-6 text-center [font-family:'Inter',Helvetica] text-xs text-neutral-500">
-            Drag or swipe to explore varieties
-          </p>
         </div>
       </section>
 
       {/* 3. Black Olives */}
-      <section className="w-full bg-[#f5f1e8] px-4 py-20 sm:px-6 lg:px-8">
+      <section className="w-full bg-[#F4F6EE] px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto w-full max-w-[1248px]">
           <div className="text-center">
             <p className="[font-family:'Inter',Helvetica] text-xs font-semibold uppercase tracking-[2px] text-[#4f6027]">
@@ -125,31 +106,30 @@ export default function ProductsPage() {
               Our premium stuffed olives are carefully selected and filled with high-quality ingredients to deliver rich flavor and consistent quality. Designed for retail, food service, and export markets.
             </p>
           </div>
-          <div className="mx-auto mt-12 flex max-w-4xl items-center justify-center gap-4 overflow-x-auto pb-2 sm:gap-8">
-            {stuffedRow.map((s, i) => (
-              <div key={i} className={`flex h-28 w-28 flex-shrink-0 items-center justify-center rounded-full ${s.color} transition-transform hover:scale-110`}>
-                <img src={s.img} alt={`stuffed ${i}`} className="h-20 w-20 object-contain" />
-              </div>
-            ))}
-          </div>
+          <AnimatedStuffedOlives />
         </div>
       </section>
 
-      {/* 5. Specialties */}
-      <section className="w-full bg-[#d0d8b6] px-4 py-20 sm:px-6 lg:px-8">
-        <div className="mx-auto grid w-full max-w-[1248px] grid-cols-1 items-center gap-10 lg:grid-cols-2">
-          <div className="overflow-hidden rounded-2xl">
+      {/* 5. Specialties — split background (left #F4F6EE / right #D0D8B6) */}
+      <section className="relative w-full overflow-hidden">
+        {/* Split background */}
+        <div className="absolute inset-0 grid grid-cols-2">
+          <div className="bg-[#F4F6EE]" />
+          <div className="bg-[#D0D8B6]" />
+        </div>
+        <div className="relative mx-auto grid w-full max-w-[1248px] grid-cols-1 items-center gap-10 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:px-8">
+          <div className="overflow-hidden rounded-2xl shadow-md">
             <img src="/figmaAssets/pickles-1.png" alt="Specialty pickles" className="h-full w-full object-cover" />
           </div>
-          <div className="rounded-2xl bg-[#1f3d2b] p-8 text-white sm:p-10">
+          <div className="rounded-2xl bg-[#1f3d2b] p-8 text-white shadow-lg sm:p-10">
             <h3 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium sm:text-4xl">Specialties</h3>
             <p className="mt-4 [font-family:'Inter',Helvetica] text-sm text-white/85">
               We offer a diverse range of pickled products, prepared using traditional methods and carefully selected ingredients to ensure quality, flavor, and consistency across every product.
             </p>
             <Link href="/catalog">
-              <button className="mt-6 rounded-md border border-white/40 bg-transparent px-5 py-2.5 [font-family:'Inter',Helvetica] text-sm font-medium text-white transition-colors hover:bg-white/10">
+              <span className="mt-6 inline-flex cursor-pointer items-center justify-center rounded-md border border-white/40 bg-transparent px-5 py-2.5 [font-family:'Inter',Helvetica] text-sm font-medium text-white transition-colors hover:bg-white/10">
                 View Full Range
-              </button>
+              </span>
             </Link>
           </div>
         </div>
@@ -178,14 +158,12 @@ export default function ProductsPage() {
             </ul>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/packaging">
-                <button className="rounded-md bg-[#4f6027] px-5 py-2.5 [font-family:'Inter',Helvetica] text-sm font-semibold text-white">
-                  View All Packaging
-                </button>
+                <GradientButton asLink>View All Packaging</GradientButton>
               </Link>
               <Link href="/export">
-                <button className="rounded-md border border-[#4f6027] bg-transparent px-5 py-2.5 [font-family:'Inter',Helvetica] text-sm font-semibold text-[#4f6027]">
+                <span className="inline-flex cursor-pointer items-center justify-center rounded-md border border-[#4f6027] bg-transparent px-5 py-2.5 [font-family:'Inter',Helvetica] text-sm font-semibold text-[#4f6027]">
                   Request Export Quote
-                </button>
+                </span>
               </Link>
             </div>
           </div>
@@ -196,7 +174,26 @@ export default function ProductsPage() {
       </section>
 
       {/* 7. CTA */}
-      <CTABand />
+      <section className="w-full px-4 py-16 sm:px-6 lg:px-8" style={{ background: BRAND_GRADIENT }}>
+        <div className="mx-auto w-full max-w-[1248px] text-center text-white">
+          <h2 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium sm:text-4xl">Ready to Place Your Order?</h2>
+          <p className="mx-auto mt-3 max-w-2xl [font-family:'Inter',Helvetica] text-sm text-white/90">
+            Our team is ready to assist with bulk orders, custom packaging, and export logistics.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <Link href="/export">
+              <span className="inline-flex cursor-pointer items-center justify-center rounded-md bg-white px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-[#4f6027]">
+                Request Quote
+              </span>
+            </Link>
+            <Link href="/contact">
+              <span className="inline-flex cursor-pointer items-center justify-center rounded-md border border-white/70 bg-transparent px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-white">
+                Contact Sales
+              </span>
+            </Link>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

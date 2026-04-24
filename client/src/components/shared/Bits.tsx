@@ -1,6 +1,67 @@
 import { ReactNode } from "react";
 import { Check } from "lucide-react";
 
+export const BRAND_GREEN = "#4F6027";
+export const BRAND_LIGHT = "#F4F6EE";
+export const BRAND_OLIVE = "#D0D8B6";
+export const BRAND_GRADIENT = "linear-gradient(45deg, #4F6027, #6B8035)";
+
+export function IconCircle({
+  children,
+  size = "md",
+  className = "",
+}: {
+  children: ReactNode;
+  size?: "sm" | "md" | "lg";
+  className?: string;
+}) {
+  const sizeClass = size === "lg" ? "h-14 w-14" : size === "sm" ? "h-9 w-9" : "h-12 w-12";
+  return (
+    <div
+      className={`inline-flex flex-shrink-0 items-center justify-center rounded-full text-white shadow-[0_6px_12px_-4px_rgba(79,96,39,0.45)] ${sizeClass} ${className}`}
+      style={{ background: BRAND_GRADIENT }}
+    >
+      {children}
+    </div>
+  );
+}
+
+export function GradientButton({
+  children,
+  onClick,
+  type = "button",
+  className = "",
+  testId,
+  asLink = false,
+}: {
+  children: ReactNode;
+  onClick?: () => void;
+  type?: "button" | "submit";
+  className?: string;
+  testId?: string;
+  asLink?: boolean;
+}) {
+  const cls = `inline-flex items-center justify-center rounded-md px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-white shadow-[0_8px_18px_-8px_rgba(79,96,39,0.55)] transition-transform hover:scale-[1.02] ${className}`;
+  if (asLink) {
+    return (
+      <span className={cls} style={{ background: BRAND_GRADIENT }} data-testid={testId}>
+        {children}
+      </span>
+    );
+  }
+  return (
+    <button
+      type={type}
+      onClick={onClick}
+      className={cls}
+      style={{ background: BRAND_GRADIENT }}
+      data-testid={testId}
+    >
+      {children}
+    </button>
+  );
+}
+
 export function StatCard({ value, label, dark = false }: { value: string; label: string; dark?: boolean }) {
   return (
     <div className="text-center" data-testid={`stat-${value}`}>
@@ -22,16 +83,26 @@ export function StatCard({ value, label, dark = false }: { value: string; label:
   );
 }
 
-export function CertCard({ code, desc }: { code: string; desc: string }) {
+export function CertCard({
+  code,
+  desc,
+  transparent = false,
+}: {
+  code: string;
+  desc: string;
+  transparent?: boolean;
+}) {
   return (
     <div
-      className="flex flex-col items-center rounded-xl border border-neutral-200 bg-white p-6 text-center shadow-sm transition-shadow hover:shadow-md"
+      className={`flex flex-col items-center rounded-xl p-6 text-center transition-shadow hover:shadow-md ${
+        transparent ? "bg-transparent" : "border border-neutral-200 bg-white shadow-sm"
+      }`}
       data-testid={`cert-${code.toLowerCase().replace(/\s+/g, "-")}`}
     >
-      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#e9efd6]">
-        <Check className="h-6 w-6 text-[#4f6027]" />
-      </div>
-      <h3 className="[font-family:'Inter',Helvetica] text-base font-semibold text-neutral-900">{code}</h3>
+      <IconCircle>
+        <Check className="h-5 w-5" />
+      </IconCircle>
+      <h3 className="mt-3 [font-family:'Inter',Helvetica] text-base font-semibold text-neutral-900">{code}</h3>
       <p className="mt-1 [font-family:'Inter',Helvetica] text-xs text-neutral-500">{desc}</p>
     </div>
   );
@@ -48,13 +119,77 @@ export function StepCard({
 }) {
   return (
     <div className="flex flex-col items-center text-center" data-testid={`step-${title.toLowerCase()}`}>
-      <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-xl bg-[#4f6027] text-white">
-        {icon}
-      </div>
-      <h4 className="[font-family:'Inter',Helvetica] text-base font-semibold text-neutral-900">{title}</h4>
+      <IconCircle size="lg">{icon}</IconCircle>
+      <h4 className="mt-3 [font-family:'Inter',Helvetica] text-base font-semibold text-neutral-900">{title}</h4>
       {description && (
         <p className="mt-1 [font-family:'Inter',Helvetica] text-xs text-neutral-500">{description}</p>
       )}
+    </div>
+  );
+}
+
+/**
+ * Horizontal timeline with green gradient circles connected by a continuous line.
+ * On mobile collapses into a vertical timeline.
+ */
+export function Timeline({
+  steps,
+}: {
+  steps: { icon: ReactNode; title: string; description?: string }[];
+}) {
+  return (
+    <div className="relative w-full">
+      {/* Desktop: horizontal */}
+      <div className="hidden md:block">
+        <div className="relative">
+          {/* connecting line */}
+          <div
+            className="absolute left-0 right-0 top-7 h-[2px]"
+            style={{ background: "linear-gradient(90deg, rgba(79,96,39,0.15), rgba(79,96,39,0.55), rgba(79,96,39,0.15))" }}
+          />
+          <div className={`grid gap-8`} style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}>
+            {steps.map((s, i) => (
+              <div key={s.title} className="relative flex flex-col items-center text-center">
+                <div className="relative z-10 bg-white p-1 rounded-full">
+                  <IconCircle size="lg">
+                    <span className="relative flex items-center justify-center">{s.icon}</span>
+                  </IconCircle>
+                </div>
+                <div className="mt-2 inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-[#4f6027] px-2 [font-family:'Inter',Helvetica] text-xs font-semibold text-white">
+                  Step {i + 1}
+                </div>
+                <h4 className="mt-3 [font-family:'Inter',Helvetica] text-base font-semibold text-neutral-900">{s.title}</h4>
+                {s.description && (
+                  <p className="mt-1 max-w-[220px] [font-family:'Inter',Helvetica] text-xs text-neutral-500">{s.description}</p>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      {/* Mobile: vertical */}
+      <div className="md:hidden">
+        <div className="relative space-y-6 pl-12">
+          <div
+            className="absolute left-[22px] top-2 bottom-2 w-[2px]"
+            style={{ background: "linear-gradient(180deg, rgba(79,96,39,0.6), rgba(79,96,39,0.2))" }}
+          />
+          {steps.map((s, i) => (
+            <div key={s.title} className="relative">
+              <div className="absolute -left-12 top-0">
+                <IconCircle size="md">{s.icon}</IconCircle>
+              </div>
+              <div className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[#4f6027] px-2 [font-family:'Inter',Helvetica] text-[10px] font-semibold text-white">
+                Step {i + 1}
+              </div>
+              <h4 className="mt-1 [font-family:'Inter',Helvetica] text-base font-semibold text-neutral-900">{s.title}</h4>
+              {s.description && (
+                <p className="mt-1 [font-family:'Inter',Helvetica] text-xs text-neutral-500">{s.description}</p>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
@@ -63,17 +198,21 @@ export function SizeCard({
   label,
   sub,
   image,
+  transparent = false,
 }: {
   label: string;
   sub: string;
   image?: string;
+  transparent?: boolean;
 }) {
   return (
     <div
-      className="overflow-hidden rounded-xl border border-neutral-200 bg-white text-center shadow-sm transition-shadow hover:shadow-md"
+      className={`overflow-hidden rounded-xl text-center transition-shadow hover:shadow-md ${
+        transparent ? "bg-transparent" : "border border-neutral-200 bg-white shadow-sm"
+      }`}
       data-testid={`size-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
     >
-      <div className="flex h-32 items-center justify-center bg-neutral-100">
+      <div className={`flex h-32 items-center justify-center ${transparent ? "" : "bg-neutral-100"}`}>
         {image ? (
           <img src={image} alt={label} className="h-24 w-24 object-contain" />
         ) : (
@@ -108,10 +247,8 @@ export function ContactOptionCard({
       className="flex flex-col items-center rounded-xl border border-neutral-200 bg-white p-6 text-center shadow-sm transition-shadow hover:shadow-md"
       data-testid={`contact-option-${title.toLowerCase()}`}
     >
-      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#e9efd6]">
-        {icon}
-      </div>
-      <h3 className="[font-family:'Inter',Helvetica] text-lg font-semibold text-neutral-900">{title}</h3>
+      <IconCircle>{icon}</IconCircle>
+      <h3 className="mt-3 [font-family:'Inter',Helvetica] text-lg font-semibold text-neutral-900">{title}</h3>
       <p className="mt-1 [font-family:'Inter',Helvetica] text-sm text-neutral-500">{description}</p>
       <p className="mt-2 [font-family:'Inter',Helvetica] text-sm font-semibold text-[#4f6027]">{value}</p>
       <a
@@ -136,10 +273,8 @@ export function ContactInfoCard({
 }) {
   return (
     <div className="flex flex-col items-center text-center" data-testid={`info-${title.toLowerCase().replace(/\s+/g, "-")}`}>
-      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#e9efd6]">
-        {icon}
-      </div>
-      <h4 className="[font-family:'Inter',Helvetica] text-base font-semibold text-neutral-900">{title}</h4>
+      <IconCircle>{icon}</IconCircle>
+      <h4 className="mt-3 [font-family:'Inter',Helvetica] text-base font-semibold text-neutral-900">{title}</h4>
       <div className="mt-2 [font-family:'Inter',Helvetica] text-sm text-neutral-600">
         {lines.map((line, i) => (
           <div key={i}>{line}</div>
@@ -153,17 +288,21 @@ export function MiniProductCard({
   title,
   note,
   image,
+  transparent = false,
 }: {
   title: string;
   note: string;
   image: string;
+  transparent?: boolean;
 }) {
   return (
     <div
-      className="overflow-hidden rounded-xl bg-white text-center shadow-sm transition-shadow hover:shadow-md"
+      className={`overflow-hidden rounded-xl text-center transition-shadow hover:shadow-md ${
+        transparent ? "bg-transparent" : "bg-white shadow-sm"
+      }`}
       data-testid={`product-${title.toLowerCase().replace(/\s+/g, "-")}`}
     >
-      <div className="flex h-44 items-center justify-center bg-white p-4">
+      <div className={`flex h-44 items-center justify-center p-4 ${transparent ? "" : "bg-white"}`}>
         <img
           src={image}
           alt={title}
@@ -173,10 +312,38 @@ export function MiniProductCard({
       <div className="px-4 pb-5">
         <h4 className="[font-family:'EB_Garamond',Helvetica] text-lg font-medium text-neutral-900">{title}</h4>
         <p className="mt-1 [font-family:'Inter',Helvetica] text-xs text-neutral-500">{note}</p>
-        <button className="mt-4 w-full rounded-md bg-[#4f6027] py-2 [font-family:'Inter',Helvetica] text-sm font-medium text-white transition-colors hover:bg-[#3d4b1e]">
+        <button
+          className="mt-4 w-full rounded-md py-2 [font-family:'Inter',Helvetica] text-sm font-medium text-white transition-transform hover:scale-[1.02]"
+          style={{ background: BRAND_GRADIENT }}
+        >
           View Details
         </button>
       </div>
     </div>
+  );
+}
+
+/**
+ * Reusable dark CTA section with brand gradient background.
+ */
+export function GradientCTA({
+  title,
+  subtitle,
+  children,
+}: {
+  title: string;
+  subtitle?: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className="w-full px-4 py-16 sm:px-6 lg:px-8" style={{ background: BRAND_GRADIENT }}>
+      <div className="mx-auto w-full max-w-[1248px] text-center text-white">
+        <h2 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium sm:text-4xl">{title}</h2>
+        {subtitle && (
+          <p className="mx-auto mt-3 max-w-2xl [font-family:'Inter',Helvetica] text-sm text-white/90">{subtitle}</p>
+        )}
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">{children}</div>
+      </div>
+    </section>
   );
 }
