@@ -141,20 +141,16 @@ function CarouselSlide({ item, variant }: { item: CarouselItem; variant: "side" 
           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
         />
       </div>
-      <h3
-        className={`mt-3 [font-family:'EB_Garamond',Helvetica] text-center ${
-          isCenter ? "text-2xl font-semibold text-[#516228]" : "text-xl font-medium text-neutral-950"
-        } leading-8`}
-      >
-        {item.title}
-      </h3>
-      <p
-        className={`mt-2 max-w-[272px] text-center [font-family:'Inter',Helvetica] font-normal text-[#4a5565] ${
-          isCenter ? "text-base leading-6" : "text-xs leading-5"
-        }`}
-      >
-        {item.description}
-      </p>
+      {isCenter && (
+        <>
+          <h3 className="mt-3 [font-family:'EB_Garamond',Helvetica] text-center text-2xl font-semibold leading-8 text-[#516228]">
+            {item.title}
+          </h3>
+          <p className="mt-2 max-w-[272px] text-center [font-family:'Inter',Helvetica] text-base font-normal leading-6 text-[#4a5565]">
+            {item.description}
+          </p>
+        </>
+      )}
     </div>
   );
 }
