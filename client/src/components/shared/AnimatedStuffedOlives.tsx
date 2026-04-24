@@ -14,9 +14,9 @@ type Slot = "left" | "center" | "right" | "hidden";
 
 const slotProps: Record<Slot, { x: string; scale: number; opacity: number; zIndex: number }> = {
   center: { x: "0%", scale: 1, opacity: 1, zIndex: 30 },
-  left: { x: "-115%", scale: 0.75, opacity: 0.85, zIndex: 10 },
-  right: { x: "115%", scale: 0.75, opacity: 0.85, zIndex: 10 },
-  hidden: { x: "0%", scale: 0.5, opacity: 0, zIndex: 0 },
+  left: { x: "-180%", scale: 0.55, opacity: 0.85, zIndex: 10 },
+  right: { x: "180%", scale: 0.55, opacity: 0.85, zIndex: 10 },
+  hidden: { x: "0%", scale: 0.4, opacity: 0, zIndex: 0 },
 };
 
 const TRANSITION = { duration: 0.7, ease: [0.42, 0, 0.58, 1] as [number, number, number, number] };
@@ -27,6 +27,7 @@ const TRANSITION = { duration: 0.7, ease: [0.42, 0, 0.58, 1] as [number, number,
  * Single absolute-positioned stage where filling images animate between
  * left, center, and right slots. Side fillings are partially visible at the
  * edges. No captions on any image. Vertically centered arrows.
+ * Section spans full viewport width; stage clips overflow internally.
  */
 export function AnimatedStuffedOlives() {
   const { dir } = useLanguage();
@@ -55,22 +56,22 @@ export function AnimatedStuffedOlives() {
 
   return (
     <div
-      className="relative mx-auto mt-12 w-full max-w-[1200px]"
+      className="relative mt-10 w-full overflow-hidden"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       data-testid="carousel-stuffed"
     >
-      {/* Stage */}
-      <div className="relative h-[320px] w-full overflow-hidden sm:h-[380px] lg:h-[440px]">
+      {/* Stage — full width, clips overflow internally */}
+      <div className="relative h-[260px] w-full overflow-hidden sm:h-[300px] lg:h-[340px]">
         {/* Left arrow */}
         <button
           type="button"
           onClick={prev}
           aria-label="Previous filling"
           data-testid="button-stuffed-prev"
-          className="absolute left-2 top-1/2 z-40 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-[#4f6027] shadow-md backdrop-blur transition-colors hover:bg-white sm:left-4"
+          className="absolute left-2 top-1/2 z-40 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-[#4f6027] shadow-md backdrop-blur transition-colors hover:bg-white sm:left-4 sm:h-11 sm:w-11"
         >
-          <ArrowPrev className="h-6 w-6" />
+          <ArrowPrev className="h-5 w-5 sm:h-6 sm:w-6" />
         </button>
 
         {/* Items */}
@@ -87,6 +88,8 @@ export function AnimatedStuffedOlives() {
           {fillingImages.map((src, i) => {
             const slot = slotFor(i);
             const props = slotProps[slot];
+            const isCenter = slot === "center";
+            const isSide = slot === "left" || slot === "right";
             return (
               <motion.div
                 key={src}
@@ -100,14 +103,20 @@ export function AnimatedStuffedOlives() {
                 }}
                 style={{ zIndex: props.zIndex }}
                 transition={TRANSITION}
-                aria-hidden={slot !== "center"}
+                aria-hidden={!isCenter}
               >
                 <img
                   src={src}
-                  alt={slot === "center" ? "Featured stuffed olive" : ""}
-                  className="h-[260px] w-auto object-contain drop-shadow-[0_18px_28px_rgba(79,96,39,0.22)] sm:h-[320px] lg:h-[400px]"
+                  alt={isCenter ? "Featured stuffed olive" : ""}
+                  className={`object-contain drop-shadow-[0_18px_28px_rgba(79,96,39,0.22)] ${
+                    isSide ? "hidden sm:block" : ""
+                  } ${
+                    isCenter
+                      ? "h-[200px] w-auto sm:h-[240px] lg:h-[280px]"
+                      : "h-[180px] w-auto sm:h-[200px] lg:h-[230px]"
+                  }`}
                   draggable={false}
-                  data-testid={slot === "center" ? "img-stuffed-center" : undefined}
+                  data-testid={isCenter ? "img-stuffed-center" : undefined}
                 />
               </motion.div>
             );
@@ -120,9 +129,9 @@ export function AnimatedStuffedOlives() {
           onClick={next}
           aria-label="Next filling"
           data-testid="button-stuffed-next"
-          className="absolute right-2 top-1/2 z-40 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-[#4f6027] shadow-md backdrop-blur transition-colors hover:bg-white sm:right-4"
+          className="absolute right-2 top-1/2 z-40 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-[#4f6027] shadow-md backdrop-blur transition-colors hover:bg-white sm:right-4 sm:h-11 sm:w-11"
         >
-          <ArrowNext className="h-6 w-6" />
+          <ArrowNext className="h-5 w-5 sm:h-6 sm:w-6" />
         </button>
       </div>
 

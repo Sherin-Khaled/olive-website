@@ -61,13 +61,13 @@ export function Carousel({ items, autoPlayMs = 3000 }: Props) {
 
   return (
     <div
-      className="relative w-full"
+      className="relative w-full overflow-hidden"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       data-testid="carousel-products"
     >
       {/* Stage */}
-      <div className="relative mx-auto h-[420px] w-full max-w-[1100px] sm:h-[460px] lg:h-[500px]">
+      <div className="relative mx-auto h-[420px] w-full max-w-[1100px] overflow-hidden sm:h-[460px] lg:h-[500px]">
         {/* Arrows */}
         <button
           type="button"
