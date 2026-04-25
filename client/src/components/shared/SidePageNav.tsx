@@ -8,55 +8,55 @@ interface SidePageNavProps {
 }
 
 /**
- * Subtle vertical side page-navigation links.
- * - Fixed to the viewport, vertically centered.
- * - Visible from desktop size (`hidden lg:flex`).
- * - Thin line + vertical text in dark green #4F6027.
- * - Light translucent background behind the text only (debug visibility).
- * - On hover the text slides slightly downward and the line lengthens.
+ * Subtle vertical-text side page-navigation links.
+ *
+ * Layout:
+ *   Left:  [vertical text] —— horizontal line ——
+ *   Right: —— horizontal line —— [vertical text]
+ *
+ * - The text is rotated vertical and sits at the start (edge) of the line.
+ * - The line extends inward toward the page content.
+ * - No background, no pill, no rounded box behind the text.
+ * - On hover: text slides horizontally inward, line grows and darkens.
  */
 export function SidePageNav({ leftLabel, leftHref, rightLabel, rightHref }: SidePageNavProps) {
-  const labelStyle: React.CSSProperties = {
-    background: "rgba(244, 246, 238, 0.65)",
-    padding: "6px 4px",
-    borderRadius: "10px",
-  };
+  const labelClass =
+    "[font-family:'Inter',Helvetica] text-[14px] font-semibold uppercase tracking-[3px] text-[#4f6027] opacity-65 transition-all duration-300 ease-out group-hover:opacity-100";
+  const lineClass =
+    "h-px w-14 bg-[#4f6027] opacity-60 transition-all duration-300 ease-out group-hover:w-20 group-hover:opacity-100";
 
   return (
     <>
-      {/* Left link */}
+      {/* Left link — text on the edge, line extends to the right */}
       <Link
         href={leftHref}
         aria-label={`Go to ${leftLabel} page`}
         data-testid={`sidenav-left-${leftLabel.toLowerCase()}`}
-        className="group fixed left-8 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center gap-3 lg:flex"
+        className="group fixed left-8 top-1/2 z-40 hidden -translate-y-1/2 flex-row items-center gap-3 lg:flex"
       >
         <span
-          className="h-14 w-px bg-[#4f6027] transition-all duration-300 ease-out group-hover:h-20"
-          aria-hidden="true"
-        />
-        <span
-          className="[font-family:'Inter',Helvetica] text-[14px] font-semibold uppercase tracking-[3px] text-[#4f6027] transition-all duration-300 ease-out group-hover:translate-y-1"
-          style={{ writingMode: "vertical-rl", transform: "rotate(180deg)", ...labelStyle }}
+          className={`${labelClass} group-hover:translate-x-1`}
+          style={{
+            writingMode: "vertical-rl",
+            transform: "rotate(180deg)",
+          }}
         >
           {leftLabel}
         </span>
+        <span className={lineClass} aria-hidden="true" />
       </Link>
 
-      {/* Right link */}
+      {/* Right link — line extends to the left, text on the edge */}
       <Link
         href={rightHref}
         aria-label={`Go to ${rightLabel} page`}
         data-testid={`sidenav-right-${rightLabel.toLowerCase()}`}
-        className="group fixed right-8 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center gap-3 lg:flex"
+        className="group fixed right-8 top-1/2 z-40 hidden -translate-y-1/2 flex-row items-center gap-3 lg:flex"
       >
+        <span className={lineClass} aria-hidden="true" />
         <span
-          className="h-14 w-px bg-[#4f6027] transition-all duration-300 ease-out group-hover:h-20"
-          aria-hidden="true"
-        />
-        <span
-          className="[font-family:'Inter',Helvetica] text-[14px] font-semibold uppercase tracking-[3px] text-[#4f6027] transition-all duration-300 ease-out group-hover:translate-y-1"
-          style={{ writingMode: "vertical-rl", ...labelStyle }}
+          className={`${labelClass} group-hover:-translate-x-1`}
+          style={{ writingMode: "vertical-rl" }}
         >
           {rightLabel}
         </span>
