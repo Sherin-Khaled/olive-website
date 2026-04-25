@@ -12,6 +12,8 @@ const navItems: { path: string; key: TranslationKey }[] = [
   { path: "/packaging", key: "nav.packaging" },
   { path: "/export", key: "nav.export" },
   { path: "/about", key: "nav.about" },
+  { path: "/quality", key: "nav.quality" },
+  { path: "/gallery", key: "nav.gallery" },
   { path: "/contact", key: "nav.contact" },
 ];
 

@@ -8,6 +8,8 @@ export const translations = {
   "nav.packaging": { en: "Packaging", ar: "التعبئة" },
   "nav.export": { en: "Export", ar: "التصدير" },
   "nav.about": { en: "About", ar: "من نحن" },
+  "nav.quality": { en: "Quality", ar: "الجودة" },
+  "nav.gallery": { en: "Gallery", ar: "المعرض" },
   "nav.contact": { en: "Contact", ar: "اتصل بنا" },
 
   // Brand & common

@@ -21,7 +21,7 @@ const farmToTable = [
 export default function About() {
   return (
     <>
-      <SidePageNav leftLabel="Quality" leftHref="/" rightLabel="Export" rightHref="/export" />
+      <SidePageNav leftLabel="Quality" leftHref="/quality" rightLabel="Export" rightHref="/export" />
       {/* 1. Hero */}
       <section
         className="relative w-full"

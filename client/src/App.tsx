@@ -14,6 +14,8 @@ import About from "@/pages/About";
 import Packaging from "@/pages/Packaging";
 import Export from "@/pages/Export";
 import Contact from "@/pages/Contact";
+import Quality from "@/pages/Quality";
+import Gallery from "@/pages/Gallery";
 
 function Router() {
   return (
@@ -24,6 +26,8 @@ function Router() {
       <Route path="/packaging" component={Packaging} />
       <Route path="/export" component={Export} />
       <Route path="/about" component={About} />
+      <Route path="/quality" component={Quality} />
+      <Route path="/gallery" component={Gallery} />
       <Route path="/contact" component={Contact} />
       <Route component={NotFound} />
     </Switch>

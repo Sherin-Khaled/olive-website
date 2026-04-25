@@ -94,7 +94,7 @@ export function CertCard({
 }) {
   return (
     <div
-      className={`flex flex-col items-center rounded-xl p-6 text-center transition-shadow hover:shadow-md ${
+      className={`flex flex-col items-center rounded-xl p-6 text-center transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg ${
         transparent ? "bg-transparent" : "border border-neutral-200 bg-white shadow-sm"
       }`}
       data-testid={`cert-${code.toLowerCase().replace(/\s+/g, "-")}`}
@@ -207,7 +207,7 @@ export function SizeCard({
 }) {
   return (
     <div
-      className={`overflow-hidden rounded-xl text-center transition-shadow hover:shadow-md ${
+      className={`overflow-hidden rounded-xl text-center transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg ${
         transparent ? "bg-transparent" : "border border-neutral-200 bg-white shadow-sm"
       }`}
       data-testid={`size-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
@@ -244,7 +244,7 @@ export function ContactOptionCard({
 }) {
   return (
     <div
-      className="flex flex-col items-center rounded-xl border border-neutral-200 bg-white p-6 text-center shadow-sm transition-shadow hover:shadow-md"
+      className="flex flex-col items-center rounded-xl border border-neutral-200 bg-white p-6 text-center shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg"
       data-testid={`contact-option-${title.toLowerCase()}`}
     >
       <IconCircle>{icon}</IconCircle>
@@ -297,7 +297,7 @@ export function MiniProductCard({
 }) {
   return (
     <div
-      className={`overflow-hidden rounded-xl text-center transition-shadow hover:shadow-md ${
+      className={`overflow-hidden rounded-xl text-center transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-lg ${
         transparent ? "bg-transparent" : "bg-white shadow-sm"
       }`}
       data-testid={`product-${title.toLowerCase().replace(/\s+/g, "-")}`}

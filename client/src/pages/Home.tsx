@@ -4,14 +4,15 @@ import { Carousel } from "@/components/shared/Carousel";
 import { greenOlives, certifications, stats } from "@/lib/productData";
 import { StatCard, CertCard, IconCircle, GradientButton, BRAND_GRADIENT } from "@/components/shared/Bits";
 import { SidePageNav } from "@/components/shared/SidePageNav";
+import { ImageHoverCard } from "@/components/shared/ImageHoverCard";
 
-const journeyImages = [
-  "/figmaAssets/imagewithfallback.png",
-  "/figmaAssets/green-olives-1.png",
-  "/figmaAssets/black-olives-1.png",
-  "/figmaAssets/jalepeno-3.png",
-  "/figmaAssets/green-olives-1-1.png",
-  "/figmaAssets/pickles-1.png",
+const journeyImages: { src: string; title: string }[] = [
+  { src: "/figmaAssets/imagewithfallback.png", title: "Olive Groves" },
+  { src: "/figmaAssets/green-olives-1.png", title: "Premium Green Olives" },
+  { src: "/figmaAssets/black-olives-1.png", title: "Black Olive Selection" },
+  { src: "/figmaAssets/jalepeno-3.png", title: "Stuffed Varieties" },
+  { src: "/figmaAssets/green-olives-1-1.png", title: "Whole Olives" },
+  { src: "/figmaAssets/pickles-1.png", title: "Pickled Vegetables" },
 ];
 
 export default function Home() {
@@ -135,14 +136,15 @@ export default function Home() {
             </p>
           </div>
           <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
-            {journeyImages.map((src, i) => (
-              <div key={i} className="aspect-[4/3] overflow-hidden rounded-lg">
-                <img
-                  src={src}
-                  alt={`Journey ${i + 1}`}
-                  className="h-full w-full object-cover transition-transform duration-500 hover:scale-110"
-                />
-              </div>
+            {journeyImages.map((item, i) => (
+              <ImageHoverCard
+                key={i}
+                src={item.src}
+                title={item.title}
+                aspect="aspect-[4/3]"
+                rounded="rounded-lg"
+                testId={`journey-image-${i}`}
+              />
             ))}
           </div>
           <div className="mt-8 text-center">
