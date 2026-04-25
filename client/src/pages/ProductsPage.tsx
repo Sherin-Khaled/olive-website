@@ -4,10 +4,12 @@ import { Carousel } from "@/components/shared/Carousel";
 import { greenOlives, blackOlives, packagingOptions } from "@/lib/productData";
 import { GradientButton, BRAND_GRADIENT } from "@/components/shared/Bits";
 import { AnimatedStuffedOlives } from "@/components/shared/AnimatedStuffedOlives";
+import { SidePageNav } from "@/components/shared/SidePageNav";
 
 export default function ProductsPage() {
   return (
     <>
+      <SidePageNav leftLabel="Packaging" leftHref="/packaging" rightLabel="Catalog" rightHref="/catalog" />
       {/* 1. Hero */}
       <section
         className="relative w-full overflow-hidden"

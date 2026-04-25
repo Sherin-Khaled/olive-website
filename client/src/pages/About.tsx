@@ -2,6 +2,7 @@ import { Link } from "wouter";
 import { Leaf, Droplet, Sprout, Factory, Sun, Settings, Package, Ship, Globe } from "lucide-react";
 import { stats, certifications } from "@/lib/productData";
 import { StatCard, CertCard, StepCard, IconCircle, BRAND_GRADIENT } from "@/components/shared/Bits";
+import { SidePageNav } from "@/components/shared/SidePageNav";
 
 const capabilities = [
   { icon: <Leaf className="h-5 w-5" />, title: "Premium Olives", body: "Green, black, and Kalamata olives in various sizes including whole, pitted, sliced, and stuffed." },
@@ -20,6 +21,7 @@ const farmToTable = [
 export default function About() {
   return (
     <>
+      <SidePageNav leftLabel="Quality" leftHref="/" rightLabel="Export" rightHref="/export" />
       {/* 1. Hero */}
       <section
         className="relative w-full"

@@ -2,12 +2,14 @@ import { useState } from "react";
 import { MessageCircle, Mail, Phone, Building2, MapPin, Clock, Check } from "lucide-react";
 import { Link } from "wouter";
 import { ContactOptionCard, ContactInfoCard, BRAND_GRADIENT } from "@/components/shared/Bits";
+import { SidePageNav } from "@/components/shared/SidePageNav";
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
 
   return (
     <>
+      <SidePageNav leftLabel="Export" leftHref="/export" rightLabel="Home" rightHref="/" />
       {/* 1. Hero */}
       <section
         className="relative w-full bg-[#F4F6EE]"

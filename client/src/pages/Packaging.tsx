@@ -1,6 +1,7 @@
 import { Link } from "wouter";
 import { cansSizes, jarSizes, pouchSizes } from "@/lib/productData";
 import { SizeCard, GradientButton, BRAND_GRADIENT } from "@/components/shared/Bits";
+import { SidePageNav } from "@/components/shared/SidePageNav";
 
 const galleryImages = [
   "/figmaAssets/container.svg",
@@ -14,6 +15,7 @@ const galleryImages = [
 export default function Packaging() {
   return (
     <>
+      <SidePageNav leftLabel="Catalog" leftHref="/catalog" rightLabel="Export" rightHref="/export" />
       {/* 1. Hero */}
       <section
         className="relative w-full bg-[#F4F6EE]"

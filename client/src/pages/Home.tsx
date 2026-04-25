@@ -3,6 +3,7 @@ import { Mail, Phone, MessageCircle, MapPin, Leaf, ShieldCheck, HeartHandshake }
 import { Carousel } from "@/components/shared/Carousel";
 import { greenOlives, certifications, stats } from "@/lib/productData";
 import { StatCard, CertCard, IconCircle, GradientButton, BRAND_GRADIENT } from "@/components/shared/Bits";
+import { SidePageNav } from "@/components/shared/SidePageNav";
 
 const journeyImages = [
   "/figmaAssets/imagewithfallback.png",
@@ -16,6 +17,7 @@ const journeyImages = [
 export default function Home() {
   return (
     <>
+      <SidePageNav leftLabel="About" leftHref="/about" rightLabel="Products" rightHref="/products" />
       {/* 1. Hero */}
       <section
         className="relative w-full overflow-hidden"

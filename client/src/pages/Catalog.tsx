@@ -1,10 +1,12 @@
 import { Link } from "wouter";
 import { catalogGreen, catalogBlack, catalogPremium, catalogPickled } from "@/lib/productData";
 import { MiniProductCard, BRAND_GRADIENT } from "@/components/shared/Bits";
+import { SidePageNav } from "@/components/shared/SidePageNav";
 
 export default function Catalog() {
   return (
     <>
+      <SidePageNav leftLabel="Products" leftHref="/products" rightLabel="Packaging" rightHref="/packaging" />
       {/* 1. Hero — background image at 40% opacity */}
       <section className="relative w-full overflow-hidden bg-white">
         <div

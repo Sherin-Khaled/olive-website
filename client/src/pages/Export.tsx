@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { ClipboardList, FileSearch, Truck, MapPin, Ship, Tag, Package } from "lucide-react";
 import { exportRegions, certifications } from "@/lib/productData";
 import { CertCard, Timeline, IconCircle, GradientButton, BRAND_GRADIENT } from "@/components/shared/Bits";
+import { SidePageNav } from "@/components/shared/SidePageNav";
 
 const exportProducts = [
   "/figmaAssets/green-olives-1.png",
@@ -24,6 +25,7 @@ export default function Export() {
 
   return (
     <>
+      <SidePageNav leftLabel="Packaging" leftHref="/packaging" rightLabel="Contact" rightHref="/contact" />
       {/* 1. Hero — left aligned */}
       <section
         className="relative w-full"
