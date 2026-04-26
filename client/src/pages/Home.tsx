@@ -20,34 +20,54 @@ export default function Home() {
     <>
       <SidePageNav leftLabel="About" leftHref="/about" rightLabel="Products" rightHref="/products" />
       {/* 1. Hero */}
-      <section
-        className="relative w-full overflow-hidden"
-        style={{
-          backgroundImage: `linear-gradient(rgba(20,40,20,0.55), rgba(20,40,20,0.55)), url('/figmaAssets/imagewithfallback.png')`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      >
-        <div className="mx-auto flex min-h-[460px] w-full max-w-[1248px] flex-col items-center justify-center px-6 py-24 text-center text-white">
+      {/* 1. Hero */}
+      <section className="relative min-h-[460px] w-full overflow-hidden bg-[#1f2b14]">
+        {/* Video Background */}
+        <video
+          className="absolute inset-0 z-0 h-full w-full object-cover"
+          autoPlay
+          muted
+          loop
+          playsInline
+          controls
+        >
+          <source
+            src="/Home/vecteezy_hand-picking-an-olive-from-the-tree_39398149_1777119680293.mp4"
+            type="video/mp4"
+          />
+        </video>
+
+        {/* Dark Overlay */}
+        <div className="absolute inset-0 bg-[rgba(20,40,20,0.3)]" />
+
+        {/* Hero Content */}
+        <div className="relative z-10 mx-auto flex min-h-[460px] w-full max-w-[1248px] flex-col items-center justify-center px-6 py-24 text-center text-white">
           <p className="mb-4 [font-family:'Inter',Helvetica] text-xs font-semibold uppercase tracking-[2px] text-[#d0d8b6]">
             Premium Olives
           </p>
+
           <h1 className="[font-family:'EB_Garamond',Helvetica] text-4xl font-medium leading-[1.1] sm:text-5xl lg:text-6xl">
             Egyptian Olives, Export-Grade
             <br />
             Quality, Loved Locally
           </h1>
+
           <p className="mt-5 max-w-2xl [font-family:'Inter',Helvetica] text-base text-white/90 sm:text-lg">
             Bringing the finest Egyptian olives to the world. Family-grown, carefully cultivated and exported globally.
           </p>
+
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Link href="/export">
               <GradientButton testId="button-hero-quote" asLink>
                 Request Bulk Quote
               </GradientButton>
             </Link>
+
             <Link href="/products">
-              <span className="inline-flex cursor-pointer items-center justify-center rounded-md border border-white/70 bg-transparent px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-white transition-colors hover:bg-white/10" data-testid="button-hero-products">
+              <span
+                className="inline-flex cursor-pointer items-center justify-center rounded-md border border-white/70 bg-transparent px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                data-testid="button-hero-products"
+              >
                 Browse Products
               </span>
             </Link>
@@ -80,28 +100,38 @@ export default function Home() {
       </section>
 
       {/* 3. Al Baraka By Numbers (image right) */}
-      <section className="relative w-full overflow-hidden bg-[#F4F6EE] px-4 py-20 sm:px-6 lg:px-8">
-        <div className="mx-auto grid w-full max-w-[1248px] grid-cols-1 items-center gap-12 lg:grid-cols-2">
-          <div>
+      <section className="relative w-full overflow-visible bg-[#F4F6EE] px-4 py-20 sm:px-6 lg:px-8">
+        {/* Decorative Image */}
+        <div className="pointer-events-none absolute right-0 top-1/2 z-0 -translate-y-1/2">
+          <img
+            src="/Home/premium_photo-1706800283391-8c85b14c529b_1777123395305.png"
+            alt="Olive branch"
+            className="h-auto w-[420px] object-contain sm:w-[480px] lg:w-[560px]"
+          />
+        </div>
+
+        <div className="relative z-10 mx-auto w-full max-w-[1248px]">
+
+          {/* 🔹 Centered Title */}
+          <div className="mx-auto max-w-[600px] text-center">
             <h2 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">
               Al Baraka By Numbers
             </h2>
+
             <p className="mt-3 [font-family:'Inter',Helvetica] text-sm text-neutral-700">
               Trusted quality backed by decades of experience and international reach
             </p>
-            <div className="mt-8 grid grid-cols-2 gap-8">
+          </div>
+
+          {/* 🔹 Stats (LEFT aligned under it) */}
+          <div className="mt-24 max-w-[520px]">
+            <div className="grid grid-cols-2 gap-x-12 gap-y-10">
               {stats.map(s => (
                 <StatCard key={s.label} value={s.value} label={s.label} />
               ))}
             </div>
           </div>
-          <div className="overflow-hidden rounded-2xl shadow-md">
-            <img
-              src="/figmaAssets/imagewithfallback.png"
-              alt="Olive farm"
-              className="h-full max-h-[440px] w-full object-cover"
-            />
-          </div>
+
         </div>
       </section>
 
@@ -118,7 +148,12 @@ export default function Home() {
           </div>
           <div className="mx-auto mt-12 grid max-w-5xl grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {certifications.map(c => (
-              <CertCard key={c.code} code={c.code} desc={c.desc} />
+              <CertCard
+                key={c.code}
+                code={c.code}
+                desc={c.desc}
+                logo={c.logo}
+              />
             ))}
           </div>
         </div>

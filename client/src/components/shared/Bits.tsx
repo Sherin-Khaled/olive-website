@@ -86,10 +86,12 @@ export function StatCard({ value, label, dark = false }: { value: string; label:
 export function CertCard({
   code,
   desc,
+  logo,
   transparent = false,
 }: {
   code: string;
   desc: string;
+  logo?: string;
   transparent?: boolean;
 }) {
   return (
@@ -99,15 +101,31 @@ export function CertCard({
       }`}
       data-testid={`cert-${code.toLowerCase().replace(/\s+/g, "-")}`}
     >
-      <IconCircle>
-        <Check className="h-5 w-5" />
-      </IconCircle>
-      <h3 className="mt-3 [font-family:'Inter',Helvetica] text-base font-semibold text-neutral-900">{code}</h3>
-      <p className="mt-1 [font-family:'Inter',Helvetica] text-xs text-neutral-500">{desc}</p>
+
+      {/* 🔹 Logo / Fallback */}
+      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#5E712E]">
+        {logo ? (
+          <img
+            src={logo}
+            alt={code}
+            className="h-8 w-8 object-contain"
+          />
+        ) : (
+          <Check className="h-5 w-5 text-white" />
+        )}
+      </div>
+
+      {/* 🔹 Text */}
+      <h3 className="mt-3 [font-family:'Inter',Helvetica] text-base font-semibold text-neutral-900">
+        {code}
+      </h3>
+
+      <p className="mt-1 [font-family:'Inter',Helvetica] text-xs text-neutral-500">
+        {desc}
+      </p>
     </div>
   );
 }
-
 export function StepCard({
   icon,
   title,

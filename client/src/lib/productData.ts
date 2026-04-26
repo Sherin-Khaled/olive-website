@@ -125,12 +125,36 @@ export const packagingOptions = [
 ];
 
 export const certifications = [
-  { code: "ISO 22000", desc: "Food Safety Management System" },
-  { code: "HACCP", desc: "Hazard Analysis Critical Control Points" },
-  { code: "Halal Certified", desc: "Certified Halal Products" },
-  { code: "FDA Approved", desc: "US Food & Drug Administration" },
-  { code: "EU Standards", desc: "European Union Compliant" },
-  { code: "Organic Certified", desc: "Organic Egyptian Farming" },
+  {
+    code: "ISO 22000",
+    desc: "Food Safety Management System",
+    logo: "/Home/certification-section/iso.png",
+  },
+  {
+    code: "HACCP",
+    desc: "Hazard Analysis Critical Control Points",
+    logo: "/Home/certification-section/haccp.png",
+  },
+  {
+    code: "Halal Certified",
+    desc: "Certified Halal Products",
+    logo: "/Home/certification-section/halal.png",
+  },
+  {
+    code: "FDA Approved",
+    desc: "US Food & Drug Administration",
+    logo: "/Home/certification-section/fda.png",
+  },
+  {
+    code: "EU Standards",
+    desc: "European Union Compliant",
+    logo: "/Home/certification-section/eu.png",
+  },
+  {
+    code: "Organic Certified",
+    desc: "Organic Egyptian Farming",
+    logo: "/Home/certification-section/organic.png",
+  },
 ];
 
 export const stats = [
