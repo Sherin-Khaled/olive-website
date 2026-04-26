@@ -1,260 +1,188 @@
-import * as React from "react"
-import useEmblaCarousel, {
-  type UseEmblaCarouselType,
-} from "embla-carousel-react"
-import { ArrowLeft, ArrowRight } from "lucide-react"
+import { useEffect, useState, useCallback } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 
-import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
-
-type CarouselApi = UseEmblaCarouselType[1]
-type UseCarouselParameters = Parameters<typeof useEmblaCarousel>
-type CarouselOptions = UseCarouselParameters[0]
-type CarouselPlugin = UseCarouselParameters[1]
-
-type CarouselProps = {
-  opts?: CarouselOptions
-  plugins?: CarouselPlugin
-  orientation?: "horizontal" | "vertical"
-  setApi?: (api: CarouselApi) => void
+export interface CarouselItem {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
 }
 
-type CarouselContextProps = {
-  carouselRef: ReturnType<typeof useEmblaCarousel>[0]
-  api: ReturnType<typeof useEmblaCarousel>[1]
-  scrollPrev: () => void
-  scrollNext: () => void
-  canScrollPrev: boolean
-  canScrollNext: boolean
-} & CarouselProps
-
-const CarouselContext = React.createContext<CarouselContextProps | null>(null)
-
-function useCarousel() {
-  const context = React.useContext(CarouselContext)
-
-  if (!context) {
-    throw new Error("useCarousel must be used within a <Carousel />")
-  }
-
-  return context
+interface Props {
+  items: CarouselItem[];
+  autoPlayMs?: number;
 }
 
-const Carousel = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement> & CarouselProps
->(
-  (
-    {
-      orientation = "horizontal",
-      opts,
-      setApi,
-      plugins,
-      className,
-      children,
-      ...props
-    },
-    ref
-  ) => {
-    const [carouselRef, api] = useEmblaCarousel(
-      {
-        ...opts,
-        axis: orientation === "horizontal" ? "x" : "y",
-      },
-      plugins
-    )
-    const [canScrollPrev, setCanScrollPrev] = React.useState(false)
-    const [canScrollNext, setCanScrollNext] = React.useState(false)
+type Slot = "left" | "center" | "right" | "hidden";
 
-    const onSelect = React.useCallback((api: CarouselApi) => {
-      if (!api) {
-        return
-      }
+const slotProps: Record<
+  Slot,
+  { x: string; y: number; scale: number; opacity: number; zIndex: number }
+> = {
+  center: { x: "0%", y: 0, scale: 1, opacity: 1, zIndex: 30 },
+  left: { x: "-82%", y: 75, scale: 0.58, opacity: 0.75, zIndex: 10 },
+  right: { x: "82%", y: 75, scale: 0.58, opacity: 0.75, zIndex: 10 },
+  hidden: { x: "0%", y: 0, scale: 0.45, opacity: 0, zIndex: 0 },
+};
 
-      setCanScrollPrev(api.canScrollPrev())
-      setCanScrollNext(api.canScrollNext())
-    }, [])
+const TRANSITION = {
+  duration: 0.75,
+  ease: [0.42, 0, 0.58, 1] as [number, number, number, number],
+};
 
-    const scrollPrev = React.useCallback(() => {
-      api?.scrollPrev()
-    }, [api])
+export function Carousel({ items, autoPlayMs = 3000 }: Props) {
+  const { t, dir } = useLanguage();
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const total = items.length;
 
-    const scrollNext = React.useCallback(() => {
-      api?.scrollNext()
-    }, [api])
+  const next = useCallback(() => {
+    if (total <= 1) return;
+    setIndex(i => (i + 1) % total);
+  }, [total]);
 
-    const handleKeyDown = React.useCallback(
-      (event: React.KeyboardEvent<HTMLDivElement>) => {
-        if (event.key === "ArrowLeft") {
-          event.preventDefault()
-          scrollPrev()
-        } else if (event.key === "ArrowRight") {
-          event.preventDefault()
-          scrollNext()
-        }
-      },
-      [scrollPrev, scrollNext]
-    )
+  const prev = useCallback(() => {
+    if (total <= 1) return;
+    setIndex(i => (i - 1 + total) % total);
+  }, [total]);
 
-    React.useEffect(() => {
-      if (!api || !setApi) {
-        return
-      }
+  useEffect(() => {
+    if (paused || total <= 1) return;
 
-      setApi(api)
-    }, [api, setApi])
+    const id = setInterval(next, autoPlayMs);
+    return () => clearInterval(id);
+  }, [next, autoPlayMs, paused, total]);
 
-    React.useEffect(() => {
-      if (!api) {
-        return
-      }
+  const slotFor = (i: number): Slot => {
+    if (i === index) return "center";
+    if (i === (index - 1 + total) % total) return dir === "rtl" ? "right" : "left";
+    if (i === (index + 1) % total) return dir === "rtl" ? "left" : "right";
+    return "hidden";
+  };
 
-      onSelect(api)
-      api.on("reInit", onSelect)
-      api.on("select", onSelect)
-
-      return () => {
-        api?.off("select", onSelect)
-      }
-    }, [api, onSelect])
-
-    return (
-      <CarouselContext.Provider
-        value={{
-          carouselRef,
-          api: api,
-          opts,
-          orientation:
-            orientation || (opts?.axis === "y" ? "vertical" : "horizontal"),
-          scrollPrev,
-          scrollNext,
-          canScrollPrev,
-          canScrollNext,
-        }}
-      >
-        <div
-          ref={ref}
-          onKeyDownCapture={handleKeyDown}
-          className={cn("relative", className)}
-          role="region"
-          aria-roledescription="carousel"
-          {...props}
-        >
-          {children}
-        </div>
-      </CarouselContext.Provider>
-    )
-  }
-)
-Carousel.displayName = "Carousel"
-
-const CarouselContent = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(({ className, ...props }, ref) => {
-  const { carouselRef, orientation } = useCarousel()
-
-  return (
-    <div ref={carouselRef} className="overflow-hidden">
-      <div
-        ref={ref}
-        className={cn(
-          "flex",
-          orientation === "horizontal" ? "-ml-4" : "-mt-4 flex-col",
-          className
-        )}
-        {...props}
-      />
-    </div>
-  )
-})
-CarouselContent.displayName = "CarouselContent"
-
-const CarouselItem = React.forwardRef<
-  HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement>
->(({ className, ...props }, ref) => {
-  const { orientation } = useCarousel()
+  const ArrowPrev = dir === "rtl" ? ChevronRight : ChevronLeft;
+  const ArrowNext = dir === "rtl" ? ChevronLeft : ChevronRight;
+  const center = items[index];
 
   return (
     <div
-      ref={ref}
-      role="group"
-      aria-roledescription="slide"
-      className={cn(
-        "min-w-0 shrink-0 grow-0 basis-full",
-        orientation === "horizontal" ? "pl-4" : "pt-4",
-        className
-      )}
-      {...props}
-    />
-  )
-})
-CarouselItem.displayName = "CarouselItem"
-
-const CarouselPrevious = React.forwardRef<
-  HTMLButtonElement,
-  React.ComponentProps<typeof Button>
->(({ className, variant = "outline", size = "icon", ...props }, ref) => {
-  const { orientation, scrollPrev, canScrollPrev } = useCarousel()
-
-  return (
-    <Button
-      ref={ref}
-      variant={variant}
-      size={size}
-      className={cn(
-        "absolute  h-8 w-8 rounded-full",
-        orientation === "horizontal"
-          ? "-left-12 top-1/2 -translate-y-1/2"
-          : "-top-12 left-1/2 -translate-x-1/2 rotate-90",
-        className
-      )}
-      disabled={!canScrollPrev}
-      onClick={scrollPrev}
-      {...props}
+      className="relative w-full overflow-hidden"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      data-testid="carousel-products"
     >
-      <ArrowLeft className="h-4 w-4" />
-      <span className="sr-only">Previous slide</span>
-    </Button>
-  )
-})
-CarouselPrevious.displayName = "CarouselPrevious"
+      {/* Stage */}
+      <div className="relative mx-auto h-[350px] w-full max-w-[1180px] overflow-hidden px-16 sm:h-[380px] lg:h-[400px]">
+        {/* Arrows */}
+        <button
+          type="button"
+          onClick={prev}
+          aria-label="Previous"
+          data-testid="button-carousel-prev"
+          className="absolute left-8 top-1/2 z-40 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-[#4f6027] shadow-md backdrop-blur transition-colors hover:bg-white"
+        >
+          <ArrowPrev className="h-5 w-5" />
+        </button>
 
-const CarouselNext = React.forwardRef<
-  HTMLButtonElement,
-  React.ComponentProps<typeof Button>
->(({ className, variant = "outline", size = "icon", ...props }, ref) => {
-  const { orientation, scrollNext, canScrollNext } = useCarousel()
+        <button
+          type="button"
+          onClick={next}
+          aria-label="Next"
+          data-testid="button-carousel-next"
+          className="absolute right-8 top-1/2 z-40 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-[#4f6027] shadow-md backdrop-blur transition-colors hover:bg-white"
+        >
+          <ArrowNext className="h-5 w-5" />
+        </button>
 
-  return (
-    <Button
-      ref={ref}
-      variant={variant}
-      size={size}
-      className={cn(
-        "absolute h-8 w-8 rounded-full",
-        orientation === "horizontal"
-          ? "-right-12 top-1/2 -translate-y-1/2"
-          : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",
-        className
-      )}
-      disabled={!canScrollNext}
-      onClick={scrollNext}
-      {...props}
-    >
-      <ArrowRight className="h-4 w-4" />
-      <span className="sr-only">Next slide</span>
-    </Button>
-  )
-})
-CarouselNext.displayName = "CarouselNext"
+        {/* Drag layer */}
+        <motion.div
+          drag="x"
+          dragConstraints={{ left: 0, right: 0 }}
+          dragElastic={0.18}
+          onDragEnd={(_, info) => {
+            if (info.offset.x < -60) {
+              dir === "rtl" ? prev() : next();
+            } else if (info.offset.x > 60) {
+              dir === "rtl" ? next() : prev();
+            }
+          }}
+          className="absolute inset-0 cursor-grab active:cursor-grabbing"
+        >
+          {items.map((item, i) => {
+            const slot = slotFor(i);
+            const props = slotProps[slot];
 
-export {
-  type CarouselApi,
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselPrevious,
-  CarouselNext,
+            return (
+              <motion.div
+                key={item.id}
+                className="absolute left-1/2 top-0 flex flex-col items-center"
+                initial={false}
+                animate={{
+                  x: `calc(-50% + ${props.x})`,
+                  y: props.y,
+                  scale: props.scale,
+                  opacity: props.opacity,
+                }}
+                style={{ zIndex: props.zIndex }}
+                transition={TRANSITION}
+                aria-hidden={slot !== "center"}
+              >
+                <img
+                  src={item.image}
+                  alt={slot === "center" ? item.title : ""}
+                  className="h-[200px] w-auto object-contain sm:h-[230px] lg:h-[255px]"
+                  draggable={false}
+                />
+              </motion.div>
+            );
+          })}
+        </motion.div>
+      </div>
+
+      {/* Center text only */}
+      <div className="mt-2 min-h-[100px] text-center">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={center.id}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <h3 className="[font-family:'EB_Garamond',Helvetica] text-2xl font-semibold text-[#516228]">
+              {center.title}
+            </h3>
+
+            <p className="mx-auto mt-2 max-w-md [font-family:'Inter',Helvetica] text-sm leading-relaxed text-neutral-600">
+              {center.description}
+            </p>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {/* Pagination dots */}
+      <div className="mt-4 flex items-center justify-center gap-2">
+        {items.map((it, i) => (
+          <button
+            key={it.id}
+            type="button"
+            aria-label={`Go to slide ${i + 1}`}
+            onClick={() => setIndex(i)}
+            className={`h-1.5 rounded-full transition-all ${
+              i === index
+                ? "w-8 bg-[#4f6027]"
+                : "w-2 bg-[#4f6027]/30 hover:bg-[#4f6027]/50"
+            }`}
+            data-testid={`button-carousel-dot-${i}`}
+          />
+        ))}
+      </div>
+
+      <p className="mt-3 text-center [font-family:'Inter',Helvetica] text-xs text-neutral-500">
+        {t("common.dragSwipe")}
+      </p>
+    </div>
+  );
 }

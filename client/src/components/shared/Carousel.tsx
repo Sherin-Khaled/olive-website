@@ -17,33 +17,40 @@ interface Props {
 
 type Slot = "left" | "center" | "right" | "hidden";
 
-const slotProps: Record<Slot, { x: string; y: number; scale: number; opacity: number; zIndex: number }> = {
+const slotProps: Record<
+  Slot,
+  { x: string; y: number; scale: number; opacity: number; zIndex: number }
+> = {
   center: { x: "0%", y: 0, scale: 1, opacity: 1, zIndex: 30 },
-  left: { x: "-130%", y: 100, scale: 0.7, opacity: 0.8, zIndex: 10 },
-  right: { x: "130%", y: 100, scale: 0.7, opacity: 0.8, zIndex: 10 },
-  hidden: { x: "0%", y: 0, scale: 0.5, opacity: 0, zIndex: 0 },
+  left: { x: "-95%", y: 70, scale: 0.62, opacity: 0.75, zIndex: 10 },
+  right: { x: "95%", y: 70, scale: 0.62, opacity: 0.75, zIndex: 10 },
+  hidden: { x: "0%", y: 0, scale: 0.45, opacity: 0, zIndex: 0 },
 };
 
-const TRANSITION = { duration: 0.7, ease: [0.42, 0, 0.58, 1] as [number, number, number, number] };
+const TRANSITION = {
+  duration: 0.75,
+  ease: [0.42, 0, 0.58, 1] as [number, number, number, number],
+};
 
-/**
- * Product Range carousel.
- * - Absolute-positioned stage; one item is "center" (large, top), one "left",
- *   one "right" (smaller, lower, partially offset). All others hidden.
- * - Only the center item shows title and description.
- * - 3-second autoplay, arrow + drag/swipe support.
- */
 export function Carousel({ items, autoPlayMs = 3000 }: Props) {
   const { t, dir } = useLanguage();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const total = items.length;
 
-  const next = useCallback(() => setIndex(i => (i + 1) % total), [total]);
-  const prev = useCallback(() => setIndex(i => (i - 1 + total) % total), [total]);
+  const next = useCallback(() => {
+    if (total <= 1) return;
+    setIndex(i => (i + 1) % total);
+  }, [total]);
+
+  const prev = useCallback(() => {
+    if (total <= 1) return;
+    setIndex(i => (i - 1 + total) % total);
+  }, [total]);
 
   useEffect(() => {
     if (paused || total <= 1) return;
+
     const id = setInterval(next, autoPlayMs);
     return () => clearInterval(id);
   }, [next, autoPlayMs, paused, total]);
@@ -67,25 +74,26 @@ export function Carousel({ items, autoPlayMs = 3000 }: Props) {
       data-testid="carousel-products"
     >
       {/* Stage */}
-      <div className="relative mx-auto h-[420px] w-full max-w-[1100px] overflow-hidden sm:h-[460px] lg:h-[500px]">
+      <div className="relative mx-auto h-[360px] w-full max-w-[1050px] overflow-hidden px-8 sm:h-[390px] lg:h-[420px]">
         {/* Arrows */}
         <button
           type="button"
           onClick={prev}
           aria-label="Previous"
           data-testid="button-carousel-prev"
-          className="absolute left-2 top-1/2 z-40 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-[#4f6027] shadow-md backdrop-blur transition-colors hover:bg-white sm:left-4"
+          className="absolute left-4 top-1/2 z-40 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-[#4f6027] shadow-md backdrop-blur transition-colors hover:bg-white"
         >
-          <ArrowPrev className="h-6 w-6" />
+          <ArrowPrev className="h-5 w-5" />
         </button>
+
         <button
           type="button"
           onClick={next}
           aria-label="Next"
           data-testid="button-carousel-next"
-          className="absolute right-2 top-1/2 z-40 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-[#4f6027] shadow-md backdrop-blur transition-colors hover:bg-white sm:right-4"
+          className="absolute right-4 top-1/2 z-40 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-[#4f6027] shadow-md backdrop-blur transition-colors hover:bg-white"
         >
-          <ArrowNext className="h-6 w-6" />
+          <ArrowNext className="h-5 w-5" />
         </button>
 
         {/* Drag layer */}
@@ -94,14 +102,18 @@ export function Carousel({ items, autoPlayMs = 3000 }: Props) {
           dragConstraints={{ left: 0, right: 0 }}
           dragElastic={0.18}
           onDragEnd={(_, info) => {
-            if (info.offset.x < -60) (dir === "rtl" ? prev() : next());
-            else if (info.offset.x > 60) (dir === "rtl" ? next() : prev());
+            if (info.offset.x < -60) {
+              dir === "rtl" ? prev() : next();
+            } else if (info.offset.x > 60) {
+              dir === "rtl" ? next() : prev();
+            }
           }}
           className="absolute inset-0 cursor-grab active:cursor-grabbing"
         >
           {items.map((item, i) => {
             const slot = slotFor(i);
             const props = slotProps[slot];
+
             return (
               <motion.div
                 key={item.id}
@@ -120,7 +132,7 @@ export function Carousel({ items, autoPlayMs = 3000 }: Props) {
                 <img
                   src={item.image}
                   alt={slot === "center" ? item.title : ""}
-                  className="h-[300px] w-auto object-contain sm:h-[340px] lg:h-[380px]"
+                  className="h-[220px] w-auto object-contain sm:h-[250px] lg:h-[280px]"
                   draggable={false}
                 />
               </motion.div>
@@ -129,20 +141,21 @@ export function Carousel({ items, autoPlayMs = 3000 }: Props) {
         </motion.div>
       </div>
 
-      {/* Center text (only for active) */}
-      <div className="mt-4 min-h-[110px] text-center">
+      {/* Center text only */}
+      <div className="mt-2 min-h-[100px] text-center">
         <AnimatePresence mode="wait">
           <motion.div
             key={center.id}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           >
             <h3 className="[font-family:'EB_Garamond',Helvetica] text-2xl font-semibold text-[#516228]">
               {center.title}
             </h3>
-            <p className="mx-auto mt-2 max-w-md [font-family:'Inter',Helvetica] text-sm text-neutral-600">
+
+            <p className="mx-auto mt-2 max-w-md [font-family:'Inter',Helvetica] text-sm leading-relaxed text-neutral-600">
               {center.description}
             </p>
           </motion.div>
@@ -150,7 +163,7 @@ export function Carousel({ items, autoPlayMs = 3000 }: Props) {
       </div>
 
       {/* Pagination dots */}
-      <div className="mt-5 flex items-center justify-center gap-2">
+      <div className="mt-4 flex items-center justify-center gap-2">
         {items.map((it, i) => (
           <button
             key={it.id}
@@ -158,7 +171,9 @@ export function Carousel({ items, autoPlayMs = 3000 }: Props) {
             aria-label={`Go to slide ${i + 1}`}
             onClick={() => setIndex(i)}
             className={`h-1.5 rounded-full transition-all ${
-              i === index ? "w-8 bg-[#4f6027]" : "w-2 bg-[#4f6027]/30 hover:bg-[#4f6027]/50"
+              i === index
+                ? "w-8 bg-[#4f6027]"
+                : "w-2 bg-[#4f6027]/30 hover:bg-[#4f6027]/50"
             }`}
             data-testid={`button-carousel-dot-${i}`}
           />

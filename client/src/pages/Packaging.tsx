@@ -79,6 +79,7 @@ export default function Packaging() {
       </section>
 
       {/* 4. Glass & Plastic Jars */}
+      {/* 4. Glass & Plastic Jars */}
       <section className="w-full bg-white px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto w-full max-w-[1248px]">
           <div className="text-center">
@@ -89,14 +90,20 @@ export default function Packaging() {
               Starting from 450g drained weight, ideal for retail markets and consumer packaging.
             </p>
           </div>
+
           <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4">
             {jarSizes.map(j => (
-              <SizeCard key={j.label} label={j.label} sub={j.sub} image={j.image} />
+              <SizeCard
+                key={j.label}
+                label={j.label}
+                sub={j.sub}
+                image={j.image}
+                transparent
+              />
             ))}
           </div>
         </div>
       </section>
-
       {/* 5. Flexible Pouches / Dry Pack — light green, transparent cards */}
       <section className="w-full bg-[#F4F6EE] px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto w-full max-w-[1248px]">

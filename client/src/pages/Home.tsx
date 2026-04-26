@@ -7,12 +7,12 @@ import { SidePageNav } from "@/components/shared/SidePageNav";
 import { ImageHoverCard } from "@/components/shared/ImageHoverCard";
 
 const journeyImages: { src: string; title: string }[] = [
-  { src: "/figmaAssets/imagewithfallback.png", title: "Olive Groves" },
-  { src: "/figmaAssets/green-olives-1.png", title: "Premium Green Olives" },
-  { src: "/figmaAssets/black-olives-1.png", title: "Black Olive Selection" },
-  { src: "/figmaAssets/jalepeno-3.png", title: "Stuffed Varieties" },
-  { src: "/figmaAssets/green-olives-1-1.png", title: "Whole Olives" },
-  { src: "/figmaAssets/pickles-1.png", title: "Pickled Vegetables" },
+  { src: "/Home/Gallery/IMG_1244_1777199715023.jpg", title: "Olive Groves" },
+  { src: "/Home/Gallery/IMG_1228_1777199715019.jpg", title: "Premium Green Olives" },
+  { src: "/Home/Gallery/IMG_1284_1777199836332.jpg", title: "Black Olive Selection" },
+  { src: "/Home/Gallery/alexander-schimmeck-wgORzBD2P8U-unsplash_1777199908665.jpg", title: "Stuffed Varieties" },
+  { src: "/Home/Gallery/mustafa-akin-aZemcS3SIm8-unsplash_1777199979053.jpg", title: "Whole Olives" },
+  { src: "/Home/Gallery/IMG_1292_1777199864569.jpg", title: "Pickled Vegetables" },
 ];
 
 export default function Home() {
@@ -76,26 +76,34 @@ export default function Home() {
       </section>
 
       {/* 2. Our Product Range */}
-      <section className="w-full bg-[#F4F6EE] px-4 py-20 sm:px-6 lg:px-8">
-        <div className="mx-auto w-full max-w-[1248px]">
+      <section className="w-full bg-[#F4F6EE] py-24">
+        <div className="mx-auto w-full max-w-[1248px] px-6 lg:px-8">
+
+          {/* Header */}
           <div className="text-center">
             <h2 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">
               Our Product Range
             </h2>
-            <p className="mt-2 [font-family:'Inter',Helvetica] text-sm text-neutral-600">
+
+            <p className="mt-3 [font-family:'Inter',Helvetica] text-sm text-neutral-600">
               Discover premium Egyptian olives in various styles and sizes
             </p>
           </div>
-          <div className="mt-10">
+
+          {/* Carousel */}
+          <div className="mt-16">
             <Carousel items={greenOlives} />
           </div>
-          <div className="mt-8 text-center">
+
+          {/* CTA */}
+          <div className="mt-10 text-center">
             <Link href="/catalog">
-              <span className="cursor-pointer [font-family:'Inter',Helvetica] text-sm font-medium text-[#4f6027] hover:underline" data-testid="link-viewall-products">
+              <span className="cursor-pointer [font-family:'Inter',Helvetica] text-sm font-medium text-[#4f6027] hover:underline">
                 View All
               </span>
             </Link>
           </div>
+
         </div>
       </section>
 
@@ -162,33 +170,42 @@ export default function Home() {
       {/* 5. Our Journey */}
       <section className="w-full bg-white px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto w-full max-w-[1248px]">
+
           <div className="text-center">
             <h2 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">
               Our Journey
             </h2>
+
             <p className="mt-2 [font-family:'Inter',Helvetica] text-sm text-neutral-600">
               From farm to table — witness our journey of quality and excellence
             </p>
           </div>
-          <div className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
+
+          {/* 🔹 Bigger Grid */}
+          <div className="mx-auto mt-12 grid max-w-[960px] grid-cols-2 gap-4 md:grid-cols-3">
             {journeyImages.map((item, i) => (
               <ImageHoverCard
                 key={i}
                 src={item.src}
                 title={item.title}
-                aspect="aspect-[4/3]"
-                rounded="rounded-lg"
+                aspect="aspect-[1/1]"
+                rounded="rounded-xl"
                 testId={`journey-image-${i}`}
               />
             ))}
           </div>
-          <div className="mt-8 text-center">
+
+          <div className="mt-10 text-center">
             <Link href="/about">
-              <span className="cursor-pointer [font-family:'Inter',Helvetica] text-sm font-medium text-[#4f6027] hover:underline" data-testid="link-viewall-journey">
+              <span
+                className="cursor-pointer [font-family:'Inter',Helvetica] text-sm font-medium text-[#4f6027] hover:underline"
+                data-testid="link-viewall-journey"
+              >
                 View All
               </span>
             </Link>
           </div>
+
         </div>
       </section>
 

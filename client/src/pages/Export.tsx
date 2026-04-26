@@ -5,6 +5,57 @@ import { exportRegions, certifications } from "@/lib/productData";
 import { CertCard, Timeline, IconCircle, GradientButton, BRAND_GRADIENT } from "@/components/shared/Bits";
 import { SidePageNav } from "@/components/shared/SidePageNav";
 
+type ProcessStep = {
+  icon: React.ReactNode;
+  title: string;
+  description: string;
+};
+
+function ProcessTimeline({ steps }: { steps: ProcessStep[] }) {
+  return (
+    <div className="relative mx-auto w-full max-w-5xl">
+      <div className="absolute left-6 top-0 h-full w-px bg-[#D0D8B6] md:left-1/2 md:-translate-x-1/2" />
+
+      <div className="space-y-10">
+        {steps.map((step, index) => (
+          <div
+            key={step.title}
+            className={`relative grid grid-cols-[48px_1fr] gap-5 md:grid-cols-[1fr_64px_1fr] md:gap-8 ${
+              index % 2 === 0 ? "" : "md:[&>*:first-child]:col-start-3"
+            }`}
+          >
+            <div
+              className={`md:row-start-1 ${
+                index % 2 === 0 ? "md:text-right" : "md:col-start-3 md:text-left"
+              }`}
+            >
+              <span className="[font-family:'Inter',Helvetica] text-xs font-semibold uppercase tracking-[1.5px] text-[#4F6027]">
+                Step {index + 1}
+              </span>
+              <h3 className="mt-2 [font-family:'EB_Garamond',Helvetica] text-2xl font-medium text-neutral-900">
+                {step.title}
+              </h3>
+              <p className="mt-2 [font-family:'Inter',Helvetica] text-sm leading-relaxed text-neutral-600">
+                {step.description}
+              </p>
+            </div>
+
+            <div className="relative z-10 col-start-1 row-start-1 flex h-12 w-12 items-center justify-center rounded-full text-white shadow-md md:col-start-2 md:mx-auto">
+              <div
+                className="absolute inset-0 rounded-full"
+                style={{ background: BRAND_GRADIENT }}
+              />
+              <div className="relative z-10">{step.icon}</div>
+            </div>
+
+            <div className="hidden md:block" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 const exportProducts = [
   "/figmaAssets/green-olives-1.png",
   "/figmaAssets/black-olives-1.png",
@@ -64,23 +115,48 @@ export default function Export() {
       </section>
 
       {/* 2. Our Export Process — Timeline */}
+      {/* 2. Our Export Process — Timeline */}
       <section className="w-full bg-white px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto w-full max-w-[1248px]">
           <div className="text-center">
-            <h2 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">
+            <p className="[font-family:'Inter',Helvetica] text-xs font-semibold uppercase tracking-[2px] text-[#4f6027]">
+              Export Process
+            </p>
+            <h2 className="mt-2 [font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">
               Our Export Process
             </h2>
-            <p className="mt-2 [font-family:'Inter',Helvetica] text-sm text-neutral-600">
-              A simple, transparent process from inquiry to global delivery
+            <p className="mx-auto mt-2 max-w-2xl [font-family:'Inter',Helvetica] text-sm text-neutral-600">
+              A simple, transparent process from inquiry to global delivery.
             </p>
           </div>
-          <div className="mx-auto mt-12 max-w-5xl">
-            <Timeline
+
+          <div className="mt-14">
+            <ProcessTimeline
               steps={[
-                { icon: <ClipboardList className="h-5 w-5" />, title: "Inquiry & Requirements", description: "Quotation, pricing & MOQ inquiry" },
-                { icon: <FileSearch className="h-5 w-5" />, title: "Sample & Approval", description: "Product samples & approval" },
-                { icon: <Package className="h-5 w-5" />, title: "Production & Packaging", description: "Customised production & quality checks" },
-                { icon: <Truck className="h-5 w-5" />, title: "Shipping & Delivery", description: "Worldwide shipping & on-time dispatch" },
+                {
+                  icon: <ClipboardList className="h-5 w-5" />,
+                  title: "Inquiry & Requirements",
+                  description:
+                    "Share product type, quantity, packaging needs, destination country, and required documents.",
+                },
+                {
+                  icon: <FileSearch className="h-5 w-5" />,
+                  title: "Quotation & Sampling",
+                  description:
+                    "We prepare pricing, MOQ details, and product samples when required.",
+                },
+                {
+                  icon: <Package className="h-5 w-5" />,
+                  title: "Production & Quality Check",
+                  description:
+                    "Products are prepared, packed, and inspected according to export standards.",
+                },
+                {
+                  icon: <Truck className="h-5 w-5" />,
+                  title: "Documentation & Shipping",
+                  description:
+                    "Export documents are prepared and the shipment is dispatched through the agreed method.",
+                },
               ]}
             />
           </div>
@@ -189,30 +265,50 @@ export default function Export() {
       </section>
 
       {/* 7. Shipping & Logistics */}
+      {/* 7. Shipping & Logistics — Timeline */}
       <section className="w-full bg-[#F4F6EE] px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mx-auto grid w-full max-w-[1248px] grid-cols-1 items-center gap-10 lg:grid-cols-2">
-          <div>
-            <div className="mb-3 flex items-center gap-3">
-              <IconCircle><Ship className="h-5 w-5" /></IconCircle>
-              <h2 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">
-                Shipping & Logistics
-              </h2>
-            </div>
-            <p className="mt-2 [font-family:'Inter',Helvetica] text-sm text-neutral-700">
-              Comprehensive logistics support for seamless international delivery.
+        <div className="mx-auto w-full max-w-[1248px]">
+          <div className="text-center">
+            <p className="[font-family:'Inter',Helvetica] text-xs font-semibold uppercase tracking-[2px] text-[#4f6027]">
+              Logistics Support
             </p>
-            <div className="mt-6 rounded-xl bg-white/70 p-5 shadow-sm">
-              <div className="flex items-center gap-3">
-                <IconCircle size="sm"><Truck className="h-4 w-4" /></IconCircle>
-                <h4 className="[font-family:'Inter',Helvetica] text-base font-semibold text-neutral-900">5 Flexible Shipping Options</h4>
-              </div>
-              <p className="mt-2 [font-family:'Inter',Helvetica] text-sm text-neutral-700">
-                Sea freight, air freight, and land transport solutions tailored to your timeline and budget requirements.
-              </p>
-            </div>
+            <h2 className="mt-2 [font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">
+              Shipping & Logistics
+            </h2>
+            <p className="mx-auto mt-2 max-w-2xl [font-family:'Inter',Helvetica] text-sm text-neutral-700">
+              Flexible shipping coordination designed to support smooth international delivery.
+            </p>
           </div>
-          <div className="overflow-hidden rounded-2xl">
-            <img src="/figmaAssets/imagewithfallback.png" alt="Shipping" className="h-full w-full object-cover" />
+
+          <div className="mt-14">
+            <ProcessTimeline
+              steps={[
+                {
+                  icon: <Ship className="h-5 w-5" />,
+                  title: "Shipping Method Selection",
+                  description:
+                    "Choose sea freight, air freight, or land transport depending on your destination and timeline.",
+                },
+                {
+                  icon: <ClipboardList className="h-5 w-5" />,
+                  title: "Export Documentation",
+                  description:
+                    "We prepare the required commercial, shipping, and quality documents.",
+                },
+                {
+                  icon: <MapPin className="h-5 w-5" />,
+                  title: "Port & Customs Coordination",
+                  description:
+                    "Shipments are coordinated with logistics partners for smooth clearance and dispatch.",
+                },
+                {
+                  icon: <Truck className="h-5 w-5" />,
+                  title: "Delivery Follow-Up",
+                  description:
+                    "We follow up the shipment until it reaches the agreed destination.",
+                },
+              ]}
+            />
           </div>
         </div>
       </section>
@@ -230,7 +326,12 @@ export default function Export() {
           </div>
           <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {certifications.map(c => (
-              <CertCard key={c.code} code={c.code} desc={c.desc} />
+              <CertCard
+                key={c.code}
+                code={c.code}
+                desc={c.desc}
+                logo={c.logo}
+              />
             ))}
           </div>
         </div>

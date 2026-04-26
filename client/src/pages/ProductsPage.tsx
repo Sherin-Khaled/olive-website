@@ -14,19 +14,19 @@ export default function ProductsPage() {
       <section
         className="relative w-full overflow-hidden"
         style={{
-          backgroundImage: `linear-gradient(rgba(20,40,20,0.55), rgba(20,40,20,0.55)), url('/figmaAssets/imagewithfallback.png')`,
+          backgroundImage: ` url('/products/olives_bg_with_light_green_1777224412808.png')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
       >
-        <div className="mx-auto flex min-h-[420px] w-full max-w-[1248px] flex-col items-center justify-center px-6 py-20 text-center text-white">
-          <p className="[font-family:'Inter',Helvetica] text-xs font-semibold uppercase tracking-[2px] text-[#d0d8b6]">
+        <div className="mx-auto flex min-h-[420px] w-full max-w-[1248px] flex-col items-center justify-center px-6 py-24 text-center text-[#1f3d2b]">
+          <p className="[font-family:'Inter',Helvetica] text-xs font-semibold uppercase tracking-[2px] text-[#1f3d2b]">
             Our Products
           </p>
           <h1 className="mt-3 [font-family:'EB_Garamond',Helvetica] text-4xl font-medium leading-tight sm:text-5xl">
             Premium Egyptian Olives
           </h1>
-          <p className="mx-auto mt-4 max-w-3xl [font-family:'Inter',Helvetica] text-base text-white/85">
+          <p className="mx-auto mt-4 max-w-3xl [font-family:'Inter',Helvetica] text-base text-[#364153]">
             From whole green to stuffed varieties, pickled vegetables, and premium olive oil — explore our full range of authentic Mediterranean flavors
           </p>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
@@ -36,7 +36,7 @@ export default function ProductsPage() {
               </GradientButton>
             </Link>
             <Link href="/export">
-              <span className="inline-flex cursor-pointer items-center justify-center rounded-md border border-white/70 bg-transparent px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-white transition-colors hover:bg-white/10" data-testid="button-products-quote">
+              <span className="inline-flex cursor-pointer items-center justify-center rounded-md border border-[#1f3d2b] bg-transparent px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-[#1f3d2b] transition-colors hover:bg-white/10" data-testid="button-products-quote">
                 Request Quote
               </span>
             </Link>
@@ -120,16 +120,16 @@ export default function ProductsPage() {
           <div className="bg-[#D0D8B6]" />
         </div>
         <div className="relative mx-auto grid w-full max-w-[1248px] grid-cols-1 items-center gap-10 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:px-8">
-          <div className="overflow-hidden rounded-2xl shadow-md">
+          <div className="overflow-hidden">
             <img src="/figmaAssets/pickles-1.png" alt="Specialty pickles" className="h-full w-full object-cover" />
           </div>
-          <div className="rounded-2xl bg-[#1f3d2b] p-8 text-white shadow-lg sm:p-10">
+          <div className="rounded-2xl p-8 text-[#1f3d2b] sm:p-10">
             <h3 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium sm:text-4xl">Specialties</h3>
-            <p className="mt-4 [font-family:'Inter',Helvetica] text-sm text-white/85">
+            <p className="mt-4 [font-family:'Inter',Helvetica] text-sm text-[#364153]">
               We offer a diverse range of pickled products, prepared using traditional methods and carefully selected ingredients to ensure quality, flavor, and consistency across every product.
             </p>
             <Link href="/catalog">
-              <span className="mt-6 inline-flex cursor-pointer items-center justify-center rounded-md border border-white/40 bg-transparent px-5 py-2.5 [font-family:'Inter',Helvetica] text-sm font-medium text-white transition-colors hover:bg-white/10">
+              <span className="mt-6 inline-flex cursor-pointer items-center justify-center rounded-md border border-white/40 bg-[#1f3d2b] px-5 py-2.5 [font-family:'Inter',Helvetica] text-sm font-medium text-white transition-colors hover:bg-white/10">
                 View Full Range
               </span>
             </Link>

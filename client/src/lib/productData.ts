@@ -65,30 +65,30 @@ export const stuffedOlives: CarouselItem[] = [
 
 // Catalog page sections
 export const catalogGreen = [
-  { id: "cg1", title: "Whole Green Olives", note: "Natural • Firm Texture", image: "/figmaAssets/green-olives-1.png" },
-  { id: "cg2", title: "Pitted Green Olives", note: "Seedless • Ready to use", image: "/figmaAssets/black-olives-1.png" },
-  { id: "cg3", title: "Sliced Green Olives", note: "Pizza & Salad Ready", image: "/figmaAssets/black-olives-2.png" },
-  { id: "cg4", title: "Stuffed Green Olives", note: "Hand-stuffed varieties", image: "/figmaAssets/jalepeno-3.png" },
+  { id: "cg1", title: "Whole Green Olives", note: "Natural • Firm Texture", image: "/catalog/filled-green-olive.png" },
+  { id: "cg2", title: "Pitted Green Olives", note: "Seedless • Ready to use", image: "/catalog/empty-green-olive.png" },
+  { id: "cg3", title: "Sliced Green Olives", note: "Pizza & Salad Ready", image: "/catalog/sliced-green-olive.png" },
+  { id: "cg4", title: "Stuffed Green Olives", note: "Hand-stuffed varieties", image: "/catalog/stuffed-green-olive.png" },
 ];
 
 export const catalogBlack = [
-  { id: "cb1", title: "Whole Black Olives", note: "Rich, smooth flavor", image: "/figmaAssets/green-olives-1-1.png" },
-  { id: "cb2", title: "Pitted Black Olives", note: "Convenient • Seedless", image: "/figmaAssets/black-olives-1-1.png" },
-  { id: "cb3", title: "Sliced Black Olives", note: "Pizza & Pasta Ready", image: "/figmaAssets/black-olives-2-1.png" },
-  { id: "cb4", title: "Stuffed Black Olives", note: "Hand-stuffed varieties", image: "/figmaAssets/jalepeno-1.png" },
+  { id: "cb1", title: "Whole Black Olives", note: "Rich, smooth flavor", image: "/catalog/black_olive_alone_1777234504052.png" },
+  { id: "cb2", title: "Pitted Black Olives", note: "Convenient • Seedless", image: "/catalog/pitted_black_olive_1777234504053.png" },
+  { id: "cb3", title: "Sliced Black Olives", note: "Pizza & Pasta Ready", image: "/catalog/sliced-black-olive_1777234860057.png" },
+  { id: "cb4", title: "Stuffed Black Olives", note: "Hand-stuffed varieties", image: "/catalog/stuffed_Black_olives_png_1777234504051.png" },
 ];
 
 export const catalogPremium = [
-  { id: "cp1", title: "Kalamata Olives", note: "Greek-style • Wine-cured", image: "/figmaAssets/green-olives-1.png" },
-  { id: "cp2", title: "Natural Black Olives", note: "Sun-cured • Mediterranean", image: "/figmaAssets/black-olives-1-1.png" },
+  { id: "cp1", title: "Kalamata Olives", note: "Greek-style • Wine-cured", image: "/catalog/Kalamata_Olives_1777234234734.png" },
+  { id: "cp2", title: "Natural Black Olives", note: "Sun-cured • Mediterranean", image: "/catalog/black_olives_at_category_page_1777234234732.png" },
 ];
 
 export const catalogPickled = [
-  { id: "pv1", title: "Pickled Lemon", note: "Traditional Egyptian style", image: "/figmaAssets/jalepeno-3.png" },
-  { id: "pv2", title: "Pickled Cucumber", note: "Classic crunchy pickles", image: "/figmaAssets/pickles-1.png" },
-  { id: "pv3", title: "Pickled Peppers", note: "Mild & spicy varieties", image: "/figmaAssets/jalepeno-4.png" },
-  { id: "pv4", title: "Pickled Jalapeños", note: "Hot & flavorful", image: "/figmaAssets/jalepeno-1.png" },
-  { id: "pv5", title: "Pickled Onions", note: "Sweet-tangy", image: "/figmaAssets/jalepeno-2-1.png" },
+  { id: "pv1", title: "Pickled Lemon", note: "Traditional Egyptian style", image: "/catalog/pickled_lemon_png_1777231066100.png" },
+  { id: "pv2", title: "Pickled Cucumber", note: "Classic crunchy pickles", image: "/catalog/Cucumber_pickle_1777231566317.png" },
+  { id: "pv3", title: "Pickled Peppers", note: "Mild & spicy varieties", image: "/catalog/Pickled_Peppers_1777231066101.png" },
+  { id: "pv4", title: "Pickled Jalapeños", note: "Hot & flavorful", image: "/catalog/Mexican_pickled_peppers.png" },
+  { id: "pv5", title: "Pickled Onions", note: "Sweet-tangy", image: "/catalog/onion_pickled_1777231066100.png" },{ id: "pv6", title: "Mixed Pickled", note: "more than type", image: "/catalog/Mixed_pickled_boliv_1777231066100.png" },
 ];
 
 // Packaging

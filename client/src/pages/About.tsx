@@ -70,28 +70,38 @@ export default function About() {
       </section>
 
       {/* 3. Al Baraka By Numbers (image right) */}
-      <section className="relative w-full overflow-hidden bg-[#F4F6EE] px-4 py-20 sm:px-6 lg:px-8">
-        <div className="mx-auto grid w-full max-w-[1248px] grid-cols-1 items-center gap-12 lg:grid-cols-2">
-          <div>
+      <section className="relative w-full overflow-visible bg-[#F4F6EE] px-4 py-20 sm:px-6 lg:px-8">
+        {/* Decorative Image */}
+        <div className="pointer-events-none absolute right-0 top-1/2 z-0 -translate-y-1/2">
+          <img
+            src="/Home/premium_photo-1706800283391-8c85b14c529b_1777123395305.png"
+            alt="Olive branch"
+            className="h-auto w-[420px] object-contain sm:w-[480px] lg:w-[560px]"
+          />
+        </div>
+
+        <div className="relative z-10 mx-auto w-full max-w-[1248px]">
+
+          {/* 🔹 Centered Title */}
+          <div className="mx-auto max-w-[600px] text-center">
             <h2 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">
               Al Baraka By Numbers
             </h2>
+
             <p className="mt-3 [font-family:'Inter',Helvetica] text-sm text-neutral-700">
               Trusted quality backed by decades of experience and international reach
             </p>
-            <div className="mt-8 grid grid-cols-2 gap-8">
+          </div>
+
+          {/* 🔹 Stats (LEFT aligned under it) */}
+          <div className="mt-24 max-w-[520px]">
+            <div className="grid grid-cols-2 gap-x-12 gap-y-10">
               {stats.map(s => (
                 <StatCard key={s.label} value={s.value} label={s.label} />
               ))}
             </div>
           </div>
-          <div className="overflow-hidden rounded-2xl shadow-md">
-            <img
-              src="/figmaAssets/imagewithfallback.png"
-              alt="Al Baraka olive operation"
-              className="h-full max-h-[440px] w-full object-cover"
-            />
-          </div>
+
         </div>
       </section>
 
@@ -135,7 +145,12 @@ export default function About() {
           </div>
           <div className="mx-auto mt-10 grid max-w-5xl grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {certifications.map(c => (
-              <CertCard key={c.code} code={c.code} desc={c.desc} transparent />
+              <CertCard
+                key={c.code}
+                code={c.code}
+                desc={c.desc}
+                logo={c.logo}
+              />
             ))}
           </div>
         </div>

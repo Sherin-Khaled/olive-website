@@ -93,7 +93,12 @@ export default function Quality() {
           </div>
           <div className="mt-12 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
             {certifications.map(c => (
-              <CertCard key={c.code} code={c.code} desc={c.desc} />
+              <CertCard
+                key={c.code}
+                code={c.code}
+                desc={c.desc}
+                logo={c.logo}
+              />
             ))}
           </div>
         </div>

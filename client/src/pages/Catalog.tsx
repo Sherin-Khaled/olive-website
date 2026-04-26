@@ -12,7 +12,7 @@ export default function Catalog() {
         <div
           className="absolute inset-0"
           style={{
-            backgroundImage: "url('/figmaAssets/imagewithfallback.png')",
+            backgroundImage: "url('/catalog/pattern_png_1777229961830.png')",
             backgroundSize: "cover",
             backgroundPosition: "center",
             opacity: 0.4,
