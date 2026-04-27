@@ -4,7 +4,7 @@ import { ClipboardList, FileSearch, Truck, MapPin, Ship, Tag, Package } from "lu
 import { exportRegions, certifications } from "@/lib/productData";
 import { CertCard, Timeline, IconCircle, GradientButton, BRAND_GRADIENT } from "@/components/shared/Bits";
 import { SidePageNav } from "@/components/shared/SidePageNav";
-import { ScrollProcessTimeline } from "@/components/shared/ScrollProcessTimeline";
+import { ProcessTimeline } from "@/components/shared/ScrollProcessTimeline";
 
 
 
@@ -67,56 +67,60 @@ export default function Export() {
       </section>
 
       {/* 2. Our Export Process — Scroll Timeline */}
-      <section className="w-full bg-white px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mx-auto w-full max-w-[1248px]">
-          <div className="text-center">
-            <p className="[font-family:'Inter',Helvetica] text-xs font-semibold uppercase tracking-[2px] text-[#4f6027]">
-              Export Process
-            </p>
+      <section className="w-full bg-white py-16">
+        {/* 🔹 Header (centered + constrained) */}
+        <div className="mx-auto w-full max-w-[1248px] px-4 sm:px-6 lg:px-8 text-center">
+          <p className="[font-family:'Inter',Helvetica] text-xs font-semibold uppercase tracking-[2px] text-[#4f6027]">
+            Export Process
+          </p>
 
-            <h2 className="mt-2 [font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">
-              Our Export Process
-            </h2>
+          <h2 className="mt-2 [font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">
+            Our Export Process
+          </h2>
 
-            <p className="mx-auto mt-2 max-w-2xl [font-family:'Inter',Helvetica] text-sm text-neutral-600">
-              A simple, transparent process from inquiry to global delivery.
-            </p>
-          </div>
+          <p className="mx-auto mt-2 max-w-2xl [font-family:'Inter',Helvetica] text-sm text-neutral-600">
+            A simple, transparent process from inquiry to global delivery.
+          </p>
+        </div>
 
-          <div className="mt-14">
-            <ScrollProcessTimeline
-              steps={[
-                {
-                  icon: <ClipboardList className="h-5 w-5" />,
-                  title: "Inquiry & Requirements",
-                  description:
-                    "Share product type, quantity, packaging needs, destination country, and required documents.",
-                  image: "/figmaAssets/imagewithfallback.png",
-                },
-                {
-                  icon: <FileSearch className="h-5 w-5" />,
-                  title: "Quotation & Sampling",
-                  description:
-                    "We prepare pricing, MOQ details, and product samples when required.",
-                  image: "/figmaAssets/green-olives-1.png",
-                },
-                {
-                  icon: <Package className="h-5 w-5" />,
-                  title: "Production & Quality Check",
-                  description:
-                    "Products are prepared, packed, and inspected according to export standards.",
-                  image: "/figmaAssets/container.svg",
-                },
-                {
-                  icon: <Truck className="h-5 w-5" />,
-                  title: "Documentation & Shipping",
-                  description:
-                    "Export documents are prepared and the shipment is dispatched through the agreed method.",
-                  image: "/figmaAssets/imagewithfallback.png",
-                },
-              ]}
-            />
-          </div>
+        {/* 🔹 Timeline (FULL WIDTH — no container) */}
+        <div className="mt-14">
+          <ProcessTimeline
+            steps={[
+              {
+                eyebrow: "STEP 1",
+                icon: <ClipboardList className="h-5 w-5" />,
+                title: "Inquiry & Requirements",
+                description:
+                  "Share product type, quantity, packaging needs, destination country, and required documents.",
+                imageSrc: "/export/angele-kamp-Frs2rFxGjec-unsplash_1777290634084.jpg",
+              },
+              {
+                eyebrow: "STEP 2",
+                icon: <FileSearch className="h-5 w-5" />,
+                title: "Quotation & Sampling",
+                description:
+                  "We prepare pricing, MOQ details, and product samples when required.",
+                imageSrc: "/figmaAssets/green-olives-1.png",
+              },
+              {
+                eyebrow: "STEP 3",
+                icon: <Package className="h-5 w-5" />,
+                title: "Production & Quality Check",
+                description:
+                  "Products are prepared, packed, and inspected according to export standards.",
+                imageSrc: "/figmaAssets/container.svg",
+              },
+              {
+                eyebrow: "STEP 4",
+                icon: <Truck className="h-5 w-5" />,
+                title: "Documentation & Shipping",
+                description:
+                  "Export documents are prepared and the shipment is dispatched through the agreed method.",
+                imageSrc: "/figmaAssets/imagewithfallback.png",
+              },
+            ]}
+          />
         </div>
       </section>
 
@@ -238,7 +242,7 @@ export default function Export() {
           </div>
 
           <div className="mt-14">
-            <ScrollProcessTimeline
+            <Timeline
               steps={[
                 {
                   icon: <Ship className="h-5 w-5" />,
