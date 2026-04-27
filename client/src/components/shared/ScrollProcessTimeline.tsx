@@ -1,11 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import {
-  motion,
-  useScroll,
-  useTransform,
-  AnimatePresence,
-  useMotionValueEvent,
-} from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 
 export type ProcessStep = {
   eyebrow: string;
@@ -15,21 +9,23 @@ export type ProcessStep = {
   icon: React.ReactNode;
 };
 
+const HEADER_OFFSET = 80;
+const VH_PER_STEP = 70;
+const EDGE_DEADBAND = 1;
+const PROGRESS_EPSILON = 0.001;
+
+type PinState = "before" | "pinned" | "after";
+
 export function ProcessTimeline({ steps }: { steps: ProcessStep[] }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
+  const [pinState, setPinState] = useState<PinState>("before");
+  const [progress, setProgress] = useState(0);
   const [showBottomProgress, setShowBottomProgress] = useState(true);
   const hideTimerRef = useRef<number | null>(null);
+  const lastProgressRef = useRef(0);
 
   const lastIdx = steps.length - 1;
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"],
-  });
-
-  const railScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
-  const bottomScaleX = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
   useEffect(() => {
     return () => {
@@ -37,38 +33,97 @@ export function ProcessTimeline({ steps }: { steps: ProcessStep[] }) {
     };
   }, []);
 
-  useMotionValueEvent(scrollYProgress, "change", latest => {
-    const idx = Math.min(Math.floor(latest * steps.length), lastIdx);
+  useEffect(() => {
+    let raf = 0;
 
-    setCurrentStepIndex(prev => (prev === idx ? prev : idx));
+    const update = () => {
+      const el = containerRef.current;
+      if (!el) return;
 
-    if (hideTimerRef.current) {
-      window.clearTimeout(hideTimerRef.current);
-      hideTimerRef.current = null;
-    }
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const innerH = vh - HEADER_OFFSET;
+      const totalScroll = Math.max(el.offsetHeight - innerH, 1);
 
-    if (idx === lastIdx) {
-      hideTimerRef.current = window.setTimeout(() => {
-        setShowBottomProgress(false);
-      }, 450);
-    } else {
-      setShowBottomProgress(true);
-    }
-  });
+      let p: number;
+      let nextPin: PinState;
 
-  const scrollToStep = (idx: number) => {
-    const el = containerRef.current;
-    if (!el) return;
+      if (rect.top >= HEADER_OFFSET + EDGE_DEADBAND) {
+        nextPin = "before";
+        p = 0;
+      } else if (rect.bottom <= vh - EDGE_DEADBAND) {
+        nextPin = "after";
+        p = 1;
+      } else {
+        nextPin = "pinned";
+        const scrolled = HEADER_OFFSET - rect.top;
+        p = Math.min(Math.max(scrolled / totalScroll, 0), 1);
+      }
 
-    const rect = el.getBoundingClientRect();
-    const top = rect.top + window.scrollY;
-    const totalScrollable = el.offsetHeight - window.innerHeight;
+      setPinState(prev => (prev === nextPin ? prev : nextPin));
+      if (Math.abs(p - lastProgressRef.current) >= PROGRESS_EPSILON || p === 0 || p === 1) {
+        lastProgressRef.current = p;
+        setProgress(p);
+      }
 
-    const progress = steps.length <= 1 ? 0 : idx / (steps.length - 1);
-    const targetY = top + totalScrollable * progress;
+      const idx = Math.min(Math.floor(p * steps.length), lastIdx);
+      setCurrentStepIndex(prev => (prev === idx ? prev : idx));
 
-    window.scrollTo({ top: targetY, behavior: "smooth" });
-  };
+      if (hideTimerRef.current) {
+        window.clearTimeout(hideTimerRef.current);
+        hideTimerRef.current = null;
+      }
+      if (idx === lastIdx && p > 0.95) {
+        hideTimerRef.current = window.setTimeout(() => {
+          setShowBottomProgress(false);
+        }, 450);
+      } else {
+        setShowBottomProgress(true);
+      }
+    };
+
+    const onScroll = () => {
+      if (raf) return;
+      raf = window.requestAnimationFrame(() => {
+        raf = 0;
+        update();
+      });
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", update);
+    };
+  }, [steps.length, lastIdx]);
+
+  const innerStyle: React.CSSProperties =
+    pinState === "pinned"
+      ? {
+          position: "fixed",
+          top: HEADER_OFFSET,
+          left: 0,
+          right: 0,
+          height: `calc(100vh - ${HEADER_OFFSET}px)`,
+        }
+      : pinState === "after"
+        ? {
+            position: "absolute",
+            bottom: 0,
+            left: 0,
+            right: 0,
+            height: `calc(100vh - ${HEADER_OFFSET}px)`,
+          }
+        : {
+            position: "absolute",
+            top: 0,
+            left: 0,
+            right: 0,
+            height: `calc(100vh - ${HEADER_OFFSET}px)`,
+          };
 
   return (
     <div className="relative bg-white text-neutral-900 py-16 md:py-0">
@@ -113,8 +168,12 @@ export function ProcessTimeline({ steps }: { steps: ProcessStep[] }) {
       </div>
 
       {/* Desktop / Tablet */}
-      <div ref={containerRef} className="relative hidden h-[400vh] bg-white md:block">
-        <div className="sticky top-0 h-screen">
+      <div
+        ref={containerRef}
+        className="relative hidden bg-white md:block"
+        style={{ height: `${steps.length * VH_PER_STEP}vh` }}
+      >
+        <div style={innerStyle}>
           <div className="mx-auto h-full w-full px-4 sm:px-6 lg:px-20">
             <div className="flex h-full flex-col justify-center">
               <div className="grid items-start gap-10 md:grid-cols-2">
@@ -124,9 +183,9 @@ export function ProcessTimeline({ steps }: { steps: ProcessStep[] }) {
                   <div className="relative flex flex-col items-center" aria-label="Process steps">
                     <div className="absolute bottom-[24px] top-[24px] w-[2px] bg-[#4F6027]/30" />
 
-                    <motion.div
+                    <div
                       className="absolute bottom-[24px] top-[24px] w-[2px] origin-top bg-[#4F6027]"
-                      style={{ scaleY: railScaleY }}
+                      style={{ transform: `scaleY(${progress})` }}
                     />
 
                     <div className="flex flex-col items-center gap-[56px]">
@@ -135,13 +194,11 @@ export function ProcessTimeline({ steps }: { steps: ProcessStep[] }) {
                         const isVisited = i < currentStepIndex;
 
                         return (
-                          <button
+                          <div
                             key={step.title}
-                            type="button"
-                            onClick={() => scrollToStep(i)}
-                            className="relative flex h-[48px] w-[48px] cursor-pointer items-center justify-center"
+                            className="relative flex h-[48px] w-[48px] items-center justify-center"
                             aria-current={isActive ? "step" : undefined}
-                            aria-label={`Go to step ${i + 1}`}
+                            aria-label={`Step ${i + 1}`}
                           >
                             {isActive && (
                               <div className="absolute inset-0 rounded-full border-2 border-[#4F6027]" />
@@ -160,7 +217,7 @@ export function ProcessTimeline({ steps }: { steps: ProcessStep[] }) {
                                 {step.icon}
                               </span>
                             </div>
-                          </button>
+                          </div>
                         );
                       })}
                     </div>
@@ -219,11 +276,11 @@ export function ProcessTimeline({ steps }: { steps: ProcessStep[] }) {
             {/* Bottom Progress */}
             <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-30">
               <div className="relative h-[3px] w-full">
-                <motion.div
+                <div
                   className={`absolute bottom-0 left-0 h-[2px] w-full origin-left rounded-full bg-[#4F6027] transition-opacity duration-700 ${
                     showBottomProgress ? "opacity-100" : "opacity-0"
                   }`}
-                  style={{ scaleX: bottomScaleX }}
+                  style={{ transform: `scaleX(${progress})` }}
                 />
               </div>
             </div>
