@@ -7,12 +7,12 @@ import { SidePageNav } from "@/components/shared/SidePageNav";
 import { ImageHoverCard } from "@/components/shared/ImageHoverCard";
 
 const journeyImages: { src: string; title: string }[] = [
-  { src: "/Home/Gallery/IMG_1244_1777199715023.jpg", title: "Olive Groves" },
-  { src: "/Home/Gallery/IMG_1228_1777199715019.jpg", title: "Premium Green Olives" },
-  { src: "/Home/Gallery/IMG_1284_1777199836332.jpg", title: "Black Olive Selection" },
-  { src: "/Home/Gallery/alexander-schimmeck-wgORzBD2P8U-unsplash_1777199908665.jpg", title: "Stuffed Varieties" },
-  { src: "/Home/Gallery/mustafa-akin-aZemcS3SIm8-unsplash_1777199979053.jpg", title: "Whole Olives" },
-  { src: "/Home/Gallery/IMG_1292_1777199864569.jpg", title: "Pickled Vegetables" },
+  { src: "/Home/Gallery/IMG_1244_1777236715376.jpg", title: "Olive Groves" },
+  { src: "/Home/Gallery/IMG_1228_1777236747959.jpg", title: "Premium Green Olives" },
+  { src: "/Home/Gallery/IMG_1284_1777236772557.jpg", title: "Black Olive Selection" },
+  { src: "/Home/Gallery/alexander-schimmeck-wgORzBD2P8U-unsplash_1777236837961.jpg", title: "Stuffed Varieties" },
+  { src: "/Home/Gallery/mustafa-akin-aZemcS3SIm8-unsplash_1777236837962.jpg", title: "Whole Olives" },
+  { src: "/Home/Gallery/IMG_1292_1777236807405.jpg", title: "Pickled Vegetables" },
 ];
 
 export default function Home() {

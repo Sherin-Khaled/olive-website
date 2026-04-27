@@ -14,7 +14,7 @@ export default function ProductsPage() {
       <section
         className="relative w-full overflow-hidden"
         style={{
-          backgroundImage: ` url('/products/olives_bg_with_light_green_1777224412808.png')`,
+          backgroundImage: ` url('/products/olives_bg_1777237318075.png')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
