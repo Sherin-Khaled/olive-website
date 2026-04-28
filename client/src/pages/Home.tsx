@@ -29,7 +29,6 @@ export default function Home() {
           muted
           loop
           playsInline
-          
         >
           <source
             src="/Home/vecteezy_hand-picking-an-olive-from-the-tree_39398149_1777119680293.mp4"

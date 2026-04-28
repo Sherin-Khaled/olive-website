@@ -70,7 +70,7 @@ export default function About() {
                 title: "Founded on Olive Farming",
                 description:
                   "Al Baraka began as a family-driven olive business rooted in Egyptian agriculture, focused on cultivating quality olives with care and consistency.",
-                imageSrc: "/figmaAssets/imagewithfallback.png",
+                imageSrc: "/about/olive_at_story_section_1777404809644.jpg",
               },
               {
                 eyebrow: "GROWTH",
