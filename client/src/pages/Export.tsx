@@ -9,10 +9,26 @@ import { ProcessTimeline } from "@/components/shared/ScrollProcessTimeline";
 
 
 const exportProducts = [
-  "/catalog/filled_olive2_1777237446893.png",
-  "/catalog/black_olive_alone_1777283045769.png",
-  "/catalog/stuffed_olive3_1777237734455.png",
-  "/catalog/Mixed_pickled_boliv_1777283183451.png",
+  {
+    name: "Green Olives",
+    variants: "Whole • Pitted • Sliced",
+    src: "/export/green_olive.png",
+  },
+  {
+    name: "Black Olives",
+    variants: "Whole • Pitted • Sliced",
+    src: "/export/black_olive.png",
+  },
+  {
+    name: "Stuffed Olives",
+    variants: "Pepper • Lemon • Garlic",
+    src: "/export/stuffed_olive.png",
+  },
+  {
+    name: "Pickles",
+    variants: "Mixed • Cucumber • Turnip",
+    src: "/export/pickles.png",
+  },
 ];
 
 const packagingSolutions = [
@@ -134,10 +150,28 @@ export default function Export() {
               The wide range of our products supports international markets and various consumer preferences.
             </p>
           </div>
-          <div className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-4 md:grid-cols-4">
-            {exportProducts.map((src, i) => (
-              <div key={i} className="aspect-square overflow-hidden rounded-xl bg-white">
-                <img src={src} alt={`product ${i}`} className="h-full w-full object-cover transition-transform duration-500 hover:scale-110" />
+          <div className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-6 md:grid-cols-4">
+            {exportProducts.map((item, i) => (
+              <div key={i} className="flex flex-col items-center text-center">
+
+                {/* 🔹 Image */}
+                <div className="flex aspect-square w-full items-center justify-center rounded-xl">
+                  <img
+                    src={item.src}
+                    alt={item.name}
+                    className="max-h-[80%] max-w-[80%] object-contain transition-transform duration-500 hover:scale-110"
+                  />
+                </div>
+
+                {/* 🔹 Title */}
+                <h3 className="mt-4 [font-family:'Inter',Helvetica] text-sm font-semibold text-neutral-900">
+                  {item.name}
+                </h3>
+
+                {/* 🔹 Variants */}
+                <p className="mt-1 [font-family:'Inter',Helvetica] text-xs text-neutral-600">
+                  {item.variants}
+                </p>
               </div>
             ))}
           </div>
@@ -251,7 +285,7 @@ export default function Export() {
                 title: "Freight Planning",
                 description:
                   "We define the most suitable shipping method based on destination, volume, delivery timeline, and agreed trade terms, ensuring efficient routing and cost alignment.",
-                imageSrc: "/export/angele-kamp-Frs2rFxGjec-unsplash_1777290634084.jpg",
+                imageSrc: "/export/shipping_1777381084016.jpg",
               },
               {
                 eyebrow: "STEP 2",
@@ -259,7 +293,7 @@ export default function Export() {
                 title: "Documentation & Preparation",
                 description:
                   "All export documents are prepared, including invoice, packing list, certificate of origin, and compliance files, while products are organized for secure loading.",
-                imageSrc: "/export/black_olive_from_tree_1777371232797.png",
+                imageSrc: "/export/olives_1777381084016.jpg",
               },
               {
                 eyebrow: "STEP 3",
@@ -267,7 +301,7 @@ export default function Export() {
                 title: "Shipment & Delivery",
                 description:
                   "The shipment is dispatched and tracked with continuous coordination until it reaches the destination or receiving partner.",
-                imageSrc: "/export/packaging_jars_1777372823568.png",
+                imageSrc: "/export/truck_1777381986838.jpg",
               },
             ]}
           />
