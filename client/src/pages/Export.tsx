@@ -8,26 +8,28 @@ import { ProcessTimeline } from "@/components/shared/ScrollProcessTimeline";
 
 
 
+
+
 const exportProducts = [
   {
     name: "Green Olives",
     variants: "Whole • Pitted • Sliced",
-    src: "/export/green_olive.png",
+    src: "/catalog/filled_olive2_1777237446893.png",
   },
   {
     name: "Black Olives",
     variants: "Whole • Pitted • Sliced",
-    src: "/export/black_olive.png",
+    src: "/catalog/black_olive_alone_1777283045769.png",
   },
   {
     name: "Stuffed Olives",
     variants: "Pepper • Lemon • Garlic",
-    src: "/export/stuffed_olive.png",
+    src: "/catalog/stuffed_olive3_1777237734455.png",
   },
   {
     name: "Pickles",
     variants: "Mixed • Cucumber • Turnip",
-    src: "/export/pickles.png",
+    src: "/catalog/Mixed_pickled_boliv_1777283183451.png",
   },
 ];
 
@@ -49,12 +51,12 @@ export default function Export() {
       <section
         className="relative w-full"
         style={{
-          backgroundImage: `linear-gradient(rgba(20,40,20,0.6), rgba(20,40,20,0.6)), url('/export/lucio-patone-Gt4FnWPbjfo-unsplash_1777283704429.jpg')`,
+          backgroundImage: `linear-gradient(rgba(20,40,20,0.6), rgba(20,40,20,0.6)), url('/export/truck2_1777403338213.jpg')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
       >
-        <div className="mx-auto flex min-h-[420px] w-full max-w-[1248px] flex-col justify-center px-6 py-20 text-left text-white">
+        <div className="mx-auto flex min-h-[420px] w-full max-w-[1248px] flex-col justify-center px-6 py-32 text-left text-white">
           <h1 className="[font-family:'EB_Garamond',Helvetica] text-4xl font-medium leading-tight sm:text-5xl lg:text-6xl">
             Premium Egyptian Olives
             <br />
@@ -150,26 +152,26 @@ export default function Export() {
               The wide range of our products supports international markets and various consumer preferences.
             </p>
           </div>
-          <div className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-6 md:grid-cols-4">
+          <div className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-8 md:grid-cols-4">
             {exportProducts.map((item, i) => (
               <div key={i} className="flex flex-col items-center text-center">
 
-                {/* 🔹 Image */}
-                <div className="flex aspect-square w-full items-center justify-center rounded-xl">
+                {/* 🔹 Fixed Image Frame */}
+                <div className="flex h-[160px] w-[160px] items-center justify-center">
                   <img
                     src={item.src}
                     alt={item.name}
-                    className="max-h-[80%] max-w-[80%] object-contain transition-transform duration-500 hover:scale-110"
+                    className="max-h-full max-w-full object-contain transition-transform duration-500 hover:scale-110"
                   />
                 </div>
 
                 {/* 🔹 Title */}
-                <h3 className="mt-4 [font-family:'Inter',Helvetica] text-sm font-semibold text-neutral-900">
+                <h3 className="mt-4 w-full text-center [font-family:'Inter',Helvetica] text-sm font-semibold text-neutral-900">
                   {item.name}
                 </h3>
 
                 {/* 🔹 Variants */}
-                <p className="mt-1 [font-family:'Inter',Helvetica] text-xs text-neutral-600">
+                <p className="mt-1 w-full text-center [font-family:'Inter',Helvetica] text-xs text-neutral-600">
                   {item.variants}
                 </p>
               </div>
@@ -182,28 +184,49 @@ export default function Export() {
       </section>
 
       {/* 4. Private Label & Custom Branding */}
-      <section className="w-full bg-white px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mx-auto grid w-full max-w-[1248px] grid-cols-1 items-center gap-10 lg:grid-cols-2">
+      <section className="relative w-full overflow-hidden bg-white py-32 z-20">
+        <div className="mx-auto grid w-full max-w-[1248px] grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
           <div>
             <div className="mb-3 flex items-center gap-3">
-              <IconCircle><Tag className="h-5 w-5" /></IconCircle>
+              <IconCircle>
+                <Tag className="h-5 w-5" />
+              </IconCircle>
+
               <h2 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">
                 Private Label & Custom Branding
               </h2>
             </div>
+
             <p className="mt-3 [font-family:'Inter',Helvetica] text-sm text-neutral-600">
               We offer private label services for your brand, including custom packaging, design, and product specifications tailored to your market needs.
             </p>
+
             <div className="mt-6">
               <GradientButton>Request Private Label</GradientButton>
             </div>
           </div>
-          <div className="overflow-hidden rounded-2xl">
-            <img src="/figmaAssets/imagewithfallback.png" alt="Private label" className="h-full w-full object-cover" />
-          </div>
+        </div>
+
+        {/* Decorative motion video */}
+        <div className="pointer-events-none absolute right-0 z-30 top-1/2 hidden w-[240px] md:w-[280px] xl:w-[320px] -translate-y-1/2 hidden lg:block ">
+          <video
+            className="h-auto w-full object-contain"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+          >
+            <source
+              src="/export/Comp_1_1777390243900.mp4"
+              type="video/mp4"
+            />
+          </video>
         </div>
       </section>
 
+      
       {/* 5. Packaging Solutions — light green, transparent cards */}
       <section className="w-full bg-[#F4F6EE] px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto w-full max-w-[1248px]">

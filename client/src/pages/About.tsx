@@ -3,6 +3,7 @@ import { Leaf, Droplet, Sprout, Factory, Sun, Settings, Package, Ship, Globe } f
 import { stats, certifications } from "@/lib/productData";
 import { StatCard, CertCard, StepCard, IconCircle, BRAND_GRADIENT } from "@/components/shared/Bits";
 import { SidePageNav } from "@/components/shared/SidePageNav";
+import { ProcessTimeline } from "@/components/shared/ScrollProcessTimeline";
 
 const capabilities = [
   { icon: <Leaf className="h-5 w-5" />, title: "Premium Olives", body: "Green, black, and Kalamata olives in various sizes including whole, pitted, sliced, and stuffed." },
@@ -26,12 +27,12 @@ export default function About() {
       <section
         className="relative w-full"
         style={{
-          backgroundImage: `linear-gradient(rgba(20,40,20,0.55), rgba(20,40,20,0.55)), url('/figmaAssets/imagewithfallback.png')`,
+          backgroundImage: `linear-gradient(rgba(20,40,20,0.55), rgba(20,40,20,0.55)), url('/export/lucio-patone-Gt4FnWPbjfo-unsplash_1777283704429.jpg')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
       >
-        <div className="mx-auto flex min-h-[300px] w-full max-w-[1248px] flex-col items-center justify-center px-6 py-16 text-center text-white">
+        <div className="mx-auto flex min-h-[300px] w-full max-w-[1248px] flex-col items-center justify-center px-6 py-32 text-center text-white">
           <p className="[font-family:'Inter',Helvetica] text-xs font-semibold uppercase tracking-[2px] text-[#d0d8b6]">
             Al Baraka
           </p>
@@ -44,28 +45,51 @@ export default function About() {
         </div>
       </section>
 
-      {/* 2. Founded story */}
-      <section className="w-full bg-white px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mx-auto grid w-full max-w-[1248px] grid-cols-1 items-center gap-10 lg:grid-cols-2">
-          <div className="flex gap-6">
-            <div className="flex flex-col items-center pt-2">
-              <div className="h-3 w-3 rounded-full" style={{ background: BRAND_GRADIENT }} />
-              <div className="mt-1 w-px flex-1 bg-[#4f6027]/40" />
-              <div className="mt-1 h-3 w-3 rounded-full bg-[#4f6027]/40" />
-              <div className="mt-1 w-px flex-1 bg-[#4f6027]/40" />
-              <div className="mt-1 h-3 w-3 rounded-full bg-[#4f6027]/40" />
-            </div>
-            <div className="rounded-xl border border-neutral-200 bg-white p-6 shadow-sm">
-              <p className="[font-family:'Inter',Helvetica] text-xs font-semibold uppercase tracking-wider text-[#4f6027]">1990</p>
-              <h3 className="mt-1 [font-family:'EB_Garamond',Helvetica] text-2xl font-medium text-neutral-900">Founded</h3>
-              <p className="mt-3 [font-family:'Inter',Helvetica] text-sm text-neutral-600">
-                Al Baraka was grown from a small family-owned olive farm in Egypt to a leading international exporter of premium olives and olive products. Our journey is built on a foundation of quality, trust, and dedication to the art of olive cultivation.
-              </p>
-            </div>
-          </div>
-          <div className="overflow-hidden rounded-xl">
-            <img src="/figmaAssets/imagewithfallback.png" alt="Olive farm" className="h-full w-full object-cover" />
-          </div>
+      {/* 2. Our Story — Process Timeline */}
+      <section className="w-full bg-white py-16">
+        <div className="mx-auto w-full max-w-[1248px] px-4 text-center sm:px-6 lg:px-8">
+          <p className="[font-family:'Inter',Helvetica] text-xs font-semibold uppercase tracking-[2px] text-[#4f6027]">
+            Our Story
+          </p>
+
+          <h2 className="mt-2 [font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">
+            From Family Roots to Global Export
+          </h2>
+
+          <p className="mx-auto mt-2 max-w-2xl [font-family:'Inter',Helvetica] text-sm text-neutral-600">
+            A journey built on Egyptian olive farming, careful production, and long-term trust with international buyers.
+          </p>
+        </div>
+
+        <div className="mt-14">
+          <ProcessTimeline
+            steps={[
+              {
+                eyebrow: "1990",
+                icon: <Sprout className="h-5 w-5" />,
+                title: "Founded on Olive Farming",
+                description:
+                  "Al Baraka began as a family-driven olive business rooted in Egyptian agriculture, focused on cultivating quality olives with care and consistency.",
+                imageSrc: "/figmaAssets/imagewithfallback.png",
+              },
+              {
+                eyebrow: "GROWTH",
+                icon: <Factory className="h-5 w-5" />,
+                title: "From Farm to Production",
+                description:
+                  "Over the years, our work expanded from cultivation into sorting, processing, packing, and preparing olives for wider commercial markets.",
+                imageSrc: "/export/IMG_1244_1777373380292.jpg",
+              },
+              {
+                eyebrow: "EXPORT",
+                icon: <Ship className="h-5 w-5" />,
+                title: "Reaching International Markets",
+                description:
+                  "With growing experience in packaging, quality control, and logistics, Al Baraka developed export-ready solutions for retailers, distributors, and food service partners.",
+                imageSrc: "/export/shipping_1777381084016.jpg",
+              },
+            ]}
+          />
         </div>
       </section>
 
