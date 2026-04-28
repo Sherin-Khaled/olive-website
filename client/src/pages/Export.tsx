@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { ClipboardList, FileSearch, Truck, MapPin, Ship, Tag, Package } from "lucide-react";
+import { CheckCircle, ClipboardList, DollarSign, FileText, MapPin, Palette, Ship, Tag, Truck } from "lucide-react";
 import { exportRegions, certifications } from "@/lib/productData";
 import { CertCard, Timeline, IconCircle, GradientButton, BRAND_GRADIENT } from "@/components/shared/Bits";
 import { SidePageNav } from "@/components/shared/SidePageNav";
@@ -73,13 +73,12 @@ export default function Export() {
           <p className="[font-family:'Inter',Helvetica] text-xs font-semibold uppercase tracking-[2px] text-[#4f6027]">
             Export Process
           </p>
-
           <h2 className="mt-2 [font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">
-            Our Export Process
+            From Product Inquiry to Export Approval
           </h2>
 
           <p className="mx-auto mt-2 max-w-2xl [font-family:'Inter',Helvetica] text-sm text-neutral-600">
-            A simple, transparent process from inquiry to global delivery.
+            We guide buyers through product selection, commercial quotation, packaging confirmation, and export preparation with clear communication at every stage.
           </p>
         </div>
 
@@ -89,35 +88,35 @@ export default function Export() {
             steps={[
               {
                 eyebrow: "STEP 1",
-                icon: <ClipboardList className="h-5 w-5" />,
-                title: "Inquiry & Requirements",
+                icon: <ClipboardList className="h-5 w-5" />, // ✔ requirements / form
+                title: "Product & Market Requirements",
                 description:
-                  "Share product type, quantity, packaging needs, destination country, and required documents.",
+                  "We collect the full request details: olive variety, preparation style, drained weight, packaging format, target market, annual volume, and required certifications.",
                 imageSrc: "/export/angele-kamp-Frs2rFxGjec-unsplash_1777290634084.jpg",
               },
               {
                 eyebrow: "STEP 2",
-                icon: <FileSearch className="h-5 w-5" />,
-                title: "Quotation & Sampling",
+                icon: <DollarSign className="h-5 w-5" />, // ✔ pricing / quotation
+                title: "Commercial Offer & Sample Review",
                 description:
-                  "We prepare pricing, MOQ details, and product samples when required.",
-                imageSrc: "/figmaAssets/green-olives-1.png",
+                  "We prepare a detailed quotation covering MOQ, sizes, packing options, lead time, and shipment terms. Samples can be arranged before final approval.",
+                imageSrc: "/export/black_olive_from_tree_1777371232797.png",
               },
               {
                 eyebrow: "STEP 3",
-                icon: <Package className="h-5 w-5" />,
-                title: "Production & Quality Check",
+                icon: <Palette className="h-5 w-5" />, // ✔ packaging / labeling / design
+                title: "Packing Confirmation",
                 description:
-                  "Products are prepared, packed, and inspected according to export standards.",
-                imageSrc: "/figmaAssets/container.svg",
+                  "We align on carton configuration, label requirements, private-label artwork, drained weight, barcode needs, and pallet preparation.",
+                imageSrc: "/export/IMG_1244_1777373380292.jpg",
               },
               {
                 eyebrow: "STEP 4",
-                icon: <Truck className="h-5 w-5" />,
-                title: "Documentation & Shipping",
+                icon: <CheckCircle className="h-5 w-5" />, // ✔ approval / ready
+                title: "Export Readiness & Dispatch",
                 description:
-                  "Export documents are prepared and the shipment is dispatched through the agreed method.",
-                imageSrc: "/figmaAssets/imagewithfallback.png",
+                  "We confirm product specifications, packaging condition, document readiness, and logistics handover before dispatch.",
+                imageSrc: "/export/packaging_jars_1777372823568.png",
               },
             ]}
           />
@@ -226,51 +225,52 @@ export default function Export() {
       </section>
 
       {/* 7. Shipping & Logistics */}
-      {/* 7. Shipping & Logistics — Timeline */}
-      <section className="w-full bg-[#F4F6EE] px-4 py-16 sm:px-6 lg:px-8">
-        <div className="mx-auto w-full max-w-[1248px]">
-          <div className="text-center">
-            <p className="[font-family:'Inter',Helvetica] text-xs font-semibold uppercase tracking-[2px] text-[#4f6027]">
-              Logistics Support
-            </p>
-            <h2 className="mt-2 [font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">
-              Shipping & Logistics
-            </h2>
-            <p className="mx-auto mt-2 max-w-2xl [font-family:'Inter',Helvetica] text-sm text-neutral-700">
-              Flexible shipping coordination designed to support smooth international delivery.
-            </p>
-          </div>
+      <section className="w-full bg-white py-16">
+        {/* 🔹 Header (centered + constrained) */}
+        <div className="mx-auto w-full max-w-[1248px] px-4 sm:px-6 lg:px-8 text-center">
+          <p className="[font-family:'Inter',Helvetica] text-xs font-semibold uppercase tracking-[2px] text-[#4f6027]">
+            Shipping Process
+          </p>
 
-          <div className="mt-14">
-            <Timeline
-              steps={[
-                {
-                  icon: <Ship className="h-5 w-5" />,
-                  title: "Shipping Method Selection",
-                  description:
-                    "Choose sea freight, air freight, or land transport depending on your destination and timeline.",
-                },
-                {
-                  icon: <ClipboardList className="h-5 w-5" />,
-                  title: "Export Documentation",
-                  description:
-                    "We prepare the required commercial, shipping, and quality documents.",
-                },
-                {
-                  icon: <MapPin className="h-5 w-5" />,
-                  title: "Port & Customs Coordination",
-                  description:
-                    "Shipments are coordinated with logistics partners for smooth clearance and dispatch.",
-                },
-                {
-                  icon: <Truck className="h-5 w-5" />,
-                  title: "Delivery Follow-Up",
-                  description:
-                    "We follow up the shipment until it reaches the agreed destination.",
-                },
-              ]}
-            />
-          </div>
+          <h2 className="mt-2 [font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">
+            Shipment Planning & Export Logistics
+          </h2>
+
+          <p className="mx-auto mt-2 max-w-2xl [font-family:'Inter',Helvetica] text-sm text-neutral-600">
+            We support export shipments with practical coordination across freight planning, documentation, loading, and post-dispatch communication.
+          </p>
+        </div>
+
+        {/* 🔹 Timeline (FULL WIDTH — no container) */}
+        <div className="mt-14">
+          <ProcessTimeline
+            steps={[
+              {
+                eyebrow: "STEP 1",
+                icon: <Ship className="h-5 w-5" />,
+                title: "Freight Planning",
+                description:
+                  "We define the most suitable shipping method based on destination, volume, delivery timeline, and agreed trade terms, ensuring efficient routing and cost alignment.",
+                imageSrc: "/export/angele-kamp-Frs2rFxGjec-unsplash_1777290634084.jpg",
+              },
+              {
+                eyebrow: "STEP 2",
+                icon: <FileText className="h-5 w-5" />,
+                title: "Documentation & Preparation",
+                description:
+                  "All export documents are prepared, including invoice, packing list, certificate of origin, and compliance files, while products are organized for secure loading.",
+                imageSrc: "/export/black_olive_from_tree_1777371232797.png",
+              },
+              {
+                eyebrow: "STEP 3",
+                icon: <Truck className="h-5 w-5" />,
+                title: "Shipment & Delivery",
+                description:
+                  "The shipment is dispatched and tracked with continuous coordination until it reaches the destination or receiving partner.",
+                imageSrc: "/export/packaging_jars_1777372823568.png",
+              },
+            ]}
+          />
         </div>
       </section>
 
@@ -299,7 +299,7 @@ export default function Export() {
       </section>
 
       {/* 9. CTA */}
-      <section className="w-full px-4 py-16 sm:px-6 lg:px-8" style={{ background: BRAND_GRADIENT }}>
+      <section className="w-full px-4 py-24 sm:px-6 lg:px-8" style={{ background: BRAND_GRADIENT }}>
         <div className="mx-auto w-full max-w-[1248px] text-center text-white">
           <h2 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium sm:text-4xl">Ready to Start Your Export Journey?</h2>
           <p className="mx-auto mt-3 max-w-2xl [font-family:'Inter',Helvetica] text-sm text-white/90">
