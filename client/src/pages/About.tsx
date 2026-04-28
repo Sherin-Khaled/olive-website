@@ -78,7 +78,7 @@ export default function About() {
                 title: "From Farm to Production",
                 description:
                   "Over the years, our work expanded from cultivation into sorting, processing, packing, and preparing olives for wider commercial markets.",
-                imageSrc: "/export/IMG_1244_1777373380292.jpg",
+                videoSrc: "/about/vecteezy_olive-grove-during-sunset-on-a-hillside-in-a-mediterr_1777404740079.mp4", 
               },
               {
                 eyebrow: "EXPORT",
