@@ -27,7 +27,7 @@ export default function Quality() {
       <section
         className="relative w-full overflow-hidden"
         style={{
-          backgroundImage: `linear-gradient(rgba(20,40,20,0.6), rgba(20,40,20,0.6)), url('/figmaAssets/imagewithfallback.png')`,
+          backgroundImage: `linear-gradient(rgba(20,40,20,0.3), rgba(20,40,20,0.3)), url('/quality/olivesbg_1777461771257.png')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
@@ -84,14 +84,17 @@ export default function Quality() {
             <p className="[font-family:'Inter',Helvetica] text-xs font-semibold uppercase tracking-[2px] text-[#4f6027]">
               Compliance
             </p>
+
             <h2 className="mt-2 [font-family:'EB_Garamond',Helvetica] text-3xl font-medium text-neutral-900 sm:text-4xl">
               Certifications & Compliance
             </h2>
+
             <p className="mx-auto mt-3 max-w-2xl [font-family:'Inter',Helvetica] text-sm text-neutral-600">
               Internationally recognized standards backing every product we ship.
             </p>
           </div>
-          <div className="mt-12 grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4">
+
+          <div className="mx-auto mt-12 grid max-w-[960px] grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {certifications.map(c => (
               <CertCard
                 key={c.code}

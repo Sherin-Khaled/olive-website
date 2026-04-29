@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { ArrowRight } from "lucide-react";
 import { Carousel } from "@/components/shared/Carousel";
 import { greenOlives, blackOlives, packagingOptions } from "@/lib/productData";
-import { GradientButton, BRAND_GRADIENT } from "@/components/shared/Bits";
+import { GradientButton, SolidButton, BRAND_GRADIENT } from "@/components/shared/Bits";
 import { AnimatedStuffedOlives } from "@/components/shared/AnimatedStuffedOlives";
 import { SidePageNav } from "@/components/shared/SidePageNav";
 
@@ -160,7 +160,7 @@ export default function ProductsPage() {
             </ul>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/packaging">
-                <GradientButton asLink>View All Packaging</GradientButton>
+                <SolidButton asLink>View All Packaging</SolidButton>
               </Link>
               <Link href="/export">
                 <span className="inline-flex cursor-pointer items-center justify-center rounded-md border border-[#4f6027] bg-transparent px-5 py-2.5 [font-family:'Inter',Helvetica] text-sm font-semibold text-[#4f6027]">

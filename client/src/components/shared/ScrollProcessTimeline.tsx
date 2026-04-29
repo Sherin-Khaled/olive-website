@@ -5,7 +5,8 @@ export type ProcessStep = {
   eyebrow: string;
   title: string;
   description: string;
-  imageSrc: string;
+  imageSrc?: string;
+  videoSrc?: string;
   icon: React.ReactNode;
 };
 
@@ -155,11 +156,25 @@ export function ProcessTimeline({ steps }: { steps: ProcessStep[] }) {
                 </p>
 
                 <div className="relative mt-4 aspect-[3/2] w-full overflow-hidden rounded-[24px] shadow-xl">
-                  <img
-                    src={step.imageSrc}
-                    alt={step.title}
-                    className="h-full w-full object-cover"
-                  />
+                  {step.videoSrc ? (
+                    <video
+                      key={step.videoSrc}
+                      className="h-full w-full object-cover"
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      preload="auto"
+                    >
+                      <source src={step.videoSrc} type="video/mp4" />
+                    </video>
+                  ) : (
+                    <img
+                      src={step.imageSrc}
+                      alt={step.title}
+                      className="h-full w-full object-cover"
+                    />
+                  )}
                 </div>
               </div>
             ))}
@@ -261,11 +276,27 @@ export function ProcessTimeline({ steps }: { steps: ProcessStep[] }) {
                         transition={{ duration: 0.5 }}
                         className="relative w-full overflow-hidden rounded-[24px] shadow-xl"
                       >
-                        <img
-                          src={steps[currentStepIndex].imageSrc}
-                          alt={steps[currentStepIndex].title}
-                          className="h-auto w-full object-cover"
-                        />
+                        <div className="relative aspect-[4/3] w-full">
+                          {steps[currentStepIndex].videoSrc ? (
+                            <video
+                              key={steps[currentStepIndex].videoSrc}
+                              className="absolute inset-0 h-full w-full object-cover"
+                              autoPlay
+                              muted
+                              loop
+                              playsInline
+                              preload="auto"
+                            >
+                              <source src={steps[currentStepIndex].videoSrc} type="video/mp4" />
+                            </video>
+                          ) : (
+                            <img
+                              src={steps[currentStepIndex].imageSrc}
+                              alt={steps[currentStepIndex].title}
+                              className="absolute inset-0 h-full w-full object-cover"
+                            />
+                          )}
+                        </div>
                       </motion.div>
                     </AnimatePresence>
                   </div>

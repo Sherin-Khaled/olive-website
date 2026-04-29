@@ -27,7 +27,7 @@ export default function About() {
       <section
         className="relative w-full"
         style={{
-          backgroundImage: `linear-gradient(rgba(20,40,20,0.55), rgba(20,40,20,0.55)), url('/export/lucio-patone-Gt4FnWPbjfo-unsplash_1777283704429.jpg')`,
+          backgroundImage: `linear-gradient(rgba(20,40,20,0.4), rgba(20,40,20,0.4)), url('/export/lucio-patone-Gt4FnWPbjfo-unsplash_1777283704429.jpg')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
@@ -197,7 +197,7 @@ export default function About() {
             ))}
           </div>
           <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-3">
-            {["/figmaAssets/imagewithfallback.png", "/figmaAssets/green-olives-1.png", "/figmaAssets/black-olives-1.png"].map((src, i) => (
+            {["/export/lucio-patone-Gt4FnWPbjfo-unsplash_1777283704429.jpg", "/about/factory_1777406966733.jpg", "/about/packaging3_1777407016559.png"].map((src, i) => (
               <div key={i} className="aspect-[4/3] overflow-hidden rounded-xl">
                 <img src={src} alt="" className="h-full w-full object-cover" />
               </div>
@@ -241,10 +241,7 @@ export default function About() {
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <Link href="/export">
-              <span
-                className="inline-flex cursor-pointer items-center justify-center rounded-md px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-white shadow-[0_8px_18px_-8px_rgba(79,96,39,0.55)] transition-transform hover:scale-[1.02]"
-                style={{ background: BRAND_GRADIENT }}
-              >
+              <span className="inline-flex cursor-pointer items-center justify-center rounded-md bg-[#4f6027] px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-white transition-colors hover:bg-[#3f4d1f]">
                 Request Export Quote
               </span>
             </Link>

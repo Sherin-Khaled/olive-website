@@ -14,11 +14,12 @@ export default function Catalog() {
           style={{
             backgroundImage: "url('/catalog/pattern_png_1777237446894.png')",
             backgroundSize: "cover",
-            backgroundPosition: "center",
+            backgroundRepeat: "no-repeat",
+            backgroundPosition: "center 70%",
             opacity: 0.4,
           }}
         />
-        <div className="relative mx-auto w-full max-w-[1248px] px-4 py-16 text-center sm:px-6 lg:px-8">
+        <div className="relative mx-auto w-full max-w-[1248px] px-4 py-24 text-center sm:px-6 lg:px-8">
           <p className="[font-family:'Inter',Helvetica] text-xs font-semibold uppercase tracking-[2px] text-[#4f6027]">
             Product Catalog
           </p>

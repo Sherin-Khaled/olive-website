@@ -62,6 +62,41 @@ export function GradientButton({
   );
 }
 
+export function SolidButton({
+  children,
+  onClick,
+  type = "button",
+  className = "",
+  testId,
+  asLink = false,
+}: {
+  children: ReactNode;
+  onClick?: () => void;
+  type?: "button" | "submit";
+  className?: string;
+  testId?: string;
+  asLink?: boolean;
+}) {
+  const cls = `inline-flex cursor-pointer items-center justify-center rounded-md bg-[#4f6027] px-6 py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-white transition-colors hover:bg-[#3f4d1f] ${className}`;
+  if (asLink) {
+    return (
+      <span className={cls} data-testid={testId}>
+        {children}
+      </span>
+    );
+  }
+  return (
+    <button
+      type={type}
+      onClick={onClick}
+      className={cls}
+      data-testid={testId}
+    >
+      {children}
+    </button>
+  );
+}
+
 export function StatCard({ value, label, dark = false }: { value: string; label: string; dark?: boolean }) {
   return (
     <div className="text-center" data-testid={`stat-${value}`}>

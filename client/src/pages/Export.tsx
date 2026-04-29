@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "wouter";
 import { CheckCircle, ClipboardList, DollarSign, FileText, MapPin, Palette, Ship, Tag, Truck } from "lucide-react";
 import { exportRegions, certifications } from "@/lib/productData";
-import { CertCard, Timeline, IconCircle, GradientButton, BRAND_GRADIENT } from "@/components/shared/Bits";
+import { CertCard, Timeline, IconCircle, GradientButton, SolidButton, BRAND_GRADIENT } from "@/components/shared/Bits";
 import { SidePageNav } from "@/components/shared/SidePageNav";
 import { ProcessTimeline } from "@/components/shared/ScrollProcessTimeline";
 
@@ -178,7 +178,7 @@ export default function Export() {
             ))}
           </div>
           <div className="mt-8 text-center">
-            <GradientButton>Request Export Quote</GradientButton>
+            <SolidButton>Request Export Quote</SolidButton>
           </div>
         </div>
       </section>
@@ -202,7 +202,7 @@ export default function Export() {
             </p>
 
             <div className="mt-6">
-              <GradientButton>Request Private Label</GradientButton>
+              <SolidButton>Request Private Label</SolidButton>
             </div>
           </div>
         </div>
@@ -406,8 +406,7 @@ export default function Export() {
             <textarea required rows={4} placeholder="Your requirements…" className="mt-4 w-full rounded-md border border-neutral-300 px-3 py-2 text-sm" data-testid="input-export-message" />
             <button
               type="submit"
-              className="mt-5 w-full rounded-md py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-white transition-transform hover:scale-[1.01]"
-              style={{ background: BRAND_GRADIENT }}
+              className="mt-5 w-full rounded-md bg-[#4f6027] py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-white transition-colors hover:bg-[#3f4d1f]"
               data-testid="button-export-submit"
             >
               {submitted ? "Sent — thank you!" : "Send Inquiry"}

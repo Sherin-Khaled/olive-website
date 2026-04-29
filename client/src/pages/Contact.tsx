@@ -125,8 +125,7 @@ export default function Contact() {
             </div>
             <button
               type="submit"
-              className="mt-5 w-full rounded-md py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-white transition-transform hover:scale-[1.01]"
-              style={{ background: BRAND_GRADIENT }}
+              className="mt-5 w-full rounded-md bg-[#4f6027] py-3 [font-family:'Inter',Helvetica] text-sm font-semibold text-white transition-colors hover:bg-[#3f4d1f]"
               data-testid="button-send-message"
             >
               {submitted ? "Sent — thank you!" : "Send Message"}
