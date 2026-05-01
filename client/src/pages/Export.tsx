@@ -56,7 +56,7 @@ export default function Export() {
           backgroundPosition: "center",
         }}
       >
-        <div className="mx-auto flex min-h-[420px] w-full max-w-[1248px] flex-col justify-center px-6 py-32 text-left text-white">
+        <div className="mx-auto flex min-h-[420px] w-full max-w-[1248px] flex-col justify-center px-6 py-40 text-left text-white">
           <h1 className="[font-family:'EB_Garamond',Helvetica] text-4xl font-medium leading-tight sm:text-5xl lg:text-6xl">
             Premium Egyptian Olives
             <br />

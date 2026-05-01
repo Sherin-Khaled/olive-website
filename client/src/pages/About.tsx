@@ -32,7 +32,7 @@ export default function About() {
           backgroundPosition: "center",
         }}
       >
-        <div className="mx-auto flex min-h-[300px] w-full max-w-[1248px] flex-col items-center justify-center px-6 py-32 text-center text-white">
+        <div className="mx-auto flex min-h-[300px] w-full max-w-[1248px] flex-col items-center justify-center px-6 py-40 text-center text-white">
           <p className="[font-family:'Inter',Helvetica] text-xs font-semibold uppercase tracking-[2px] text-[#d0d8b6]">
             Al Baraka
           </p>

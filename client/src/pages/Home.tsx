@@ -40,7 +40,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-[rgba(20,40,20,0.3)]" />
 
         {/* Hero Content */}
-        <div className="relative z-10 mx-auto flex min-h-[460px] w-full max-w-[1248px] flex-col items-center justify-center px-6 py-24 text-center text-white">
+        <div className="relative z-10 mx-auto flex min-h-[460px] w-full max-w-[1248px] flex-col items-center justify-center px-6 py-40 text-center text-white">
           <p className="mb-4 [font-family:'Inter',Helvetica] text-xs font-semibold uppercase tracking-[2px] text-[#d0d8b6]">
             Premium Olives
           </p>

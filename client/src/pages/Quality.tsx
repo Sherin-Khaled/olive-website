@@ -27,16 +27,16 @@ export default function Quality() {
       <section
         className="relative w-full overflow-hidden"
         style={{
-          backgroundImage: `linear-gradient(rgba(20,40,20,0.3), rgba(20,40,20,0.3)), url('/quality/olivesbg_1777461771257.png')`,
+          backgroundImage: `linear-gradient(rgba(20,40,20,0), rgba(20,40,20,0.55)), url('/quality/olivesbg_1777461771257.png')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
       >
-        <div className="mx-auto flex min-h-[420px] w-full max-w-[1248px] flex-col items-center justify-center px-6 py-20 text-center text-white">
-          <p className="[font-family:'Inter',Helvetica] text-xs font-semibold uppercase tracking-[3px] text-[#D0D8B6]">
+        <div className="mx-auto flex min-h-[420px] w-full max-w-[1248px] flex-col items-center justify-center px-6 py-40 text-center">
+          <p className="[font-family:'Inter',Helvetica] text-xs font-semibold uppercase tracking-[3px] text-[#1F3D2B]">
             Quality You Can Trust
           </p>
-          <h1 className="mt-3 [font-family:'EB_Garamond',Helvetica] text-4xl font-medium leading-tight sm:text-5xl lg:text-6xl">
+          <h1 className="mt-3 [font-family:'EB_Garamond',Helvetica] text-4xl font-medium leading-tight sm:text-5xl lg:text-6xl text-white">
             Uncompromising Quality, From Grove to Global Shelves
           </h1>
           <p className="mx-auto mt-4 max-w-2xl [font-family:'Inter',Helvetica] text-sm text-white/85 sm:text-base">

@@ -19,7 +19,7 @@ export default function ProductsPage() {
           backgroundPosition: "center",
         }}
       >
-        <div className="mx-auto flex min-h-[420px] w-full max-w-[1248px] flex-col items-center justify-center px-6 py-24 text-center text-[#1f3d2b]">
+        <div className="mx-auto flex min-h-[420px] w-full max-w-[1248px] flex-col items-center justify-center px-6 py-40 text-center text-[#1f3d2b]">
           <p className="[font-family:'Inter',Helvetica] text-xs font-semibold uppercase tracking-[2px] text-[#1f3d2b]">
             Our Products
           </p>

@@ -23,7 +23,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-[#4f6027] shadow-[0px_2px_4px_-2px_#0000001a,0px_4px_6px_-1px_#0000001a]">
+      <header className="fixed left-0 top-0 z-50 w-full bg-[#4f6027] shadow-[0px_2px_4px_-2px_#0000001a,0px_4px_6px_-1px_#0000001a]">
       <div className="mx-auto flex min-h-16 w-full max-w-[1440px] items-center justify-between px-5 py-3 sm:px-8 lg:px-[79.6px]">
         <Link href="/" data-testid="link-logo">
           <h1 className="cursor-pointer [font-family:'EB_Garamond',Helvetica] text-2xl font-bold leading-8 text-white whitespace-nowrap">

@@ -14,12 +14,12 @@ export default function Contact() {
       <section
         className="relative w-full bg-[#F4F6EE]"
         style={{
-          backgroundImage: `linear-gradient(rgba(244,246,238,0.6), rgba(244,246,238,0.6)), url('/figmaAssets/imagewithfallback.png')`,
+          backgroundImage: `linear-gradient(rgba(244,246,238,0.8), rgba(244,246,238,0.8)), url('/contact/nadine-marfurt-DyEdTr9eqPo-unsplash_1777644828270.jpg')`,
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
       >
-        <div className="mx-auto flex min-h-[260px] w-full max-w-[1248px] flex-col items-center justify-center px-6 py-16 text-center">
+        <div className="mx-auto flex min-h-[260px] w-full max-w-[1248px] flex-col items-center justify-center px-6 pt-40 pb-40 text-center">
           <p className="[font-family:'Inter',Helvetica] text-xs font-semibold uppercase tracking-[2px] text-[#4f6027]">
             Get in Touch
           </p>
@@ -166,7 +166,7 @@ export default function Contact() {
       </section>
 
       {/* 5. CTA */}
-      <section className="w-full px-4 py-16 sm:px-6 lg:px-8" style={{ background: BRAND_GRADIENT }}>
+      <section className="w-full px-4 py-24 sm:px-6 lg:px-8" style={{ background: BRAND_GRADIENT }}>
         <div className="mx-auto w-full max-w-[1248px] text-center text-white">
           <h2 className="[font-family:'EB_Garamond',Helvetica] text-3xl font-medium sm:text-4xl">Ready to Start Your Order?</h2>
           <p className="mx-auto mt-3 max-w-2xl [font-family:'Inter',Helvetica] text-sm text-white/90">
