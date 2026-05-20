@@ -13,11 +13,13 @@ export function ProductCard({ title, description, image, imageAlt, highlighted =
   return (
     <Card className="group border-0 bg-transparent shadow-none">
       <CardContent className="flex flex-col items-center p-0 text-center">
-        <div className="overflow-hidden rounded-2xl">
+        <div className="flex h-[220px] w-full items-center justify-center overflow-hidden rounded-2xl sm:h-[260px]">
           <motion.img
             src={image}
             alt={imageAlt ?? title}
-            className="h-auto w-full object-cover"
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-contain"
             whileHover={{ scale: 1.07 }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             data-testid={`img-product-${title.replace(/\s+/g, "-").toLowerCase()}`}

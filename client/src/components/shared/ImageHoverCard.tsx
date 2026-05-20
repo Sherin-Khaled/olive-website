@@ -33,6 +33,8 @@ export function ImageHoverCard({
       <img
         src={src}
         alt={alt ?? title}
+        loading="lazy"
+        decoding="async"
         className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.06]"
       />
       {/* Dark overlay */}

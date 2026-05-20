@@ -1,5 +1,8 @@
-import { Link } from "wouter";
+﻿import { Link } from "wouter";
 import { Card, CardContent } from "@/components/ui/card";
+import type { MouseEvent } from "react";
+import { useLocation } from "wouter";
+import { Facebook, Instagram, MapPin } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 
@@ -11,30 +14,81 @@ const quickLinks = [
 ];
 
 const productLinks = [
-  { en: "Green Olives", ar: "زيتون أخضر" },
-  { en: "Black Olives", ar: "زيتون أسود" },
-  { en: "Olive Oil", ar: "زيت زيتون" },
-  { en: "Pickled Vegetables", ar: "خضروات مخللة" },
+  { key: "products.greenTitle", href: "/catalog#green-olives" },
+  { key: "products.blackTitle", href: "/catalog#black-olives" },
+  { key: "productsItems.olive-oil.title", href: "/catalog#specialties" },
+  { key: "productsItems.pickled-veg.title", href: "/catalog#pickled-vegetables" },
+];
+
+const COMPANY_LOCATION_URL = "https://maps.app.goo.gl/UY98TWRqUUcj24So8";
+
+const socialLinks = [
+  {
+    label: "X",
+    href: "https://x.com/olivealbaraka",
+    icon: "x",
+  },
+  {
+    label: "Instagram",
+    href: "https://www.instagram.com/albarakaolive?igsh=MXcybnBzb3F4aHdhaQ==",
+    icon: "instagram",
+  },
+  {
+    label: "Facebook",
+    href: "https://www.facebook.com/share/1B5iDVozm2/?mibextid=wwXIfr",
+    icon: "facebook",
+  },
 ];
 
 export function Footer() {
-  const { t, lang } = useLanguage();
+  const { t } = useLanguage();
+  const [, setLocation] = useLocation();
+
+  const handleProductLinkClick = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+    const [path, hash] = href.split("#");
+
+    if (!hash) {
+      return;
+    }
+
+    event.preventDefault();
+
+    if (window.location.pathname !== path) {
+      setLocation(href);
+      return;
+    }
+
+    window.history.pushState(null, "", href);
+    window.setTimeout(() => {
+      document.getElementById(hash)?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }, 100);
+  };
 
   const contactItems = [
     {
       icon: "/figmaAssets/icon-1.svg",
-      label: "info@albaraka-olives.com",
-      href: "mailto:info@albaraka-olives.com",
+      label: "albarakaolives@yahoo.com",
+      href: "mailto:albarakaolives@yahoo.com",
     },
     {
       icon: "/figmaAssets/icon-3.svg",
-      label: "+20 123 456 7890",
-      href: "tel:+201234567890",
+      label: "+20 1010008002",
+      href: "tel:+201010008002",
+    },
+    {
+      icon: "/figmaAssets/icon-4.svg",
+      label: t("contact.info.addressFull"),
+      href: COMPANY_LOCATION_URL,
+      external: true,
+      isLocation: true,
     },
   ];
 
   return (
-    <footer className="relative w-full bg-[#4f6027]">
+    <footer className="relative w-full bg-[#4b6610]">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-6 pt-12 pb-0 sm:px-10 lg:px-[79.6px]">
         <Card className="border-0 bg-transparent shadow-none rounded-none">
           <CardContent className="p-0">
@@ -46,7 +100,27 @@ export function Footer() {
                 <p className="[font-family:'Inter',Helvetica] text-base font-normal leading-6 text-gray-200">
                   {t("footer.tagline")}
                 </p>
-                <img className="h-5 w-full" alt="" src="/figmaAssets/container-3.svg" />
+                <nav aria-label="Social Media" className="flex flex-wrap items-center gap-4">
+                  {socialLinks.map((item) => (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={item.label}
+                      title={item.label}
+                      className="inline-flex h-6 w-6 items-center justify-center text-gray-200 transition-opacity hover:opacity-80"
+                    >
+                      {item.icon === "facebook" && <Facebook className="h-5 w-5" />}
+                      {item.icon === "instagram" && <Instagram className="h-5 w-5" />}
+                      {item.icon === "x" && (
+                        <span className="[font-family:'Inter',Helvetica] text-lg font-semibold leading-none">
+                          X
+                        </span>
+                      )}
+                    </a>
+                  ))}
+                </nav>
               </section>
 
               <nav aria-label="Quick Links" className="flex max-w-56 flex-col items-start gap-4">
@@ -75,12 +149,14 @@ export function Footer() {
                 </h3>
                 <ul className="flex flex-col items-start gap-2">
                   {productLinks.map((item) => (
-                    <li key={item.en}>
-                      <Link href="/catalog">
-                        <span className="cursor-pointer [font-family:'Inter',Helvetica] text-base text-gray-200 transition-opacity hover:opacity-80">
-                          {item[lang]}
-                        </span>
-                      </Link>
+                    <li key={item.key}>
+                      <a
+                        href={item.href}
+                        onClick={(event) => handleProductLinkClick(event, item.href)}
+                        className="cursor-pointer [font-family:'Inter',Helvetica] text-base text-gray-200 transition-opacity hover:opacity-80"
+                      >
+                        {t(item.key)}
+                      </a>
                     </li>
                   ))}
                 </ul>
@@ -93,9 +169,15 @@ export function Footer() {
                 <ul className="flex flex-col items-start gap-3">
                   {contactItems.map((item) => (
                     <li key={item.label} className="flex items-start gap-2">
-                      <img className="mt-1 h-[18px] w-[18px] shrink-0" alt="" aria-hidden="true" src={item.icon} />
+                      {item.isLocation ? (
+                        <MapPin className="mt-1 h-[18px] w-[18px] shrink-0 text-white" aria-hidden="true" />
+                      ) : (
+                        <img className="mt-1 h-[18px] w-[18px] shrink-0" alt="" aria-hidden="true" src={item.icon} />
+                      )}
                       <a
                         href={item.href}
+                        target={item.external ? "_blank" : undefined}
+                        rel={item.external ? "noopener noreferrer" : undefined}
                         className="[font-family:'Inter',Helvetica] text-base text-gray-200 transition-opacity hover:opacity-80"
                       >
                         {item.label}
@@ -112,17 +194,21 @@ export function Footer() {
           <Separator className="bg-[#ffffff33]" />
           <div className="flex flex-col gap-4 py-4 sm:flex-row sm:items-center sm:justify-between">
             <p className="[font-family:'Inter',Helvetica] text-sm text-gray-200">{t("footer.rights")}</p>
-            <nav aria-label="Legal" className="flex flex-wrap items-center gap-6">
-              <button type="button" className="[font-family:'Inter',Helvetica] text-sm text-gray-200 hover:opacity-80">
-                {t("footer.privacy")}
-              </button>
-              <button type="button" className="[font-family:'Inter',Helvetica] text-sm text-gray-200 hover:opacity-80">
-                {t("footer.terms")}
-              </button>
-            </nav>
+            <p className="[font-family:'Inter',Helvetica] text-sm text-gray-200">
+              {t("footer.creditPrefix")}{" "}
+              <a
+                href="https://www.behance.net/SK-sherinkhaled"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#d0d8b6] underline underline-offset-4 decoration-[#d0d8b6] transition-all hover:text-white hover:decoration-white"
+              >
+                SK
+              </a>
+            </p>
           </div>
         </div>
       </div>
     </footer>
   );
 }
+

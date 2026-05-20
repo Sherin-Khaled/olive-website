@@ -16,9 +16,9 @@ export function CTABand({
   title,
   subtitle,
   primaryLabel,
-  primaryHref = "/contact",
+  primaryHref = "/contact#contact-form",
   secondaryLabel,
-  secondaryHref = "/contact",
+  secondaryHref = "/contact#contact-form",
 }: Props) {
   const { t } = useLanguage();
   const ttl = title ?? t("cta.title");

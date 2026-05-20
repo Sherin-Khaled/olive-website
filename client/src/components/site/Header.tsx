@@ -1,34 +1,33 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X, Globe } from "lucide-react";
+import { ClipboardList, Menu, X, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
-import type { TranslationKey } from "@/lib/i18n/translations";
+import { useInquiry } from "@/lib/InquiryContext";
 
-const navItems: { path: string; key: TranslationKey }[] = [
+const navItems: { path: string; key: string }[] = [
   { path: "/", key: "nav.home" },
   { path: "/products", key: "nav.products" },
-  { path: "/catalog", key: "nav.catalog" },
-  { path: "/packaging", key: "nav.packaging" },
   { path: "/export", key: "nav.export" },
   { path: "/about", key: "nav.about" },
-  { path: "/quality", key: "nav.quality" },
-  { path: "/gallery", key: "nav.gallery" },
   { path: "/contact", key: "nav.contact" },
 ];
 
 export function Header() {
   const [location] = useLocation();
   const { t, lang, toggleLang } = useLanguage();
+  const { itemCount } = useInquiry();
   const [open, setOpen] = useState(false);
 
   return (
-      <header className="fixed left-0 top-0 z-50 w-full bg-[#4f6027] shadow-[0px_2px_4px_-2px_#0000001a,0px_4px_6px_-1px_#0000001a]">
+      <header className="fixed left-0 top-0 z-50 w-full bg-[#4b6610] shadow-[0px_2px_4px_-2px_#0000001a,0px_4px_6px_-1px_#0000001a]">
       <div className="mx-auto flex min-h-16 w-full max-w-[1440px] items-center justify-between px-5 py-3 sm:px-8 lg:px-[79.6px]">
-        <Link href="/" data-testid="link-logo">
-          <h1 className="cursor-pointer [font-family:'EB_Garamond',Helvetica] text-2xl font-bold leading-8 text-white whitespace-nowrap">
-            {t("brand.name")}
-          </h1>
+        <Link href="/" data-testid="link-logo" aria-label={t("brand.name")}>
+          <img
+            src="/favicon.png"
+            alt={t("brand.name")}
+            className="h-14 w-auto cursor-pointer object-contain"
+          />
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center lg:flex">
@@ -53,6 +52,20 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <Link href="/inquiry" data-testid="button-header-inquiry">
+            <span
+              className="relative inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-md text-white transition-colors hover:bg-white/10 hover:text-white"
+              aria-label={`Inquiry${itemCount > 0 ? `, ${itemCount} selected items` : ""}`}
+            >
+              <ClipboardList className="h-4 w-4" />
+              {itemCount > 0 && (
+                <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-white px-1 [font-family:'Inter',Helvetica] text-[10px] font-bold leading-none text-[#1F3D2B]">
+                  {itemCount > 99 ? "99+" : itemCount}
+                </span>
+              )}
+            </span>
+          </Link>
+
           <Button
             variant="ghost"
             size="sm"

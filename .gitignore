@@ -1,5 +1,13 @@
-node_modules
-dist
+node_modules/
+dist/
+build/
+.local/
+.tmp-chrome-scrollreveal/
+.env
+.env.local
+.env.*.local
+logs/
+*.log
 .DS_Store
 server/public
 vite.config.ts.*

@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, ReactNode } from "react";
-import { translations, TranslationKey } from "./translations";
+import en from "@/locales/en.json";
+import ar from "@/locales/ar.json";
 
 type Lang = "en" | "ar";
 
@@ -8,14 +9,18 @@ interface LanguageContextValue {
   dir: "ltr" | "rtl";
   setLang: (l: Lang) => void;
   toggleLang: () => void;
-  t: (key: TranslationKey) => string;
+  t: (key: string) => string;
 }
 
 const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
 
+function getByPath(obj: any, path: string) {
+  return path.split(".").reduce((acc, part) => (acc && acc[part] != null ? acc[part] : undefined), obj);
+}
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(() => {
-    if (typeof window === "undefined") return "en";
+    if (typeof window === "undefined") return "en" as Lang;
     return (localStorage.getItem("albaraka-lang") as Lang) || "en";
   });
 
@@ -27,12 +32,20 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     localStorage.setItem("albaraka-lang", lang);
   }, [lang, dir]);
 
+  const locales = { en, ar } as const;
+
   const value = useMemo<LanguageContextValue>(() => ({
     lang,
     dir,
     setLang: setLangState,
     toggleLang: () => setLangState(prev => (prev === "en" ? "ar" : "en")),
-    t: (key: TranslationKey) => translations[key]?.[lang] ?? translations[key]?.en ?? key,
+    t: (key: string) => {
+      const cur = getByPath(locales[lang], key);
+      if (typeof cur === "string") return cur;
+      const fallback = getByPath(locales["en"], key);
+      if (typeof fallback === "string") return fallback;
+      return key;
+    },
   }), [lang, dir]);
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;

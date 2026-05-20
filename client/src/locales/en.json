@@ -1,0 +1,898 @@
+{
+  "common": {
+    "addToInquiry": "Add to Inquiry",
+    "removeFromInquiry": "Remove from Inquiry",
+    "viewDetails": "View Details",
+    "learnMore": "Learn More",
+    "step": "Step",
+    "contactUs": "Contact Us",
+    "viewAvailableFormats": "View available formats",
+    "viewAll": "View All",
+    "requestQuote": "Request Quote",
+    "requestExportQuote": "Request Export Quote",
+    "exploreExportSolutions": "Explore Export Solutions",
+    "contactSales": "Contact Sales Team",
+    "exploreVariety": "Explore this variety",
+    "viewCatalog": "View Catalog",
+    "dragSwipe": "Drag or swipe to browse products",
+    "bullet": "•"
+  },
+  "nav": {
+    "home": "Home",
+    "products": "Products",
+    "catalog": "Catalog",
+    "packaging": "Packaging",
+    "export": "Export",
+    "about": "About",
+    "quality": "Quality",
+    "gallery": "Gallery",
+    "contact": "Contact",
+    "inquiry": "Inquiry"
+  },
+  "brand": {
+    "name": "Al Baraka"
+  },
+  "home": {
+    "eyebrow": "AUTHENTIC EGYPTIAN HERITAGE",
+    "title": "Olives Cultivated With Care, Exported With Pride",
+    "subtitle": "From sun-drenched groves in Egypt to retailers and distributors worldwide — premium olives, olive oil, and pickled specialties.",
+    "productRangeTitle": "Our Product Range",
+    "productRangeBody": "Discover premium Egyptian olives in various styles and sizes",
+    "byNumbersTitle": "Al Baraka By Numbers",
+    "byNumbersBody": "From farm to table — discover our journey of quality and excellence.",
+    "journeyTitle": "Our Journey",
+    "journeyBody": "From farm to table — witness our journey of quality and excellence",
+    "getInTouchTitle": "Get in Touch",
+    "getInTouchBody": "For inquiries or custom orders, feel free to reach out through our email, phone, or WhatsApp",
+    "journey": {
+      "image1": "Olive Groves",
+      "image2": "Premium Green Olives",
+      "image3": "Black Olive Selection",
+      "image4": "Stuffed Varieties",
+      "image5": "Whole Olives",
+      "image6": "Pickled Vegetables"
+    },
+    "values": {
+      "sustainable": "Sustainable Farming",
+      "sustainableBody": "We practice sustainable agriculture to protect the environment for future generations.",
+      "quality": "Premium Quality",
+      "qualityBody": "Every olive is hand-selected and processed to ensure the highest quality standards.",
+      "customer": "Customer Centric",
+      "customerBody": "We work closely with each customer to deliver tailored solutions for their unique needs."
+    },
+    "stats": {
+      "countriesServed": "Countries Served",
+      "yearsExperience": "Years of Experience",
+      "qualityGuarantee": "Quality Guarantee",
+      "tonsPerMonth": "Tons Per Month"
+    }
+  },
+  "certifications": {
+    "title": "Certifications & Standards",
+    "subtitle": "Our products meet the highest global standards with certifications from leading international bodies",
+    "items": {
+      "halal": {
+        "title": "Halal Certified",
+        "description": "Certified Halal Products"
+      },
+      "haccp": {
+        "title": "HACCP",
+        "description": "Hazard Analysis Critical Control Points"
+      },
+      "iso22000": {
+        "title": "ISO 22000",
+        "description": "Food Safety Management System"
+      },
+      "organic": {
+        "title": "Organic Certified",
+        "description": "Organic Egyptian Farming"
+      },
+      "eu": {
+        "title": "EU Standards",
+        "description": "European Union Compliant"
+      },
+      "fda": {
+        "title": "FDA Approved",
+        "description": "US Food & Drug Administration"
+      }
+    }
+  },
+  "products": {
+    "eyebrow": "OUR PRODUCTS",
+    "title": "Premium Egyptian Olives",
+    "subtitle": "From whole green to stuffed varieties, pickled vegetables, and premium olive oil — explore our full range of authentic Mediterranean flavors",
+    "varietyLabel": "Product Variety",
+    "greenTitle": "Green Olives",
+    "blackTitle": "Black Olives",
+    "stuffedTitle": "Stuffed Olives",
+    "specialtiesTitle": "Specialties",
+    "packagingSolutions": "Packaging Solutions",
+    "flexiblePackaging": "Flexible Packaging Options",
+    "ctaTitle": "Ready to Place Your Order?",
+    "ctaBody": "Our team is ready to assist with bulk orders, custom packaging, and export logistics."
+  },
+  "catalog": {
+    "eyebrow": "FULL CATALOG",
+    "title": "Every Al Baraka Product",
+    "subtitle": "Browse the complete range — green and black olives, stuffed selections, pickled vegetables, and cold-pressed olive oil."
+  },
+  "about": {
+    "eyebrow": "ABOUT US",
+    "title": "Rooted in Egypt. Grown for the World.",
+    "subtitle": "Al Baraka has been crafting premium olives and pickled specialties since 1962, combining traditional Egyptian methods with modern food-safety standards.",
+    "lead": "A family olive producer combining Egyptian heritage, export experience, and modern food-safety standards.",
+    "storyEyebrow": "Our Story",
+    "storyTitle": "From Egyptian Groves to Global Markets",
+    "storyLead": "Our work connects careful cultivation, precise processing, and dependable export service.",
+    "byNumbersTitle": "Al Baraka By Numbers",
+    "byNumbersLead": "Scale, consistency, and quality built for long-term import partners.",
+    "capabilitiesTitle": "Products & Capabilities",
+    "capabilitiesLead": "A broad olive and pickle range supported by flexible packaging and export-ready preparation.",
+    "certificationsTitle": "Certifications & Standards",
+    "certificationsLead": "Our products are prepared under recognized food-safety and compliance systems.",
+    "farmToTableTitle": "From Farm to Table",
+    "farmToTableLead": "Every stage is managed to protect flavor, consistency, and export quality.",
+    "globalPresenceTitle": "Global Presence",
+    "globalPresenceLead": "Supplying reliable Egyptian olive products to partners across international markets.",
+    "ctaTitle": "Start Your Export Order Today",
+    "ctaBody": "Join partners worldwide. Our export team is ready to discuss your requirements and provide custom solutions for your business.",
+    "stats": {
+      "continents": "Continents",
+      "exportQuality": "Export Quality"
+    },
+    "timeline": {
+      "founded": {
+        "eyebrow": "2004",
+        "title": "Established in the Egyptian Market",
+        "desc": "Al Baraka has been operating in the Egyptian market since 2004, building a strong foundation in olive and food industries from its headquarters in Sharkia Governorate."
+      },
+      "growth": {
+        "eyebrow": "Year After Year",
+        "title": "Consistent Growth Through Investment",
+        "desc": "Since its inception, the company has achieved continuous success, with exports increasing year after year thanks to Hajj Essam Emara’s efforts and investment strategies."
+      },
+      "export": {
+        "eyebrow": "90%+ Export",
+        "title": "A Strong Position in Export Markets",
+        "desc": "Through Al Baraka for Olives and Food Industries, Hajj Essam Emara has built a strong position in the export market, with more than 90% of the company’s production directed to international markets."
+      }
+    },
+    "capabilities": {
+      "premium": {
+        "title": "Premium Olives",
+        "body": "Green, black, pitted, sliced, whole, and stuffed olive formats for retail and food service."
+      },
+      "oil": {
+        "title": "Olive Oil",
+        "body": "Cold-pressed olive oil options produced for freshness and Mediterranean flavor."
+      },
+      "pickles": {
+        "title": "Pickled Specialties",
+        "body": "Traditional pickled vegetables prepared for dependable shelf life and bold taste."
+      },
+      "production": {
+        "title": "Flexible Production",
+        "body": "Packing and preparation options aligned with bulk, retail, and private-label requirements."
+      }
+    },
+    "process": {
+      "cultivation": {
+        "title": "Cultivation",
+        "desc": "Olives are grown in Egyptian groves and selected for quality."
+      },
+      "processing": {
+        "title": "Processing",
+        "desc": "Sorting, curing, and preparation are managed under food-safety controls."
+      },
+      "packaging": {
+        "title": "Packaging",
+        "desc": "Products are packed in formats suited to retail, food service, or bulk export."
+      },
+      "export": {
+        "title": "Export",
+        "desc": "Orders are prepared with documentation and logistics support."
+      }
+    }
+  },
+  "packaging": {
+    "eyebrow": "PACKAGING SOLUTIONS",
+    "title": "Flexible Packaging Options",
+    "subtitle": "Glass jars, plastic containers, cans, and bulk barrels — with private label options tailored to your market.",
+    "cansTitle": "CANS",
+    "jarsTitle": "Glass & Plastic Jars",
+    "pouchesTitle": "Flexible Pouches / Dry Pack",
+    "ctaTitle": "Need custom packaging solutions?",
+    "ctaBody": "We provide flexible packaging formats with private labeling and export-ready standards.",
+    "imageAlt": "Al Baraka olive packaging solutions",
+    "cansBody": "Suitable for sterilized black olives and selected green olive products, providing long shelf life and reliable packaging for export.",
+    "jarsBody": "Starting from 450g drained weight, ideal for retail markets and consumer packaging.",
+    "pouchesBody": "Lightweight and practical packaging options designed for convenient handling and distribution.",
+    "containersTitle": "Plastic Containers",
+    "containersBody": "Food-service and bulk packaging available in 5kg and 10kg drained weight formats. Other sizes can be supplied upon request for custom orders.",
+    "barrelsTitle": "Plastic Barrels",
+    "barrelsBody": "Bulk export barrels designed for large-volume orders, with high drained-weight capacity. Additional barrel sizes can be provided based on shipment requirements.",
+    "containers": {
+      "5kg": {
+        "title": "5 kg",
+        "description": "5 kg drained weight"
+      },
+      "10kg": {
+        "title": "10 kg",
+        "description": "10 kg drained weight"
+      }
+    },
+    "barrels": {
+      "large": {
+        "title": "Large Bulk Barrel",
+        "description": "Large-capacity barrel for bulk export orders."
+      },
+      "small": {
+        "title": "Small Bulk Barrel",
+        "description": "Compact barrel format for bulk olive packaging."
+      }
+    },
+    "options": {
+      "jars": {
+        "title": "Glass & Plastic Jars",
+        "description": "450g and up - retail-ready"
+      },
+      "containers": {
+        "title": "Plastic Containers",
+        "description": "Food service: 5kg & 10kg"
+      },
+      "barrels": {
+        "title": "Plastic Barrels",
+        "description": "Bulk export: up to 160kg"
+      },
+      "cans": {
+        "title": "Cans",
+        "description": "Suitable for black & green olives"
+      }
+    }
+  },
+  "export": {
+    "eyebrow": "EXPORT",
+    "title": "Trusted by Importers in 30+ Countries",
+    "subtitle": "Container loads, FCL/LCL shipments, and private-label programs — managed end-to-end by our export team.",
+    "marketsTitle": "Markets We Serve",
+    "processTitle": "Our Export Process",
+    "steps": {
+      "1": {
+        "title": "Product & Market Requirements",
+        "desc": "We collect the full request details: olive variety, preparation style, drained weight, packaging format, target market, annual volume, and required certifications."
+      },
+      "2": {
+        "title": "Commercial Offer & Sample Review",
+        "desc": "We prepare a detailed quotation covering MOQ, sizes, packing options, lead time, and shipment terms. Samples can be arranged before final approval."
+      },
+      "3": {
+        "title": "Packing Confirmation",
+        "desc": "We align on carton configuration, label requirements, private-label artwork, drained weight, barcode needs, and pallet preparation."
+      },
+      "4": {
+        "title": "Export Readiness & Dispatch",
+        "desc": "We confirm product specifications, packaging condition, document readiness, and logistics handover before dispatch."
+      }
+    },
+    "privateLabelTitle": "Private Label & Custom Branding",
+    "privateLabelBody": "We offer private label services for your brand, including custom packaging, design, and product specifications tailored to your market needs.",
+    "requestPrivateLabel": "Request Private Label",
+    "ctaTitle": "Ready to Start Your Export Journey?",
+    "ctaBody": "Contact our export team to discuss your requirements and receive a personalized quote.",
+    "certificationsLead": "Our products meet global standards with certifications that support quality and safety.",
+    "products": {
+      "green": {
+        "name": "Green Olives",
+        "variants": "Whole • Pitted • Sliced"
+      },
+      "black": {
+        "name": "Black Olives",
+        "variants": "Whole • Pitted • Sliced"
+      },
+      "stuffed": {
+        "name": "Stuffed Olives",
+        "variants": "Pepper • Lemon • Garlic"
+      },
+      "pickles": {
+        "name": "Pickles",
+        "variants": "Mixed • Cucumber • Turnip"
+      }
+    },
+    "packaging": {
+      "glassJar": {
+        "label": "Glass Jar",
+        "sub": "200g - 850g"
+      },
+      "plasticJar": {
+        "label": "Plastic Jar",
+        "sub": "200g - 1kg"
+      },
+      "tinCans": {
+        "label": "Tin Cans",
+        "sub": "Various sizes"
+      },
+      "plasticContainers": {
+        "label": "Plastic Containers",
+        "sub": "5kg - 10kg"
+      },
+      "plasticBarrels": {
+        "label": "Plastic Barrels",
+        "sub": "Up to 160kg"
+      }
+    },
+    "regions": {
+      "europe": {
+        "region": "Europe",
+        "countries": {
+          "germany": "Germany",
+          "france": "France",
+          "italy": "Italy",
+          "spain": "Spain",
+          "netherlands": "Netherlands",
+          "uk": "UK"
+        }
+      },
+      "middleEast": {
+        "region": "Middle East",
+        "countries": {
+          "uae": "UAE",
+          "saudiArabia": "Saudi Arabia",
+          "qatar": "Qatar",
+          "kuwait": "Kuwait",
+          "jordan": "Jordan",
+          "lebanon": "Lebanon"
+        }
+      },
+      "northAmerica": {
+        "region": "North America",
+        "countries": {
+          "unitedStates": "United States",
+          "canada": "Canada",
+          "mexico": "Mexico"
+        }
+      },
+      "asia": {
+        "region": "Asia",
+        "countries": {
+          "japan": "Japan",
+          "southKorea": "South Korea",
+          "singapore": "Singapore",
+          "malaysia": "Malaysia"
+        }
+      },
+      "africa": {
+        "region": "Africa",
+        "countries": {
+          "nigeria": "Nigeria",
+          "kenya": "Kenya",
+          "southAfrica": "South Africa",
+          "morocco": "Morocco"
+        }
+      },
+      "oceania": {
+        "region": "Australia / Oceania",
+        "countries": {
+          "australia": "Australia",
+          "newZealand": "New Zealand"
+        }
+      }
+    },
+    "shipping": {
+      "eyebrow": "Shipping Process",
+      "title": "Shipment Planning & Export Logistics",
+      "lead": "We support export shipments with practical coordination across freight planning, documentation, loading, and post-dispatch communication.",
+      "steps": {
+        "freight": {
+          "title": "Freight Planning",
+          "desc": "We define the most suitable shipping method based on destination, volume, delivery timeline, and agreed trade terms, ensuring efficient routing and cost alignment."
+        },
+        "docs": {
+          "title": "Documentation & Preparation",
+          "desc": "All export documents are prepared, including invoice, packing list, certificate of origin, and compliance files, while products are organized for secure loading."
+        },
+        "delivery": {
+          "title": "Shipment & Delivery",
+          "desc": "The shipment is dispatched and tracked with continuous coordination until it reaches the destination or receiving partner."
+        }
+      }
+    }
+  },
+  "contact": {
+    "eyebrow": "GET IN TOUCH",
+    "title": "Let's Talk Olives",
+    "subtitle": "Send us your inquiry and our export team will get back within one business day.",
+    "form": {
+      "name": "Your name",
+      "email": "Email address",
+      "company": "Company",
+      "country": "Country",
+      "message": "Message",
+      "submit": "Send Inquiry",
+      "success": "Thanks — we'll be in touch shortly.",
+      "nameLabel": "Name",
+      "emailLabel": "Email",
+      "phoneLabel": "Phone Number",
+      "quantityLabel": "Required Quantity",
+      "messageLabel": "Message",
+      "namePlaceholder": "Your name",
+      "emailPlaceholder": "Email address",
+      "phonePlaceholder": "Phone number",
+      "quantityPlaceholder": "Required quantity",
+      "messagePlaceholder": "Tell us what you need",
+      "whatsappTitle": "Contact Form Message",
+      "send": "Send Message",
+      "sent": "Message Sent"
+    },
+    "lead": "Reach our team for quotes, product details, export support, and packaging questions.",
+    "quickTitle": "Quick Contact Options",
+    "quickLead": "Choose the channel that works best for your inquiry.",
+    "sendTitle": "Send Us a Message",
+    "sendLead": "Share your requirements and we will respond with the next steps.",
+    "businessTitle": "Business Information",
+    "businessLead": "Company details for importers, distributors, and retail partners.",
+    "whatsappUs": "WhatsApp Us",
+    "ctaTitle": "Ready to Start Your Order?",
+    "ctaBody": "Our export team is standing by to discuss your requirements, provide custom quotes, and guide you through the ordering process.",
+    "bullets": {
+      "fastResponse": "Fast response from our export team",
+      "customQuotes": "Custom quotes for your market",
+      "expertGuidance": "Guidance on product and packaging selection",
+      "flexiblePackaging": "Flexible packaging and private-label options"
+    },
+    "options": {
+      "whatsapp": {
+        "title": "WhatsApp",
+        "desc": "Get instant responses to your inquiries",
+        "cta": "Chat Now"
+      },
+      "email": {
+        "title": "Email",
+        "desc": "Send us a detailed message",
+        "cta": "Email Now"
+      },
+      "phone": {
+        "title": "Phone",
+        "desc": "Speak directly with our team",
+        "cta": "Call Now"
+      }
+    },
+    "info": {
+      "companyTitle": "Company",
+      "companySubtitle": "Premium Egyptian olives and pickles",
+      "addressTitle": "Address",
+      "addressLine1": "Al Sukran - Al Nakhas",
+      "addressLine2": "Zagazig - Sharqia - Egypt",
+      "postal": "Egypt",
+      "addressFull": "Al Sukran - Al Nakhas - Zagazig - Sharqia - Egypt",
+      "hoursTitle": "Business Hours",
+      "hoursDays": "Saturday - Thursday",
+      "hoursTime": "9:00 AM - 5:00 PM",
+      "closed": "Friday closed"
+    }
+  },
+  "contactOptions": {
+    "whatsapp": {
+      "title": "WhatsApp",
+      "desc": "Get instant responses to your inquiries",
+      "cta": "Chat Now"
+    },
+    "email": {
+      "title": "Email",
+      "desc": "Send us a detailed message",
+      "cta": "Email Now"
+    },
+    "phone": {
+      "title": "Phone",
+      "desc": "Speak directly with our team",
+      "cta": "Call Now"
+    },
+    "location": {
+      "title": "Location"
+    }
+  },
+  "inquiry": {
+    "eyebrow": "PRODUCT INQUIRY",
+    "title": "Inquiry List",
+    "lead": "Review the products selected for your export inquiry before contacting our team.",
+    "selectedEyebrow": "Selected Items",
+    "itemSingular": "item",
+    "itemsPlural": "items",
+    "clearInquiry": "Clear Inquiry",
+    "emptyTitle": "No inquiry items selected",
+    "emptyLead": "Add products from the catalog to prepare an inquiry list for our export team.",
+    "browseCatalog": "Browse Catalog",
+    "submitInquiry": "Submit Inquiry",
+    "inquiryPrepared": "Inquiry Prepared",
+    "addMore": "Add More Products",
+    "selected": "selected",
+    "formTitle": "Inquiry Details",
+    "relatedTitle": "Need to Add More Products?",
+    "relatedLead": "Browse related products and add more items to your inquiry before sending your request.",
+    "whatsapp": {
+      "productInquiryRequest": "Product Inquiry Request",
+      "selectedProducts": "Selected Products",
+      "quantity": "Quantity",
+      "notes": "Notes",
+      "notSpecified": "Not specified",
+      "none": "None",
+      "messageRequirements": "Message / Requirements",
+      "name": "Name",
+      "email": "Email",
+      "company": "Company",
+      "country": "Country"
+    }
+  },
+  "cta": {
+    "title": "Ready to import premium Egyptian olives?",
+    "subtitle": "Contact us for export pricing, custom packaging solutions, and private labeling options."
+  },
+  "footer": {
+    "tagline": "Premium Egyptian olives and olive oil, cultivated with care and exported with pride.",
+    "quickLinks": "Quick Links",
+    "ourProducts": "Our Products",
+    "contact": "Contact Info",
+    "rights": "© 2026 Al Baraka. All rights reserved.",
+    "creditPrefix": "Website designed and developed by",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service"
+  },
+  "legal": {
+    "privacyTitle": "Privacy Policy",
+    "privacyBody": "This page is reserved for Al Baraka privacy policy information.",
+    "termsTitle": "Terms of Service",
+    "termsBody": "This page is reserved for Al Baraka terms of service information."
+  },
+  "productsItems": {
+    "sliced-green": {
+      "title": "Sliced Green Olives",
+      "description": "Pre-sliced olives, perfect for salads, pizzas, and ready-to-use food applications."
+    },
+    "whole-green": {
+      "title": "Whole Green Olives",
+      "description": "Natural whole olives, firm in texture and rich in flavor, ideal for traditional use and bulk supply."
+    },
+    "pitted-green": {
+      "title": "Pitted Green Olives",
+      "description": "Seedless olives, convenient for processing and consumption across various food industries."
+    },
+    "sliced-black": {
+      "title": "Sliced Black Olives",
+      "description": "Convenient sliced olives, ideal for fast food preparation and ready-to-use applications."
+    },
+    "whole-black": {
+      "title": "Whole Black Olives",
+      "description": "Whole black olives with a rich taste and smooth texture, suitable for various culinary uses."
+    },
+    "pitted-black": {
+      "title": "Pitted Black Olives",
+      "description": "Seedless black olives, easy to use in processing and packaging for different markets."
+    },
+    "jalapeno-stuffed": {
+      "title": "Jalapeño Stuffed",
+      "description": "Spicy and flavorful, hand-stuffed with fresh jalapeño for a bold finish."
+    },
+    "pepper-stuffed": {
+      "title": "Red Pepper Stuffed",
+      "description": "Sweet pepper-stuffed olives with a warm, mild flavor profile."
+    },
+    "garlic-stuffed": {
+      "title": "Garlic Stuffed",
+      "description": "Stuffed with whole garlic cloves for an aromatic, savory bite."
+    },
+    "cp1": {
+      "title": "Kalamata Olives",
+      "description": "Greek-style • Wine-cured"
+    },
+    "cp2": {
+      "title": "Natural Black Olives",
+      "description": "Sun-cured • Mediterranean"
+    },
+    "pv1": {
+      "title": "Pickled Lemon",
+      "description": "Traditional Egyptian style pickled lemons."
+    },
+    "pv2": {
+      "title": "Pickled Cucumber",
+      "description": "Classic crunchy pickles."
+    },
+    "pv3": {
+      "title": "Pickled Peppers",
+      "description": "Mild & spicy varieties."
+    },
+    "pv4": {
+      "title": "Pickled Jalapeños",
+      "description": "Hot & flavorful."
+    },
+    "pv5": {
+      "title": "Pickled Onions",
+      "description": "Sweet-tangy pickled onions."
+    },
+    "pv6": {
+      "title": "Mixed Pickled",
+      "description": "Mixed pickled vegetables."
+    },
+    "cg1": {
+      "title": "Whole Green Olives",
+      "description": "Natural • Firm Texture"
+    },
+    "cg2": {
+      "title": "Pitted Green Olives",
+      "description": "Seedless • Ready to use"
+    },
+    "cg3": {
+      "title": "Sliced Green Olives",
+      "description": "Pizza & Salad Ready"
+    },
+    "cg4": {
+      "title": "Stuffed Green Olives",
+      "description": "Hand-stuffed varieties"
+    },
+    "cb1": {
+      "title": "Whole Black Olives",
+      "description": "Rich, smooth flavor"
+    },
+    "cb2": {
+      "title": "Pitted Black Olives",
+      "description": "Convenient • Seedless"
+    },
+    "cb3": {
+      "title": "Sliced Black Olives",
+      "description": "Pizza & Pasta Ready"
+    },
+    "cb4": {
+      "title": "Stuffed Black Olives",
+      "description": "Hand-stuffed varieties"
+    },
+    "pickled-veg": {
+      "title": "Pickled Vegetables",
+      "description": "A medley of carrots, turnips, and cucumbers — brine-cured the traditional way."
+    },
+    "olive-oil": {
+      "title": "Cold-Pressed Olive Oil",
+      "description": "Extra virgin • Cold-pressed"
+    }
+  },
+  "catalogItems": {
+    "cg1": {
+      "title": "Whole Green Olives",
+      "description": "Natural • Firm Texture"
+    },
+    "cg2": {
+      "title": "Pitted Green Olives",
+      "description": "Seedless • Ready to use"
+    },
+    "cg3": {
+      "title": "Sliced Green Olives",
+      "description": "Pizza & Salad Ready"
+    },
+    "cg4": {
+      "title": "Stuffed Green Olives",
+      "description": "Hand-stuffed varieties"
+    },
+    "cb1": {
+      "title": "Whole Black Olives",
+      "description": "Rich, smooth flavor"
+    },
+    "cb2": {
+      "title": "Pitted Black Olives",
+      "description": "Convenient • Seedless"
+    },
+    "cb3": {
+      "title": "Sliced Black Olives",
+      "description": "Pizza & Pasta Ready"
+    },
+    "cb4": {
+      "title": "Stuffed Black Olives",
+      "description": "Hand-stuffed varieties"
+    },
+    "cp1": {
+      "title": "Kalamata Olives",
+      "description": "Greek-style • Wine-cured"
+    },
+    "cp2": {
+      "title": "Natural Black Olives",
+      "description": "Sun-cured • Mediterranean"
+    },
+    "pv1": {
+      "title": "Pickled Lemon",
+      "description": "Traditional Egyptian style"
+    },
+    "pv2": {
+      "title": "Pickled Cucumber",
+      "description": "Classic crunchy pickles"
+    },
+    "pv3": {
+      "title": "Pickled Peppers",
+      "description": "Mild & spicy varieties"
+    },
+    "pv4": {
+      "title": "Pickled Jalapeños",
+      "description": "Hot & flavorful"
+    },
+    "pv5": {
+      "title": "Pickled Onions",
+      "description": "Sweet-tangy"
+    },
+    "pv6": {
+      "title": "Mixed Pickled",
+      "description": "Mixed pickled vegetables"
+    }
+  },
+  "product": {
+    "labels": {
+      "variety": "Variety:",
+      "origin": "Origin:",
+      "color": "Color:",
+      "presentation": "Presentation:",
+      "category": "Category:",
+      "servingTitle": "Serving suggestion",
+      "servingBody": "Ideal for appetizers, salads, pizza, pasta, and Mediterranean dishes."
+    },
+    "detail": {
+      "processingType": "Pasteurized product",
+      "allergens": "Does not contain allergens.",
+      "storage": "Store in a cool, dry place away from direct sunlight. Once opened, keep refrigerated and consume within 14 days.",
+      "ingredients": {
+        "green": "Green olives, water, sea salt, acidity regulators: citric acid and lactic acid, antioxidant: ascorbic acid.",
+        "black": "Black olives, water, sea salt, acidity regulators: citric acid and lactic acid, antioxidant: ascorbic acid.",
+        "pickles": "Vegetables, water, vinegar, sea salt, acidity regulator: citric acid."
+      },
+      "details": {
+        "pitted": "Pitted and ready to use.",
+        "whole": "Contains pits.",
+        "stuffed": "Hand-stuffed variety.",
+        "sliced": "Sliced and ready to serve.",
+        "standard": "Standard product."
+      },
+      "oliveOil": {
+        "category": "Premium Products",
+        "processingType": "Extra Virgin Olive Oil",
+        "productCategory": "Premium",
+        "servingDescription": "Ideal for salads, Mediterranean dishes, marinades, appetizers, and premium food service.",
+        "ingredients": "100% extra virgin olive oil.",
+        "details": "Extra virgin olive oil, cold-pressed to preserve its natural flavor, aroma, and freshness.",
+        "storage": "Store in a cool, dry place away from direct sunlight. Close tightly after opening."
+      }
+    },
+    "categories": {
+      "green": "Green Olives",
+      "black": "Black Olives",
+      "premium": "Premium Olives",
+      "pickles": "Pickled Vegetables"
+    },
+    "origins": {
+      "egypt": "Egypt"
+    },
+    "colors": {
+      "green": "Green",
+      "black": "Black",
+      "varied": "Varied",
+      "golden-green": "Golden Green"
+    },
+    "presentations": {
+      "pitted": "Pitted",
+      "sliced": "Sliced",
+      "whole": "Whole",
+      "stuffed": "Stuffed",
+      "standard": "Standard",
+      "bottle": "Bottle"
+    },
+    "varieties": {
+      "kalamata": "Kalamata",
+      "manzanilla": "Manzanilla",
+      "jalapeno": "Jalape?o",
+      "green": "Green",
+      "black": "Black",
+      "mixed": "Mixed",
+      "olive-oil": "Olive Oil"
+    },
+    "sections": {
+      "ingredients": "Ingredients",
+      "allergens": "Allergens",
+      "details": "Details",
+      "nutrition": "Nutritional information (per 100 g)",
+      "storage": "Storage"
+    },
+    "nutrition": {
+      "energy": "Energy",
+      "fat": "Fat",
+      "carbohydrates": "Carbohydrates",
+      "protein": "Proteins",
+      "salt": "Salt",
+      "ofWhichSaturated": "of which saturated",
+      "ofWhichSugars": "of which sugars"
+    },
+    "related": {
+      "eyebrow": "Related",
+      "title": "Related Products",
+      "lead": "Explore similar items from our catalog."
+    }
+  },
+  "quality": {
+    "eyebrow": "Quality You Can Trust",
+    "title": "Uncompromising Quality, From Grove to Global Shelves",
+    "subtitle": "We follow international food-safety standards and rigorous in-house inspection protocols so every jar, can and pouch we ship meets export-grade quality.",
+    "standardsEyebrow": "Our Standards",
+    "standardsTitle": "Quality Standards",
+    "standardsLead": "Built into every step - from harvest to delivery.",
+    "complianceEyebrow": "Compliance",
+    "complianceTitle": "Certifications & Compliance",
+    "complianceLead": "Internationally recognized standards backing every product we ship.",
+    "processEyebrow": "The Process",
+    "processTitle": "Production & Inspection Process",
+    "processLead": "Four documented checkpoints ensure consistent, export-grade quality on every lot.",
+    "ctaTitle": "Quality That Travels The World",
+    "ctaBody": "Talk to our export team about specifications, certificates of analysis, and private-label quality programs.",
+    "talkToTeam": "Talk to Our Quality Team",
+    "exploreExport": "Explore Export Process",
+    "standards": {
+      "foodSafety": {
+        "title": "Food Safety First",
+        "body": "Strict HACCP-based controls applied across every stage of production, from raw harvest intake to finished export pallet."
+      },
+      "naturalSourcing": {
+        "title": "Natural Sourcing",
+        "body": "Olives sourced exclusively from trusted Egyptian groves with traceable origin and sustainable farming practices."
+      },
+      "labVerified": {
+        "title": "Lab-Verified Quality",
+        "body": "Every batch is laboratory tested for moisture, salinity, acidity, and microbial safety before release."
+      },
+      "exportPackaging": {
+        "title": "Export-Grade Packaging",
+        "body": "Tamper-evident, food-safe packaging engineered to preserve flavor and integrity over long shipping routes."
+      }
+    },
+    "inspection": {
+      "raw": {
+        "title": "Raw Material Inspection",
+        "body": "Olives are sorted, calibrated, and visually inspected on arrival. Anything outside spec is removed before processing."
+      },
+      "process": {
+        "title": "In-Line Process Control",
+        "body": "Brine concentration, pH and temperature are continuously monitored across fermentation and pasteurization."
+      },
+      "lab": {
+        "title": "Laboratory Testing",
+        "body": "Independent lab analysis covers physical, chemical and microbiological parameters for every production lot."
+      },
+      "audit": {
+        "title": "Final Audit & Release",
+        "body": "QA performs a documented final audit. Only batches passing all checks receive an export release certificate."
+      }
+    }
+  },
+  "gallery": {
+    "eyebrow": "Visual Showcase",
+    "title": "Our Gallery",
+    "subtitle": "A look inside Al Baraka - our products, packaging, farms, and the people behind every shipment.",
+    "ctaTitle": "Want to See More?",
+    "ctaBody": "Request a full product catalog or schedule a virtual tour of our facility.",
+    "requestTour": "Request a Tour",
+    "categories": {
+      "all": "All",
+      "products": "Products",
+      "packaging": "Packaging",
+      "farm": "Farm",
+      "factory": "Factory"
+    },
+    "items": {
+      "premiumGreenOlives": "Premium Green Olives",
+      "blackOliveSelection": "Black Olive Selection",
+      "stuffedOliveVariety": "Stuffed Olive Variety",
+      "pickledVegetables": "Pickled Vegetables",
+      "wholeGreenOlives": "Whole Green Olives",
+      "glassJarPackaging": "Glass Jar Packaging",
+      "tinCanPackaging": "Tin Can Packaging",
+      "plasticContainer": "Plastic Container",
+      "pouchPackaging": "Pouch Packaging",
+      "bulkDrum": "Bulk Drum",
+      "oliveGrove": "Olive Grove",
+      "productionFloor": "Production Floor"
+    }
+  },
+  "notFound": {
+    "title": "404 Page Not Found",
+    "body": "Did you forget to add the page to the router?"
+  }
+}

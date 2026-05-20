@@ -1,72 +1,64 @@
-import { useEffect, useState, useCallback } from "react";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 
+const oliveImage = "/products/olive-stand.png";
+
 const fillingImages = [
-  "/figmaAssets/jalepeno-1.png",
-  "/figmaAssets/jalepeno-3.png",
-  "/figmaAssets/jalepeno-4.png",
-  "/figmaAssets/jalepeno-2-1.png",
+  { src: "/figmaAssets/jalepeno-1.png", width: 444, height: 304 },
+  { src: "/figmaAssets/jalepeno-3.png", width: 418, height: 401 },
+  { src: "/figmaAssets/jalepeno-4-optimized.png", width: 640, height: 333 },
+  { src: "/figmaAssets/jalepeno-2-1-optimized.png", width: 640, height: 640 },
 ];
 
-type Slot = "left" | "center" | "right" | "hidden";
-
-const slotProps: Record<Slot, { x: string; scale: number; opacity: number; zIndex: number }> = {
-  center: { x: "0%", scale: 1, opacity: 1, zIndex: 30 },
-  left: { x: "-180%", scale: 0.55, opacity: 0.85, zIndex: 10 },
-  right: { x: "180%", scale: 0.55, opacity: 0.85, zIndex: 10 },
-  hidden: { x: "0%", scale: 0.4, opacity: 0, zIndex: 0 },
-};
-
-const TRANSITION = { duration: 0.7, ease: [0.42, 0, 0.58, 1] as [number, number, number, number] };
-
-/**
- * Stuffed Olives carousel.
- * Title/description live in the parent (above this stage).
- * Single absolute-positioned stage where filling images animate between
- * left, center, and right slots. Side fillings are partially visible at the
- * edges. No captions on any image. Vertically centered arrows.
- * Section spans full viewport width; stage clips overflow internally.
- */
 export function AnimatedStuffedOlives() {
   const { dir } = useLanguage();
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const total = fillingImages.length;
-
-  const next = useCallback(() => setIndex(i => (i + 1) % total), [total]);
-  const prev = useCallback(() => setIndex(i => (i - 1 + total) % total), [total]);
-
-  useEffect(() => {
-    if (paused) return;
-    const id = setInterval(next, 3000);
-    return () => clearInterval(id);
-  }, [next, paused]);
-
-  const slotFor = (i: number): Slot => {
-    if (i === index) return "center";
-    if (i === (index - 1 + total) % total) return dir === "rtl" ? "right" : "left";
-    if (i === (index + 1) % total) return dir === "rtl" ? "left" : "right";
-    return "hidden";
-  };
-
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const [reverse, setReverse] = useState(false);
+  const [inView, setInView] = useState(false);
+  const [hasEntered, setHasEntered] = useState(false);
   const ArrowPrev = dir === "rtl" ? ChevronRight : ChevronLeft;
   const ArrowNext = dir === "rtl" ? ChevronLeft : ChevronRight;
 
+  const isRtl = dir === "rtl";
+  const moveForward = reverse ? isRtl : !isRtl;
+
+  useEffect(() => {
+    const element = rootRef.current;
+    if (!element || !("IntersectionObserver" in window)) {
+      setInView(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        const visible = Boolean(entry?.isIntersecting);
+        setInView(visible);
+        if (visible) {
+          setHasEntered(true);
+        }
+      },
+      {
+        rootMargin: "0px 0px -10% 0px",
+        threshold: 0.15,
+      }
+    );
+
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div
-      className="relative mt-10 w-full overflow-hidden"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      ref={rootRef}
+      className="relative mt-12 w-full overflow-hidden"
       data-testid="carousel-stuffed"
+      data-no-reveal="true"
     >
-      {/* Stage — full width, clips overflow internally */}
-      <div className="relative h-[260px] w-full overflow-hidden sm:h-[300px] lg:h-[340px]">
-        {/* Left arrow */}
+      <div className="relative h-[250px] w-full overflow-hidden sm:h-[285px] lg:h-[320px]">
         <button
           type="button"
-          onClick={prev}
+          onClick={() => setReverse(true)}
           aria-label="Previous filling"
           data-testid="button-stuffed-prev"
           className="absolute left-2 top-1/2 z-40 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-[#4f6027] shadow-md backdrop-blur transition-colors hover:bg-white sm:left-4 sm:h-11 sm:w-11"
@@ -74,81 +66,65 @@ export function AnimatedStuffedOlives() {
           <ArrowPrev className="h-5 w-5 sm:h-6 sm:w-6" />
         </button>
 
-        {/* Items */}
-        <motion.div
-          drag="x"
-          dragConstraints={{ left: 0, right: 0 }}
-          dragElastic={0.18}
-          onDragEnd={(_, info) => {
-            if (info.offset.x < -60) (dir === "rtl" ? prev() : next());
-            else if (info.offset.x > 60) (dir === "rtl" ? next() : prev());
-          }}
-          className="absolute inset-0 cursor-grab active:cursor-grabbing"
-        >
-          {fillingImages.map((src, i) => {
-            const slot = slotFor(i);
-            const props = slotProps[slot];
-            const isCenter = slot === "center";
-            const isSide = slot === "left" || slot === "right";
-            return (
-              <motion.div
-                key={src}
-                className="absolute left-1/2 top-1/2 flex items-center justify-center"
-                initial={false}
-                animate={{
-                  x: `calc(-50% + ${props.x})`,
-                  y: "-50%",
-                  scale: props.scale,
-                  opacity: props.opacity,
-                }}
-                style={{ zIndex: props.zIndex }}
-                transition={TRANSITION}
-                aria-hidden={!isCenter}
-              >
-                <img
-                  src={src}
-                  alt={isCenter ? "Featured stuffed olive" : ""}
-                  className={`object-contain drop-shadow-[0_18px_28px_rgba(79,96,39,0.22)] ${
-                    isSide ? "hidden sm:block" : ""
-                  } ${
-                    isCenter
-                      ? "h-[200px] w-auto sm:h-[240px] lg:h-[280px]"
-                      : "h-[180px] w-auto sm:h-[200px] lg:h-[230px]"
-                  }`}
-                  draggable={false}
-                  data-testid={isCenter ? "img-stuffed-center" : undefined}
-                />
-              </motion.div>
-            );
-          })}
-        </motion.div>
+        <div className="pointer-events-none absolute inset-x-12 top-1/2 z-10 -translate-y-1/2 overflow-visible sm:inset-x-20">
+          <div
+            className="stuffed-olives-track flex w-max items-center"
+            style={{
+              animationDirection: moveForward ? "normal" : "reverse",
+              animationPlayState: inView ? "running" : "paused",
+            }}
+          >
+            {[0, 1].map(group => (
+              <div key={group} className="flex shrink-0 items-center gap-14 pr-14 sm:gap-20 sm:pr-20 lg:gap-24 lg:pr-24">
+                {fillingImages.map(image => (
+                  <div
+                    key={`${image.src}-${group}`}
+                    className="flex h-[78px] w-[112px] shrink-0 items-center justify-center sm:h-[92px] sm:w-[138px] lg:h-[108px] lg:w-[160px]"
+                  >
+                    {hasEntered ? (
+                      <img
+                        src={image.src}
+                        alt=""
+                        width={image.width}
+                        height={image.height}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-contain "
+                        draggable={false}
+                      />
+                    ) : null}
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
 
-        {/* Right arrow */}
+        <div className="pointer-events-none absolute inset-0 z-30 flex items-center justify-center">
+          {hasEntered ? (
+            <img
+              src={oliveImage}
+              alt="Stuffed Egyptian olive"
+              width={507}
+              height={529}
+              loading="lazy"
+              decoding="async"
+              className="h-[96px] w-auto object-contain drop-shadow-[0_20px_34px_rgba(79,96,39,0.22)] sm:h-[118px] lg:h-[140px]"
+              draggable={false}
+              data-testid="img-stuffed-fixed-olive"
+            />
+          ) : null}
+        </div>
+
         <button
           type="button"
-          onClick={next}
+          onClick={() => setReverse(false)}
           aria-label="Next filling"
           data-testid="button-stuffed-next"
           className="absolute right-2 top-1/2 z-40 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/85 text-[#4f6027] shadow-md backdrop-blur transition-colors hover:bg-white sm:right-4 sm:h-11 sm:w-11"
         >
           <ArrowNext className="h-5 w-5 sm:h-6 sm:w-6" />
         </button>
-      </div>
-
-      {/* Indicator dots */}
-      <div className="mt-6 flex items-center justify-center gap-2">
-        {fillingImages.map((src, i) => (
-          <button
-            key={src}
-            type="button"
-            aria-label={`Go to filling ${i + 1}`}
-            onClick={() => setIndex(i)}
-            data-testid={`button-stuffed-dot-${i}`}
-            className={`h-1.5 rounded-full transition-all ${
-              i === index ? "w-8 bg-[#4f6027]" : "w-2 bg-[#4f6027]/30 hover:bg-[#4f6027]/50"
-            }`}
-          />
-        ))}
       </div>
     </div>
   );

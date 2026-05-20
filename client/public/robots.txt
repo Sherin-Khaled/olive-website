@@ -1,0 +1,5 @@
+# Update the domain here and in client/src/components/shared/SEO.tsx if the final domain changes.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.albarakaolives.com/sitemap.xml

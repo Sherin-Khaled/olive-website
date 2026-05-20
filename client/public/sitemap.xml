@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Update https://www.albarakaolives.com here and SITE_URL in client/src/components/shared/SEO.tsx if the final domain changes. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://www.albarakaolives.com/</loc></url>
+  <url><loc>https://www.albarakaolives.com/products</loc></url>
+  <url><loc>https://www.albarakaolives.com/catalog</loc></url>
+  <url><loc>https://www.albarakaolives.com/packaging</loc></url>
+  <url><loc>https://www.albarakaolives.com/export</loc></url>
+  <url><loc>https://www.albarakaolives.com/about</loc></url>
+  <url><loc>https://www.albarakaolives.com/quality</loc></url>
+  <url><loc>https://www.albarakaolives.com/gallery</loc></url>
+  <url><loc>https://www.albarakaolives.com/contact</loc></url>
+  <url><loc>https://www.albarakaolives.com/inquiry</loc></url>
+  <url><loc>https://www.albarakaolives.com/product/cg1</loc></url>
+  <url><loc>https://www.albarakaolives.com/product/cg2</loc></url>
+  <url><loc>https://www.albarakaolives.com/product/cg3</loc></url>
+  <url><loc>https://www.albarakaolives.com/product/cg4</loc></url>
+  <url><loc>https://www.albarakaolives.com/product/cb1</loc></url>
+  <url><loc>https://www.albarakaolives.com/product/cb2</loc></url>
+  <url><loc>https://www.albarakaolives.com/product/cb3</loc></url>
+  <url><loc>https://www.albarakaolives.com/product/cb4</loc></url>
+  <url><loc>https://www.albarakaolives.com/product/cp1</loc></url>
+  <url><loc>https://www.albarakaolives.com/product/cp2</loc></url>
+  <url><loc>https://www.albarakaolives.com/product/olive-oil</loc></url>
+  <url><loc>https://www.albarakaolives.com/product/pv1</loc></url>
+  <url><loc>https://www.albarakaolives.com/product/pv2</loc></url>
+  <url><loc>https://www.albarakaolives.com/product/pv3</loc></url>
+  <url><loc>https://www.albarakaolives.com/product/pv4</loc></url>
+  <url><loc>https://www.albarakaolives.com/product/pv5</loc></url>
+  <url><loc>https://www.albarakaolives.com/product/pv6</loc></url>
+  <url><loc>https://www.albarakaolives.com/product/sliced-green</loc></url>
+  <url><loc>https://www.albarakaolives.com/product/whole-green</loc></url>
+  <url><loc>https://www.albarakaolives.com/product/pitted-green</loc></url>
+  <url><loc>https://www.albarakaolives.com/product/sliced-black</loc></url>
+  <url><loc>https://www.albarakaolives.com/product/whole-black</loc></url>
+  <url><loc>https://www.albarakaolives.com/product/pitted-black</loc></url>
+  <url><loc>https://www.albarakaolives.com/product/jalapeno-stuffed</loc></url>
+  <url><loc>https://www.albarakaolives.com/product/pepper-stuffed</loc></url>
+  <url><loc>https://www.albarakaolives.com/product/garlic-stuffed</loc></url>
+  <url><loc>https://www.albarakaolives.com/product/pickled-veg</loc></url>
+</urlset>

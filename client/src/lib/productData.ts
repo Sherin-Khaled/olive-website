@@ -5,19 +5,19 @@ export const greenOlives: CarouselItem[] = [
     id: "sliced-green",
     title: "Sliced Green Olives",
     description: "Pre-sliced olives, perfect for salads, pizzas, and ready-to-use food applications.",
-    image: "/figmaAssets/black-olives-2.png",
+    image: "/Home/productsSection/3greenslicedolives.png",
   },
   {
     id: "whole-green",
     title: "Whole Green Olives",
     description: "Natural whole olives, firm in texture and rich in flavor, ideal for traditional use and bulk supply.",
-    image: "/figmaAssets/green-olives-1.png",
+    image: "/Home/productsSection/3greenolives.png",
   },
   {
     id: "pitted-green",
     title: "Pitted Green Olives",
     description: "Seedless olives, convenient for processing and consumption across various food industries.",
-    image: "/figmaAssets/black-olives-1.png",
+    image: "/Home/productsSection/3pittedgreenolives.png",
   },
 ];
 
@@ -26,19 +26,19 @@ export const blackOlives: CarouselItem[] = [
     id: "sliced-black",
     title: "Sliced Black Olives",
     description: "Convenient sliced olives, ideal for fast food preparation and ready-to-use applications.",
-    image: "/figmaAssets/black-olives-2-1.png",
+    image: "/Home/productsSection/3slicedolives.png",
   },
   {
     id: "whole-black",
     title: "Whole Black Olives",
     description: "Whole black olives with a rich taste and smooth texture, suitable for various culinary uses.",
-    image: "/figmaAssets/green-olives-1-1.png",
+    image: "/Home/productsSection/3blackolives.png",
   },
   {
     id: "pitted-black",
     title: "Pitted Black Olives",
     description: "Seedless black olives, easy to use in processing and packaging for different markets.",
-    image: "/figmaAssets/black-olives-1-1.png",
+    image: "/Home/productsSection/3pittedblackolives.png",
   },
 ];
 
@@ -78,9 +78,17 @@ export const catalogBlack = [
   { id: "cb4", title: "Stuffed Black Olives", note: "Hand-stuffed varieties", image: "/catalog/stuffed_Black_olives_png_1777237446896.png" },
 ];
 
+export const catalogOliveOil = {
+  id: "olive-oil",
+  title: "Cold-Pressed Olive Oil",
+  note: "Extra virgin olive oil, cold-pressed within 24 hours of harvest.",
+  image: "/catalog/healthy-product-olive-oil.png",
+};
+
 export const catalogPremium = [
   { id: "cp1", title: "Kalamata Olives", note: "Greek-style • Wine-cured", image: "/catalog/Kalamata_Olives_1777283183448.png" },
   { id: "cp2", title: "Natural Black Olives", note: "Sun-cured • Mediterranean", image: "/catalog/black_olives_at_category_page_1777283183446.png" },
+  catalogOliveOil,
 ];
 
 export const catalogPickled = [
@@ -118,42 +126,36 @@ export const pouchSizes = [
 ];
 
 export const packagingOptions = [
-  { title: "Glass & Plastic Jars", description: "450g and up — retail-ready", icon: "/figmaAssets/container.svg" },
-  { title: "Plastic Containers", description: "Food service: 5kg & 10kg", icon: "/figmaAssets/container-4.svg" },
-  { title: "Plastic Barrels", description: "Bulk export: up to 160kg", icon: "/figmaAssets/container-2.svg" },
-  { title: "Cans", description: "Suitable for black & green olives", icon: "/figmaAssets/container-1.svg" },
+  { id: "jars", title: "Glass & Plastic Jars", description: "450g and up — retail-ready", icon: "/figmaAssets/container.svg" },
+  { id: "containers", title: "Plastic Containers", description: "Food service: 5kg & 10kg", icon: "/figmaAssets/container-4.svg" },
+  { id: "barrels", title: "Plastic Barrels", description: "Bulk export: up to 160kg", icon: "/figmaAssets/container-2.svg" },
+  { id: "cans", title: "Cans", description: "Suitable for black & green olives", icon: "/figmaAssets/container-1.svg" },
 ];
 
 export const certifications = [
   {
-    code: "ISO 22000",
-    desc: "Food Safety Management System",
-    logo: "/Home/certification-section/iso.png",
-  },
-  {
-    code: "HACCP",
-    desc: "Hazard Analysis Critical Control Points",
-    logo: "/Home/certification-section/haccp.png",
-  },
-  {
-    code: "Halal Certified",
-    desc: "Certified Halal Products",
+    id: "halal",
     logo: "/Home/certification-section/halal.png",
   },
   {
-    code: "FDA Approved",
-    desc: "US Food & Drug Administration",
-    logo: "/Home/certification-section/fda.png",
+    id: "haccp",
+    logo: "/Home/certification-section/haccp.png",
   },
   {
-    code: "EU Standards",
-    desc: "European Union Compliant",
+    id: "iso22000",
+    logo: "/Home/certification-section/iso.png",
+  },
+  {
+    id: "organic",
+    logo: "/Home/certification-section/organic.png",
+  },
+  {
+    id: "eu",
     logo: "/Home/certification-section/eu.png",
   },
   {
-    code: "Organic Certified",
-    desc: "Organic Egyptian Farming",
-    logo: "/Home/certification-section/organic.png",
+    id: "fda",
+    logo: "/Home/certification-section/fda.png",
   },
 ];
 
@@ -165,12 +167,12 @@ export const stats = [
 ];
 
 export const exportRegions = [
-  { region: "Europe", countries: ["Germany", "France", "Italy", "Spain", "Netherlands", "UK"] },
-  { region: "Middle East", countries: ["UAE", "Saudi Arabia", "Qatar", "Kuwait", "Jordan", "Lebanon"] },
-  { region: "North America", countries: ["United States", "Canada", "Mexico"] },
-  { region: "Asia", countries: ["Japan", "South Korea", "Singapore", "Malaysia"] },
-  { region: "Africa", countries: ["Nigeria", "Kenya", "South Africa", "Morocco"] },
-  { region: "Australia / Oceania", countries: ["Australia", "New Zealand"] },
+  { id: "europe", region: "Europe", countries: ["germany", "france", "italy", "spain", "netherlands", "uk"] },
+  { id: "middleEast", region: "Middle East", countries: ["uae", "saudiArabia", "qatar", "kuwait", "jordan", "lebanon"] },
+  { id: "northAmerica", region: "North America", countries: ["unitedStates", "canada", "mexico"] },
+  { id: "asia", region: "Asia", countries: ["japan", "southKorea", "singapore", "malaysia"] },
+  { id: "africa", region: "Africa", countries: ["nigeria", "kenya", "southAfrica", "morocco"] },
+  { id: "oceania", region: "Australia / Oceania", countries: ["australia", "newZealand"] },
 ];
 
 export const fullCatalog = [
@@ -183,10 +185,197 @@ export const fullCatalog = [
     description: "A medley of carrots, turnips, and cucumbers — brine-cured the traditional way.",
     image: "/figmaAssets/pickles-1.png",
   },
-  {
-    id: "olive-oil",
-    title: "Cold-Pressed Olive Oil",
-    description: "Extra virgin olive oil pressed within 24 hours of harvest for maximum freshness.",
-    image: "/figmaAssets/imagewithfallback.png",
-  },
 ];
+
+// Product details mapping for ProductDetails page
+export type ProductDetail = {
+  id: string;
+  category: string;
+  name: string;
+  processingType: string;
+  variety: string;
+  origin: string;
+  color: string;
+  presentation: string;
+  productCategory: string;
+  servingTitle: string;
+  servingMethod: string;
+  servingDescription: string;
+  ingredients: string;
+  allergens: string;
+  details: string;
+  nutrition: {
+    energy: string;
+    fat: string;
+    saturatedFat: string;
+    carbohydrates: string;
+    sugars: string;
+    protein: string;
+    salt: string;
+  };
+  storage: string;
+};
+
+const DEFAULT_GREEN = {
+  category: "Green Olives",
+  processingType: "Pasteurized Product",
+  origin: "Egypt",
+  color: "Green",
+  ingredients:
+    "Green olives, water, sea salt, acidity regulators: citric acid and lactic acid, antioxidant: ascorbic acid.",
+  allergens: "Does not contain allergens.",
+  storage:
+    "Store in a cool, dry place away from direct sunlight. Once opened, keep refrigerated and consume within 14 days.",
+  nutrition: {
+    energy: "707 kJ / 172 kcal",
+    fat: "18 g",
+    saturatedFat: "3.0 g",
+    carbohydrates: "0 g",
+    sugars: "0 g",
+    protein: "1.0 g",
+    salt: "3.0 g",
+  },
+};
+
+const DEFAULT_BLACK = {
+  category: "Black Olives",
+  processingType: "Pasteurized Product",
+  origin: "Egypt",
+  color: "Black",
+  ingredients:
+    "Black olives, water, sea salt, acidity regulators: citric acid and lactic acid, antioxidant: ascorbic acid.",
+  allergens: "Does not contain allergens.",
+  storage:
+    "Store in a cool, dry place away from direct sunlight. Once opened, keep refrigerated and consume within 14 days.",
+  nutrition: {
+    energy: "610 kJ / 148 kcal",
+    fat: "15 g",
+    saturatedFat: "2.5 g",
+    carbohydrates: "1 g",
+    sugars: "0 g",
+    protein: "1.0 g",
+    salt: "3.0 g",
+  },
+};
+
+const DEFAULT_PICKLED = {
+  category: "Pickles",
+  processingType: "Pickled Product",
+  origin: "Egypt",
+  color: "Varied",
+  ingredients: "Vegetables, water, vinegar, sea salt, acidity regulator: citric acid.",
+  allergens: "Does not contain allergens.",
+  storage:
+    "Store in a cool, dry place away from direct sunlight. Once opened, keep refrigerated and consume within 14 days.",
+  nutrition: {
+    energy: "75 kJ / 18 kcal",
+    fat: "0.2 g",
+    saturatedFat: "0 g",
+    carbohydrates: "3.0 g",
+    sugars: "1.0 g",
+    protein: "0.8 g",
+    salt: "2.5 g",
+  },
+};
+
+function detectPresentationFromTitle(title = "") {
+  const t = title.toLowerCase();
+  if (t.includes("pitted")) return "Pitted";
+  if (t.includes("sliced")) return "Sliced";
+  if (t.includes("whole")) return "Whole";
+  if (t.includes("stuffed")) return "Stuffed";
+  return "Standard";
+}
+
+function detectVarietyFromTitle(title = "") {
+  const t = title.toLowerCase();
+  if (t.includes("kalamata")) return "Kalamata";
+  if (t.includes("manzanilla") || t.includes("manzanilla")) return "Manzanilla";
+  if (t.includes("jalape")) return "Jalapeño";
+  if (t.includes("green")) return "Green";
+  if (t.includes("black")) return "Black";
+  return "Mixed";
+}
+
+const allProducts = [
+  ...catalogGreen,
+  ...catalogBlack,
+  ...catalogPremium,
+  ...catalogPickled,
+  ...greenOlives,
+  ...blackOlives,
+  ...stuffedOlives,
+  ...fullCatalog,
+];
+
+export const productDetails: Record<string, ProductDetail> = allProducts.reduce((acc, p) => {
+  const title: string = (p as any).title || "Product";
+  const id: string = (p as any).id || title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+  // Determine category defaults
+  let base = DEFAULT_GREEN;
+  if (catalogBlack.find((c) => c.id === id) || title.toLowerCase().includes("black")) base = DEFAULT_BLACK;
+  if (catalogPickled.find((c) => c.id === id) || title.toLowerCase().includes("pickled") || title.toLowerCase().includes("pickled") || title.toLowerCase().includes("pickle")) base = DEFAULT_PICKLED;
+
+  const presentation = detectPresentationFromTitle(title);
+  const variety = detectVarietyFromTitle(title);
+
+  const detailsText =
+    presentation === "Pitted"
+      ? "Pitted and ready to use."
+      : presentation === "Whole"
+      ? "Contains pits."
+      : presentation === "Stuffed"
+      ? "Hand-stuffed variety."
+      : "Standard product.";
+
+  acc[id] = {
+    id,
+    category: base.category,
+    name: title,
+    processingType: base.processingType,
+    variety,
+    origin: base.origin,
+    color: base.color || (title.toLowerCase().includes("green") ? "Green" : title.toLowerCase().includes("black") ? "Black" : "Varied"),
+    presentation,
+    productCategory: "1",
+    servingTitle: "Serving suggestion",
+    servingMethod: "Serve chilled",
+    servingDescription: "Ideal for appetizers, salads, pizza, pasta, and Mediterranean dishes.",
+    ingredients: base.ingredients,
+    allergens: base.allergens,
+    details: detailsText,
+    nutrition: base.nutrition,
+    storage: base.storage,
+  };
+
+  return acc;
+}, {} as Record<string, ProductDetail>);
+
+productDetails["olive-oil"] = {
+  id: "olive-oil",
+  category: "Premium Products",
+  name: "Cold-Pressed Olive Oil",
+  processingType: "Extra Virgin Olive Oil",
+  variety: "Olive Oil",
+  origin: "Egypt",
+  color: "Golden Green",
+  presentation: "Bottle",
+  productCategory: "Premium",
+  servingTitle: "Serving suggestion",
+  servingMethod: "Serve chilled",
+  servingDescription: "Ideal for salads, Mediterranean dishes, marinades, appetizers, and premium food service.",
+  ingredients: "100% extra virgin olive oil.",
+  allergens: "Does not contain allergens.",
+  details: "Extra virgin olive oil, cold-pressed to preserve its natural flavor, aroma, and freshness.",
+  nutrition: {
+    energy: "3389 kJ / 824 kcal",
+    fat: "91.6 g",
+    saturatedFat: "13.8 g",
+    carbohydrates: "0 g",
+    sugars: "0 g",
+    protein: "0 g",
+    salt: "0 g",
+  },
+  storage: "Store in a cool, dry place away from direct sunlight. Close tightly after opening.",
+};

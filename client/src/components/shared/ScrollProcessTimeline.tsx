@@ -164,7 +164,7 @@ export function ProcessTimeline({ steps }: { steps: ProcessStep[] }) {
                       muted
                       loop
                       playsInline
-                      preload="auto"
+                      preload="metadata"
                     >
                       <source src={step.videoSrc} type="video/mp4" />
                     </video>
@@ -172,6 +172,8 @@ export function ProcessTimeline({ steps }: { steps: ProcessStep[] }) {
                     <img
                       src={step.imageSrc}
                       alt={step.title}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover"
                     />
                   )}
@@ -285,7 +287,7 @@ export function ProcessTimeline({ steps }: { steps: ProcessStep[] }) {
                               muted
                               loop
                               playsInline
-                              preload="auto"
+                              preload="metadata"
                             >
                               <source src={steps[currentStepIndex].videoSrc} type="video/mp4" />
                             </video>
@@ -293,6 +295,8 @@ export function ProcessTimeline({ steps }: { steps: ProcessStep[] }) {
                             <img
                               src={steps[currentStepIndex].imageSrc}
                               alt={steps[currentStepIndex].title}
+                              loading="lazy"
+                              decoding="async"
                               className="absolute inset-0 h-full w-full object-cover"
                             />
                           )}
